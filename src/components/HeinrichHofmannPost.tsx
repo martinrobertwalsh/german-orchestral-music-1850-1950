@@ -4,7 +4,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const HOFMANN_YT_VIDEO_ID = 'H6HvUVA9JkM';
+const HOFMANN_YT_VIDEO_ID = '35StVjTqBC0';
 
 interface HeinrichHofmannPostProps {
   onBack?: () => void;
@@ -214,3 +214,4 @@ export const HeinrichHofmannPost: React.FC<HeinrichHofmannPostProps> = ({
     </article>
   );
 };
+
