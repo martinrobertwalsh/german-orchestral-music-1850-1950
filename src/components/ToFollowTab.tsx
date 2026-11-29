@@ -1,3 +1,4 @@
+import {CompactSamplePost} from './CompactSamplePost';
 import React, { useState, useEffect, useRef } from 'react';
 import { EdmundKretschmerPost } from './EdmundKretschmerPost';
 import { IgnazLachnerPost } from './IgnazLachnerPost';
@@ -173,6 +174,10 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  const sampleWorks:Record<string,{work:string;workDate:string;videoId:string}> = {"ernst-naumann":{"work":"Serenate, Op. 10","workDate":"1872","videoId":"Lyig6NLQ5ac"},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel, Op. 19","workDate":"1880","videoId":"ogHPwj-IRGs"},"august-walter":{"work":"Concert Overture in D major, Op. 16","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof, Op. 78","workDate":"1886","videoId":"H6HvUVA9JkM"},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major, Op. 11","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor, Op. 32","workDate":"1882","videoId":"m1zujQwB02M"}};
+  const compactArticle=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedArticleId);
+  const compactWork=selectedArticleId?sampleWorks[selectedArticleId]:undefined;
+  if(compactArticle&&compactWork)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} {...compactWork} onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {
     return <ShortSamplePost id="naumann" name="Ernst Naumann" dates="1832–1910" work="Serenate, Op. 10" videoId="Lyig6NLQ5ac" onBack={handleBackToCarousel} />;

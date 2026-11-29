@@ -28,6 +28,7 @@ interface FramedYouTubePlayerProps {
   title: string;
   caption: React.ReactNode;
   className?: string;
+  aspectClassName?: string;
   titleCard?: PlayerTitleCard;
 }
 
@@ -54,6 +55,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   title,
   caption,
   className = 'max-w-md mx-auto mt-4',
+  aspectClassName = 'aspect-video',
   titleCard,
 }) => {
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
@@ -123,7 +125,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
     <div className={className}>
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
         {/* 16:9 Video Viewport */}
-        <div className="relative w-full aspect-video overflow-hidden rounded bg-stone-950 select-none">
+        <div className={`relative w-full ${aspectClassName} overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe
             ref={player.iframeRef}
             id={iframeId}
