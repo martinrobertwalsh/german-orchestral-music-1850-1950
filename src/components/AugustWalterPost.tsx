@@ -4,7 +4,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const WALTER_YT_VIDEO_ID = 'OAu3BJnTRP4';
+const WALTER_YT_VIDEO_ID = 'jhDeYS4oGfk';
 
 interface AugustWalterPostProps {
   onBack?: () => void;

@@ -4,7 +4,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const FIEDLER_YT_VIDEO_ID = 'UA_w-wFXkrU';
+const FIEDLER_YT_VIDEO_ID = 'f6w5ExUrjIE';
 
 interface MaxFiedlerPostProps {
   onBack?: () => void;

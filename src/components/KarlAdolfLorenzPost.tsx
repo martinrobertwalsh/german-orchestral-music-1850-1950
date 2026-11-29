@@ -4,7 +4,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const LORENZ_YT_VIDEO_ID = 'RBFVJ9V7IPU';
+const LORENZ_YT_VIDEO_ID = 'ogHPwj-IRGs';
 
 interface KarlAdolfLorenzPostProps {
   onBack?: () => void;

@@ -5,7 +5,7 @@ import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const KRETSCHMER_YT_VIDEO_ID = '6MZePg9dZmQ';
+const KRETSCHMER_YT_VIDEO_ID = 'm1zujQwB02M';
 
 interface EdmundKretschmerPostProps {
   onBack?: () => void;

@@ -4,7 +4,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const LACHNER_YT_VIDEO_ID = 'LsPfX9QvJ5o';
+const LACHNER_YT_VIDEO_ID = 'k4-zrecJZeA';
 
 interface IgnazLachnerPostProps {
   onBack?: () => void;

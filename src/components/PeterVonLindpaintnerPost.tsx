@@ -4,7 +4,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const LINDPAINTNER_YT_VIDEO_ID = 'kiJmiZKybz0';
+const LINDPAINTNER_YT_VIDEO_ID = 'r4b1eub8HNE';
 
 interface PeterVonLindpaintnerPostProps {
   onBack?: () => void;
