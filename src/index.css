@@ -119,3 +119,7 @@ q {
   }
 }
 
+
+/* Keep wheel/touch scrolling inside popups rather than chaining to the document. */
+.fixed.inset-0, dialog { overscroll-behavior: contain; }
+.fixed.inset-0 [class*="overflow-y-auto"], dialog { -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
