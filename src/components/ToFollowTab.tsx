@@ -26,7 +26,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'ernst-naumann',
     name: 'Ernst Naumann',
     dates: '1832–1910',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/ernst_naumann_portrait.jpg`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/ernst_naumann_portrait.webp`,
     notableWork: 'Serenate, Op. 10 — opening of 1st movement',
     tags: ['Ernst Naumann', 'Serenate', 'Serenade', 'Op. 10']
   },
@@ -320,3 +320,4 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     </div>
   );
 };
+
