@@ -78,7 +78,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors tracking-tight">
               Archive{' '}
               <span className="font-normal text-stone-500 text-base sm:text-lg">
-                &ndash; Complete works
+                &ndash; all complete works
               </span>
             </h2>
             <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:text-amber-950 no-underline transition-colors whitespace-nowrap shrink-0">

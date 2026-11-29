@@ -122,7 +122,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                         : 'text-stone-500 group-hover:text-amber-800'
                     }`}
                   >
-                    – complete works
+                    – all complete works
                   </span>
                 </span>
                 <span
