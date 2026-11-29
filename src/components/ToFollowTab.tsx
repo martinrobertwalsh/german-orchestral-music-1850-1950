@@ -27,7 +27,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'ernst-naumann',
     name: 'Ernst Naumann',
     dates: '1832–1910',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/ernst_naumann_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/naumann-carousel-matched.webp`,
     notableWork: 'Serenate, Op. 10 — opening of 1st movement',
     tags: ['Ernst Naumann', 'Serenate', 'Serenade', 'Op. 10']
   },
@@ -50,7 +50,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'august-walter',
     name: 'August Walter',
     dates: '1821–1896',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/august_walter_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/walter-carousel-matched.webp`,
     notableWork: 'Concert Overture in D major (1861)',
     tags: [
       'August Walter',
@@ -66,7 +66,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'heinrich-hofmann',
     name: 'Heinrich Hofmann',
     dates: '1842–1902',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/heinrich_hofmann_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/hofmann-carousel-matched.webp`,
     notableWork: 'Im Schlosshof — Suite for Orchestra (1886)',
     tags: [
       'Heinrich Hofmann',
@@ -80,7 +80,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'max-fiedler',
     name: 'Max Fiedler',
     dates: '1859–1939',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/max_fiedler_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/fiedler-carousel-matched.webp`,
     notableWork: 'Lustspiel-Ouvertüre in E major (1914)',
     tags: [
       'Max Fiedler',
@@ -96,7 +96,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'peter-von-lindpaintner',
     name: 'Peter von Lindpaintner',
     dates: '1791–1856',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/peter_von_lindpaintner_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/lindpaintner-carousel-matched.webp`,
     notableWork: 'Der Vampyr — Overture (1828)',
     tags: [
       'Peter von Lindpaintner',
@@ -127,7 +127,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'edmund-kretschmer',
     name: 'Edmund Kretschmer',
     dates: '1830–1908',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/photo_cf52efbb.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/kretschmer-carousel-matched.webp`,
     notableWork: 'Dramatisches Tongedicht in G minor (1882)',
     tags: [
       'Edmund Kretschmer',
@@ -325,6 +325,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     </div>
   );
 };
+
 
 
 
