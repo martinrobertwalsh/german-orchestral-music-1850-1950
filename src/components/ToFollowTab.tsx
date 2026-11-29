@@ -31,14 +31,6 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     tags: ['Ernst Naumann', 'Serenate', 'Serenade', 'Op. 10']
   },
   {
-    id: 'adolph-martin-foerster',
-    name: 'Adolph Martin Foerster',
-    dates: '1854–1927',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/adolph_martin_foerster_portrait.jpg`,
-    notableWork: 'The Falconer — opening',
-    tags: ['Adolph Martin Foerster', 'The Falconer']
-  },
-  {
     id: 'karl-adolf-lorenz',
     name: 'Karl Adolf Lorenz',
     dates: '1837–1923',
@@ -184,9 +176,6 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {
     return <ShortSamplePost id="naumann" name="Ernst Naumann" dates="1832–1910" work="Serenate, Op. 10" videoId="Lyig6NLQ5ac" onBack={handleBackToCarousel} />;
-  }
-  if (selectedArticleId === 'adolph-martin-foerster') {
-    return <ShortSamplePost id="foerster" name="Adolph Martin Foerster" dates="1854–1927" work="The Falconer" videoId="UKSqdfjnY4Y" onBack={handleBackToCarousel} />;
   }
   if (selectedArticleId === 'karl-adolf-lorenz') {
     return (
