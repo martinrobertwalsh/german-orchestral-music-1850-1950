@@ -123,3 +123,8 @@ q {
 /* Keep wheel/touch scrolling inside popups rather than chaining to the document. */
 .fixed.inset-0, dialog { overscroll-behavior: contain; }
 .fixed.inset-0 [class*="overflow-y-auto"], dialog { -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+
+/* Lock only the document scrollbar; never fix the body in place. */
+html.archival-popup-open, body.archival-popup-open { overflow: hidden !important; overscroll-behavior: none; }
+.fixed.inset-0 > [role="dialog"], .fixed.inset-0 > div { max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
+.fixed.inset-0 .overflow-y-auto { min-height: 0; overscroll-behavior: contain; }
