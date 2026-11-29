@@ -35,7 +35,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'karl-adolf-lorenz',
     name: 'Karl Adolf Lorenz',
     dates: '1837–1923',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/karl_adolf_lorenz_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/karl_adolf_lorenz_carousel.webp`,
     notableWork: 'In der Dämmerung und Frühlingsjubel (1880)',
     tags: [
       'Karl Adolf Lorenz',
@@ -325,5 +325,6 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     </div>
   );
 };
+
 
 
