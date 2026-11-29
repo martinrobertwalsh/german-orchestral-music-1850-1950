@@ -155,7 +155,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                         : 'text-stone-500 group-hover:text-amber-800'
                     }`}
                   >
-                    – for consideration
+                    – for future completion
                   </span>
                 </span>
                 <span

@@ -308,7 +308,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
         <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">
           SAMPLES{' '}
           <span className="font-normal text-stone-500 text-lg sm:text-xl tracking-normal">
-            &ndash; for consideration
+            &ndash; for future completion
           </span>
         </h2>
       </div>
