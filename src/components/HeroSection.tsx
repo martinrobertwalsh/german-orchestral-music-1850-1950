@@ -25,16 +25,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <>
-      <section id="site-hero" className="relative w-full">
+      <section id="site-hero" className="relative w-full aspect-[2170/350] bg-[#FAF8F5]">
         <img
           src={`${import.meta.env.BASE_URL}MS-banner-Germany-ruffled.png`}
           alt=""
           width="2170"
           height="350"
-          className="block h-auto w-full"
+          className="absolute inset-0 block h-full w-full"
+          style={{clipPath:'polygon(0 0, 15% 0, 0 100%)'}}
           fetchPriority="high"
         />
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-[0.65vw] text-center font-serif [background:radial-gradient(ellipse_at_center,rgba(248,230,201,0.96)_0%,rgba(248,230,201,0.86)_34%,transparent_70%)]">
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-[0.65vw] text-center font-serif">
           <h1 className="text-[clamp(1rem,5vw,7rem)] font-bold leading-none text-[#171310]">
             Forgotten Composers
           </h1>
