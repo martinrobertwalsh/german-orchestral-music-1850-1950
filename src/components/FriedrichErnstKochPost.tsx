@@ -283,59 +283,6 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
               }
             />
 
-            {/* Quick Movement Jump Buttons Bar under Audio */}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
-              {movementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleJumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeJumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-            {/* Movement Tempo Markings with Bracketed English Translations */}
-            <ol className="max-w-2xl mx-auto mt-4 space-y-1.5 text-left font-serif text-sm sm:text-base text-stone-900 leading-snug px-2">
-              <li>
-                <span className="font-semibold text-amber-900 mr-1.5">1.</span>
-                <span>Lebhaft und frisch</span>{' '}
-                <span className="text-xs sm:text-sm italic text-stone-600">(Lively and fresh)</span>
-              </li>
-              <li>
-                <span className="font-semibold text-amber-900 mr-1.5">2.</span>
-                <span>
-                  Ruhig und gemessen &ndash; Sehr lebhaft &ndash; Nach und nach zurückhaltend &ndash; Immer langsamer &ndash; Tempo I
-                </span>{' '}
-                <span className="text-xs sm:text-sm italic text-stone-600">
-                  (Calm and measured; very lively; gradually holding back; increasingly slower; original tempo)
-                </span>
-              </li>
-              <li>
-                <span className="font-semibold text-amber-900 mr-1.5">3.</span>
-                <span>Rasch und derb &ndash; Etwas ruhiger</span>{' '}
-                <span className="text-xs sm:text-sm italic text-stone-600">
-                  (Brisk and robust; somewhat calmer)
-                </span>
-              </li>
-              <li>
-                <span className="font-semibold text-amber-900 mr-1.5">4.</span>
-                <span>Ziemlich bewegt</span>{' '}
-                <span className="text-xs sm:text-sm italic text-stone-600">(Fairly animated)</span>
-              </li>
-            </ol>
-
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={kochScorePlate}
