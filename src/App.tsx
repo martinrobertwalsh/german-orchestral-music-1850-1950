@@ -49,15 +49,15 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       // Smooth scroll just under the image so the top of the selected tab is in view
-      const heroHeight = window.innerHeight * 0.50;
-      window.scrollTo({ top: heroHeight - 60, behavior: 'smooth' });
+      const heroHeight = document.getElementById('site-hero')?.offsetHeight ?? 0;
+      window.scrollTo({ top: heroHeight, behavior: 'smooth' });
     }
   };
 
   const handleOpenFeaturedFromHome = () => {
     setIsFeaturedOpen(true);
     setActiveTab('home');
-    window.scrollTo({ top: 340, behavior: 'smooth' });
+    window.scrollTo({ top: document.getElementById('site-hero')?.offsetHeight ?? 0, behavior: 'smooth' });
   };
 
   // Stay visible for 2 seconds, then fade away gently over 3 seconds
@@ -146,7 +146,7 @@ export default function App() {
             isFeatured={true}
             onBack={() => {
               setIsFeaturedOpen(false);
-              window.scrollTo({ top: 300, behavior: 'smooth' });
+              window.scrollTo({ top: document.getElementById('site-hero')?.offsetHeight ?? 0, behavior: 'smooth' });
             }}
           />
         )}
