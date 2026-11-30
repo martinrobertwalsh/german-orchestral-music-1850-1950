@@ -27,7 +27,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <>
       <section id="site-hero" className="relative w-full">
         <img
-          src={`${import.meta.env.BASE_URL}MS-banner-Germany.png`}
+          src={`${import.meta.env.BASE_URL}MS-banner-Germany-ruffled.png`}
           alt=""
           width="2170"
           height="350"
