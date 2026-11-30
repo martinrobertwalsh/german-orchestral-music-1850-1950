@@ -86,8 +86,8 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
             </span>
           </div>
 
-          <div className="space-y-3 w-full">
-            {ARCHIVE_ARTICLES.filter((a) => a.id !== 'fenney').slice(0, 3).map((article) => (
+          <div className="space-y-3 w-full max-h-[25rem] overflow-y-scroll pr-2 home-list-scroll" onClick={(event)=>{if(event.clientX>=event.currentTarget.getBoundingClientRect().right-16)event.stopPropagation();}}>
+            {ARCHIVE_ARTICLES.filter((a) => a.id !== 'fenney').map((article) => (
               <div
                 key={article.id}
                 className="w-full bg-[#FAF8F5]/70 border border-stone-200/80 group-hover:border-amber-900/30 rounded-lg p-3 transition-colors flex items-center gap-3.5"
@@ -147,8 +147,8 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
             </span>
           </div>
 
-          <div className="space-y-3 w-full">
-            {TO_FOLLOW_ARTICLES.slice(0, 3).map((article) => (
+          <div className="space-y-3 w-full max-h-[25rem] overflow-y-scroll pr-2 home-list-scroll" onClick={(event)=>{if(event.clientX>=event.currentTarget.getBoundingClientRect().right-16)event.stopPropagation();}}>
+            {TO_FOLLOW_ARTICLES.map((article) => (
               <div
                 key={article.id}
                 className="w-full bg-[#FAF8F5]/70 border border-stone-200/80 group-hover:border-amber-900/30 rounded-lg p-3 transition-colors flex items-center gap-3.5"
