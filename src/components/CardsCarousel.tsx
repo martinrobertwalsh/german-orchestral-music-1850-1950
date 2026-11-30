@@ -245,14 +245,10 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
             return (
               <article
                 key={article.id}
-                tabIndex={0}
-                aria-label={article.name + ' card — scroll for details'}
-                onMouseDown={(event) => { if (event.clientX >= event.currentTarget.getBoundingClientRect().right - 16) event.stopPropagation(); }}
                 onClick={
                   !onSelectCard
                     ? undefined
-                    : (event) => {
-                        if (event.clientX >= event.currentTarget.getBoundingClientRect().right - 16) return;
+                    : () => {
                         if (!hasDraggedRef.current) {
                           onSelectCard(article.id);
                           window.scrollTo({ top: 380, behavior: 'smooth' });
@@ -263,14 +259,14 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   isToFollow
                     ? 'w-[268px] sm:w-[314px] first:ml-auto last:mr-auto'
                     : 'w-[268px] sm:w-[314px]'
-                } shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-x-hidden overflow-y-scroll max-h-[460px] sm:max-h-[500px] german-card-scroll shadow-2xs transition-all duration-200 flex flex-col select-none ${
+                } shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
                   onSelectCard
                     ? 'hover:shadow-md group cursor-pointer'
                     : 'cursor-default'
                 }`}
               >
                 {/* Portrait Container - cleanly proportioned photo, left-justified */}
-                <div className="p-5 shrink-0 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
+                <div className="p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
                   <div
                     className={`w-40 sm:w-44 ${
@@ -306,7 +302,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                 </div>
 
                 {/* Content body */}
-                <div className="p-5 shrink-0 flex-1 flex flex-col justify-between">
+                <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Name title with dates below */}
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 transition-colors group-hover:text-amber-900 leading-snug">

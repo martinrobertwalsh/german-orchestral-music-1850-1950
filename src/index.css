@@ -128,10 +128,3 @@ q {
 html.archival-popup-open, body.archival-popup-open { overflow: hidden !important; overscroll-behavior: none; }
 .fixed.inset-0 > [role="dialog"], .fixed.inset-0 > div { max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
 .fixed.inset-0 .overflow-y-auto { min-height: 0; overscroll-behavior: contain; }
-
-/* Visible right-side scrollbar inside Archive and Samples carousel cards. */
-.german-card-scroll{scrollbar-width:auto;scrollbar-color:#8C6F47 #EDE8DF;scrollbar-gutter:stable;overscroll-behavior-y:contain;touch-action:pan-y}
-.german-card-scroll::-webkit-scrollbar{width:12px}
-.german-card-scroll::-webkit-scrollbar-track{background:#EDE8DF;border-radius:6px}
-.german-card-scroll::-webkit-scrollbar-thumb{background:#8C6F47;border:2px solid #EDE8DF;border-radius:6px;min-height:36px}
-.german-card-scroll::-webkit-scrollbar-thumb:hover{background:#6f5231}
