@@ -153,6 +153,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           )}
 
           {/* Clean Archival Cover whenever unstarted or paused — completely hides YouTube's "More videos" overlay */}
+          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none"><FullRecordingCover title={title} details={titleCard} sample={aspectClassName.includes('square')}/></div>}
           {player.isCoverVisible && (
             <button
               type="button"
