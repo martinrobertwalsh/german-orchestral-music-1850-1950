@@ -332,19 +332,7 @@ export default function App() {
         onClose={() => setIsWelcomeModalOpen(false)}
       />
       {/* Archival Research Footer */}
-      <footer className="w-full bg-[#1F1C18] text-stone-400 py-4 px-4 sm:px-6 lg:px-8 border-t border-stone-800 text-center font-serif">
-        <div className="max-w-4xl mx-auto space-y-1">
-          <p className="text-amber-200 text-sm tracking-wider uppercase font-semibold">
-            Forgotten Composers: Orchestral Music 1850–1950
-          </p>
-          <p className="text-xs text-stone-400 font-sans">
-            Dedicated to the resurrection of neglected orchestral music.
-          </p>
-          <p className="text-[11px] font-mono text-stone-500 pt-0.5">
-            Enquiries: <a href="mailto:martinrobertwalsh@gmail.com" className="hover:text-amber-300 underline underline-offset-2">martinrobertwalsh@gmail.com</a>
-          </p>
-        </div>
-      </footer>
+      
     </div>
   );
 }
