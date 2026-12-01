@@ -302,17 +302,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Header bar: Centred title on the page */}
-      <div className="border-b border-stone-200/80 pb-4 text-center">
-        <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">
-          SAMPLES{' '}
-          <span className="font-normal text-stone-500 text-lg sm:text-xl tracking-normal">
-            &ndash; for future completion
-          </span>
-        </h2>
-      </div>
-
+    <div className="w-full min-w-0">
       {/* Scrolling Carousel with to-follow cards with centred controls */}
       <CardsCarousel
         cards={toFollowCards}

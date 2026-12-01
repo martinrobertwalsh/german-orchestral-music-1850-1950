@@ -23,7 +23,6 @@ export default function App() {
   const [previousTab, setPreviousTab] = useState<'home' | 'to-follow' | 'archive'>('home');
   const [toFollowKey, setToFollowKey] = useState<number>(0);
   const [archiveKey, setArchiveKey] = useState<number>(0);
-  const [isFeaturedOpen, setIsFeaturedOpen] = useState<boolean>(false);
   const lastTrackedTabRef = useRef<string>('');
   const wasWelcomeOpenRef = useRef<boolean>(false);
 
@@ -34,9 +33,6 @@ export default function App() {
       } else {
         setPreviousTab('home');
       }
-    }
-    if (tab === 'home') {
-      setIsFeaturedOpen(false);
     }
     if (tab === 'to-follow') {
       setToFollowKey((prev) => prev + 1);
@@ -52,12 +48,6 @@ export default function App() {
       const heroHeight = document.getElementById('site-hero')?.offsetHeight ?? 0;
       window.scrollTo({ top: heroHeight, behavior: 'smooth' });
     }
-  };
-
-  const handleOpenFeaturedFromHome = () => {
-    setIsFeaturedOpen(true);
-    setActiveTab('home');
-    window.scrollTo({ top: document.getElementById('site-hero')?.offsetHeight ?? 0, behavior: 'smooth' });
   };
 
   // Stay visible for 2 seconds, then fade away gently over 3 seconds
@@ -77,17 +67,13 @@ export default function App() {
 
   // Track Home and top-level tab views without duplicate counts
   useEffect(() => {
-    const viewKey = `${activeTab}:${isFeaturedOpen}:${archiveKey}:${toFollowKey}`;
+    const viewKey = `${activeTab}:${archiveKey}:${toFollowKey}`;
     if (lastTrackedTabRef.current === viewKey) return;
     lastTrackedTabRef.current = viewKey;
 
     switch (activeTab) {
       case 'home':
-        if (isFeaturedOpen) {
-          trackPage('/featured/friedrich-ernst-koch', 'Friedrich Ernst Koch (1862–1927) — Forgotten Composers');
-        } else {
-          trackPage('/', 'Home — Forgotten Composers');
-        }
+        trackPage('/', 'Home — Forgotten Composers');
         break;
       case 'welcome':
         trackPage('/welcome', 'Welcome — Forgotten Composers');
@@ -102,7 +88,7 @@ export default function App() {
         trackPage('/contact', 'Contact — Forgotten Composers');
         break;
     }
-  }, [activeTab, isFeaturedOpen, archiveKey, toFollowKey]);
+  }, [activeTab, archiveKey, toFollowKey]);
 
   // Track Welcome modal views when opened
   useEffect(() => {
@@ -132,23 +118,14 @@ export default function App() {
 
       {/* Main Tab Views */}
       <main className="flex-1">
-        {/* HOME TAB: 3 Short Clickable Columns or Featured Composer Article */}
-        {activeTab === 'home' && !isFeaturedOpen && (
-          <HomeColumns
-            onOpenFeatured={handleOpenFeaturedFromHome}
-            onOpenArchive={() => handleTabChange('archive')}
-            onOpenToFollow={() => handleTabChange('to-follow')}
-          />
-        )}
 
-        {activeTab === 'home' && isFeaturedOpen && (
-          <FriedrichErnstKochPost
-            isFeatured={true}
-            onBack={() => {
-              setIsFeaturedOpen(false);
-              window.scrollTo({ top: document.getElementById('site-hero')?.offsetHeight ?? 0, behavior: 'smooth' });
-            }}
-          />
+        {(activeTab === 'home' || activeTab === 'archive' || activeTab === 'to-follow') && (
+          <section aria-label="Music collection" className="mx-4 sm:mx-6 lg:mx-8 my-8 rounded-xl border border-stone-300 bg-white p-4 sm:p-6 shadow-lg">
+            <div className="flex gap-3 mb-6 border-b border-stone-200 pb-4" role="group" aria-label="Choose collection">
+              {(['archive','to-follow'] as const).map(tab=><button key={tab} type="button" aria-pressed={activeTab===tab || (activeTab==='home' && tab==='archive')} onClick={()=>handleTabChange(tab)} className={'min-h-10 px-6 py-2 rounded border font-serif font-bold tracking-wide cursor-pointer '+((activeTab===tab || (activeTab==='home' && tab==='archive'))?'bg-stone-900 text-white border-stone-900':'bg-white text-amber-900 border-stone-300 hover:bg-amber-50')}>{tab==='archive'?'ARCHIVE':'SAMPLES'}</button>)}
+            </div>
+            {activeTab==='to-follow'?<ToFollowTab key={toFollowKey}/>:<ArchiveTab key={archiveKey}/>}
+          </section>
         )}
 
         {/* WELCOME TAB: Curator's Welcome & Historical Context */}
@@ -199,14 +176,10 @@ export default function App() {
         )}
 
         {/* TO FOLLOW TAB: Arthur Hervey, Norman O'Neill, Percy Godfrey, R. O. Morris, Percy Sherwood, Sam Hartley Braithwaite, William George Cusins, Ernest Austin, Emanuel Moór, Mary Anderson Lucas, Arthur Hinton, William Henry "Billy" Reed */}
-        {activeTab === 'to-follow' && (
-          <ToFollowTab key={toFollowKey} />
-        )}
+
 
         {/* ARCHIVE TAB: Walter Macfarren, Tobias Matthay, Francis Cunningham Woods, William Fenney, William Henry Speer */}
-        {activeTab === 'archive' && (
-          <ArchiveTab key={archiveKey} />
-        )}
+
 
         {/* CONTACT TAB: Direct Inquiry Form */}
         {activeTab === 'contact' && (

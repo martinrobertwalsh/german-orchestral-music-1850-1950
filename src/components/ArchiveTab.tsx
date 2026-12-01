@@ -1,3 +1,4 @@
+import { FriedrichErnstKochPost } from './FriedrichErnstKochPost';
 import React, { useState, useEffect, useRef } from 'react';
 import { AlbertBeckerPost } from './AlbertBeckerPost';
 import { BernhardScholzPost } from './BernhardScholzPost';
@@ -25,6 +26,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+  {id:'friedrich-ernst-koch',name:'Friedrich Ernst Koch',dates:'1862–1927',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich_ernst_koch_portrait.webp',notableWork:'Symphony No. 2 in G major (1891)',tags:['Friedrich Ernst Koch','Symphony No. 2']},
   {
     id: 'johann-joseph-abert',
     name: 'Johann Joseph Abert',
@@ -252,6 +254,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='friedrich-ernst-koch') return <FriedrichErnstKochPost onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'johann-joseph-abert') {
     return (
@@ -442,14 +445,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
 
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Header bar: Centred title on the page */}
-      <div className="border-b border-stone-200/80 pb-4 text-center">
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-amber-900">
-          ARCHIVE <span className="font-normal text-stone-500 text-lg sm:text-xl">– all complete works</span>
-        </h2>
-      </div>
-
+    <div className="w-full min-w-0">
       {/* Scrolling Carousel with archive cards */}
       <CardsCarousel
         cards={archiveCards}
