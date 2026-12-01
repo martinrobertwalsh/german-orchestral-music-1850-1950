@@ -83,7 +83,7 @@ export default function App() {
         trackPage('/to-follow', 'Samples – for consideration — Forgotten Composers');
         break;
       case 'archive':
-        trackPage('/archive', 'Archive — Forgotten Composers');
+        trackPage('/archive', 'Full Works — Forgotten Composers');
         break;
       case 'contact':
         trackPage('/contact', 'Contact — Forgotten Composers');

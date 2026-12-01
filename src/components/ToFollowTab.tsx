@@ -185,15 +185,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   if (selectedArticleId === 'karl-adolf-lorenz') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <KarlAdolfLorenzPost onBack={handleBackToCarousel} />
       </div>
     );
@@ -202,15 +194,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   if (selectedArticleId === 'august-walter') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <AugustWalterPost onBack={handleBackToCarousel} />
       </div>
     );
@@ -219,15 +203,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   if (selectedArticleId === 'heinrich-hofmann') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <HeinrichHofmannPost onBack={handleBackToCarousel} />
       </div>
     );
@@ -236,15 +212,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   if (selectedArticleId === 'max-fiedler') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <MaxFiedlerPost onBack={handleBackToCarousel} />
       </div>
     );
@@ -253,15 +221,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   if (selectedArticleId === 'peter-von-lindpaintner') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <PeterVonLindpaintnerPost onBack={handleBackToCarousel} />
       </div>
     );
@@ -270,15 +230,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   if (selectedArticleId === 'ignaz-lachner') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <IgnazLachnerPost onBack={handleBackToCarousel} />
       </div>
     );
@@ -287,15 +239,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   if (selectedArticleId === 'edmund-kretschmer') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <EdmundKretschmerPost onBack={handleBackToCarousel} />
       </div>
     );
