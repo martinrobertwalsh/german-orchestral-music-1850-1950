@@ -23,6 +23,7 @@ export interface ToFollowArticle {
 }
 
 export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
+ {id:'joseph-hartmann-stuntz',name:'Joseph Hartmann Stuntz',dates:'1793–1859',image:import.meta.env.BASE_URL+'assets/stuntz-portrait.webp',notableWork:'Frühlingseinzug (1856)',tags:['Joseph Hartmann Stuntz','Frühlingseinzug']},
   {
     id: 'ernst-naumann',
     name: 'Ernst Naumann',
@@ -174,7 +175,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
-  const sampleWorks:Record<string,{work:string;workDate:string;videoId:string}> = {"ernst-naumann":{"work":"Serenate","workDate":"1872","videoId":"Lyig6NLQ5ac"},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel","workDate":"1880","videoId":"ogHPwj-IRGs"},"august-walter":{"work":"Concert Overture in D major","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof","workDate":"1886","videoId":"35StVjTqBC0"},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor","workDate":"1882","videoId":"m1zujQwB02M"}};
+  const sampleWorks:Record<string,{work:string;workDate:string;videoId:string}> = {"joseph-hartmann-stuntz":{"work":"Frühlingseinzug","workDate":"1856","videoId":"SUy6EWD5O2U"},"ernst-naumann":{"work":"Serenate","workDate":"1872","videoId":"Lyig6NLQ5ac"},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel","workDate":"1880","videoId":"ogHPwj-IRGs"},"august-walter":{"work":"Concert Overture in D major","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof","workDate":"1886","videoId":"35StVjTqBC0"},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor","workDate":"1882","videoId":"m1zujQwB02M"}};
   const compactArticle=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedArticleId);
   const compactWork=selectedArticleId?sampleWorks[selectedArticleId]:undefined;
   if(compactArticle&&compactWork)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} {...compactWork} onBack={handleBackToCarousel}/>;
