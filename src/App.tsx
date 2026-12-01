@@ -109,7 +109,7 @@ export default function App() {
 
   return (
     <div className="w-full min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col selection:bg-amber-200 selection:text-stone-900">
-      {/* Queen's Hall Hero Section with 4 buttons directly under image: HOME · WELCOME · ARCHIVE · CONTACT */}
+      {/* Queen's Hall Hero Section with 4 buttons directly under image: HOME · WELCOME · FULL WORKS · CONTACT */}
       <HeroSection
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -125,7 +125,7 @@ export default function App() {
         {(activeTab === 'home' || activeTab === 'archive' || activeTab === 'to-follow') && (
           <section aria-label="Music collection" className="mx-4 sm:mx-6 lg:mx-8 my-8 rounded-xl border border-stone-300 bg-white p-4 sm:p-6 shadow-lg">
             <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-4 mb-4 border-b border-stone-200 pb-4"><div className="flex gap-3" role="group" aria-label="Choose collection">
-              {(['archive','to-follow'] as const).map(tab=><button key={tab} type="button" aria-pressed={collection===tab} onClick={()=>handleTabChange(tab)} className={'min-h-10 px-6 py-2 rounded border font-serif font-bold tracking-wide cursor-pointer '+((collection===tab)?'bg-stone-900 text-white border-stone-900':'bg-white text-amber-900 border-stone-300 hover:bg-amber-50')}>{tab==='archive'?'ARCHIVE':'SAMPLES'}</button>)}
+              {(['archive','to-follow'] as const).map(tab=><button key={tab} type="button" aria-pressed={collection===tab} onClick={()=>handleTabChange(tab)} className={'min-h-10 px-6 py-2 rounded border font-serif font-bold tracking-wide cursor-pointer '+((collection===tab)?'bg-stone-900 text-white border-stone-900':'bg-white text-amber-900 border-stone-300 hover:bg-amber-50')}>{tab==='archive'?'FULL WORKS':'SAMPLES'}</button>)}
             </div><div id="carousel-top-controls" className="flex justify-center"/></div>
             {collection==='to-follow'?<ToFollowTab key={toFollowKey}/>:<ArchiveTab key={archiveKey}/>}
           </section>
@@ -181,7 +181,7 @@ export default function App() {
         {/* TO FOLLOW TAB: Arthur Hervey, Norman O'Neill, Percy Godfrey, R. O. Morris, Percy Sherwood, Sam Hartley Braithwaite, William George Cusins, Ernest Austin, Emanuel Moór, Mary Anderson Lucas, Arthur Hinton, William Henry "Billy" Reed */}
 
 
-        {/* ARCHIVE TAB: Walter Macfarren, Tobias Matthay, Francis Cunningham Woods, William Fenney, William Henry Speer */}
+        {/* FULL WORKS TAB: Walter Macfarren, Tobias Matthay, Francis Cunningham Woods, William Fenney, William Henry Speer */}
 
 
         {/* CONTACT TAB: Direct Inquiry Form */}
