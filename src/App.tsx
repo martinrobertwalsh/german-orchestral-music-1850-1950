@@ -126,7 +126,7 @@ export default function App() {
             <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-4 mb-4 border-b border-stone-200 pb-4"><div className="flex gap-3" role="group" aria-label="Choose collection">
               {(['archive','to-follow'] as const).map(tab=><button key={tab} type="button" aria-pressed={collection===tab} onClick={()=>handleTabChange(tab)} className={'relative min-h-10 px-7 py-2 rounded border font-serif font-bold tracking-wide cursor-pointer '+((collection===tab)?'bg-stone-900 text-white border-stone-900':'bg-white text-amber-900 border-stone-300 hover:bg-amber-50')}>{tab==='archive'?'FULL WORKS':'SAMPLES'}<span style={{fontFamily: 'Arial, sans-serif', fontWeight: 400}} className="absolute bottom-0.5 right-1.5 text-[13px] font-semibold leading-none tabular-nums" aria-label={(tab==='archive'?ARCHIVE_ARTICLES.length:TO_FOLLOW_ARTICLES.length)+' composers'}>{tab==='archive'?ARCHIVE_ARTICLES.length:TO_FOLLOW_ARTICLES.length}</span></button>)}
             </div><div id="carousel-top-controls" className="flex justify-end sm:col-start-3"/></div>
-            {collection==='to-follow'?<ToFollowTab key={toFollowKey}/>:<ArchiveTab key={archiveKey}/>}
+            <div key={collection} className="collection-fade-in min-w-0">{collection==='to-follow'?<ToFollowTab key={toFollowKey}/>:<ArchiveTab key={archiveKey}/>}</div>
           </section>
         )}
 
