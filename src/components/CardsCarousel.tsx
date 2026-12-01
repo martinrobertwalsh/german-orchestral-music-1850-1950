@@ -1,5 +1,7 @@
-import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
+
+const savedCarouselPositions = new Map<string, number>();
 
 export interface CarouselCard {
   id: string;
@@ -38,6 +40,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   alphaIndexTitle = 'Archive Composers (A–Z)',
 }) => {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const positionKey = cards.map(card=>card.id).join('|');
+  useLayoutEffect(()=>{const el=carouselRef.current;if(!el)return;el.scrollTo({left:savedCarouselPositions.get(positionKey)??0,behavior:'instant'});const save=()=>savedCarouselPositions.set(positionKey,el.scrollLeft);el.addEventListener('scroll',save,{passive:true});return()=>{save();el.removeEventListener('scroll',save);};},[positionKey]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMouseDown, setIsMouseDown] = useState(false);
   const [isAlphaModalOpen, setIsAlphaModalOpen] = useState(false);
