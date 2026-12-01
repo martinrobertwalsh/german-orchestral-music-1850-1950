@@ -334,27 +334,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   </div>
 
                   {/* Actions / Status footer */}
-                  <div className="mt-5 pt-3 border-t border-stone-200/80 flex items-center justify-between">
-                    {onSelectCard ? (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectCard(article.id);
-                          window.scrollTo({ top: 380, behavior: 'smooth' });
-                        }}
-                        className="text-xs sm:text-sm font-semibold text-stone-800 hover:text-amber-900 flex items-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <BookOpen className="w-4 h-4 text-amber-900" />
-                        <span>Full Archival Page</span>
-                      </button>
-                    ) : (
-                      <span className="text-xs sm:text-sm font-serif italic text-stone-400 flex items-center gap-1.5 select-none">
-                        <BookOpen className="w-4 h-4 text-stone-300" />
-                        <span>Full Archival Page</span>
-                      </span>
-                    )}
-                  </div>
+
                 </div>
               </article>
             );
