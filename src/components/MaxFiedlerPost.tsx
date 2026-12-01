@@ -102,7 +102,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Lustspiel-Ouvertüre in E major, Op. 11 (1914)
+                      Lustspiel-Ouvertüre in E major (1914)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                   </button>
@@ -121,7 +121,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
             </p>
 
             <p>
-              Although conducting occupied the greater part of his career, Fiedler wrote a polished body of orchestral, chamber and vocal music rooted in the Brahmsian tradition. His <em>Lustspiel-Ouvertüre</em> (Comedy Overture) in E major, Op. 11 — dedicated to the Berlin Philharmonic Orchestra and published by Ries &amp; Erler in 1914 — is scored for full Romantic orchestra with harp and displays an engaging blend of orchestral wit, contrapuntal craft and warm lyricism.
+              Although conducting occupied the greater part of his career, Fiedler wrote a polished body of orchestral, chamber and vocal music rooted in the Brahmsian tradition. His <em>Lustspiel-Ouvertüre</em> (Comedy Overture) in E major — dedicated to the Berlin Philharmonic Orchestra and published by Ries &amp; Erler in 1914 — is scored for full Romantic orchestra with harp and displays an engaging blend of orchestral wit, contrapuntal craft and warm lyricism.
             </p>
 
             <p>
@@ -134,7 +134,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
         <section id="fiedler-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Lustspiel-Ouvertüre in E major, Op. 11 (1914)
+              Lustspiel-Ouvertüre in E major (1914)
             </h2>
 
             {/* Embedded YouTube Recording */}
@@ -144,7 +144,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
               title="Max Fiedler - Lustspiel Overture SAMPLE"
               caption={
                 <>
-                  Max Fiedler — <em>Lustspiel-Ouvertüre in E major</em>, Op. 11 (1914){' '}
+                  Max Fiedler — <em>Lustspiel-Ouvertüre in E major</em> (1914){' '}
                   <strong className="font-bold">SAMPLE</strong>
                 </>
               }

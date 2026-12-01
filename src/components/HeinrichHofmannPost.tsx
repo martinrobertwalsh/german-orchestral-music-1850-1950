@@ -102,7 +102,7 @@ export const HeinrichHofmannPost: React.FC<HeinrichHofmannPostProps> = ({
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Im Schlosshof — Suite for Orchestra, Op. 78 (1886)
+                      Im Schlosshof — Suite for Orchestra (1886)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                   </button>
@@ -117,11 +117,11 @@ export const HeinrichHofmannPost: React.FC<HeinrichHofmannPostProps> = ({
 
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-4 text-left">
             <p>
-              Beginning his career as a pianist and teacher in Berlin, Hofmann scored his first notable success with the comic opera <em>Cartouche</em> (1869) and achieved international acclaim with his <em>Hungarian Suite</em>, Op. 16 (1873) and the <em>Frithjof Symphony</em>, Op. 22. Thereafter he devoted himself entirely to composition, being elected a member of the Berlin Royal Academy of Arts in 1882 and joining its senate in 1898.
+              Beginning his career as a pianist and teacher in Berlin, Hofmann scored his first notable success with the comic opera <em>Cartouche</em> (1869) and achieved international acclaim with his <em>Hungarian Suite</em> (1873) and the <em>Frithjof Symphony</em>. Thereafter he devoted himself entirely to composition, being elected a member of the Berlin Royal Academy of Arts in 1882 and joining its senate in 1898.
             </p>
 
             <p>
-              His orchestral suite <em>Im Schlosshof</em> (In the Castle Courtyard), Op. 78, published by Breitkopf &amp; Härtel in 1886, exemplifies the melodic fluency, classical poise and picturesque orchestral colour that made his music a staple of late nineteenth-century German concert programmes.
+              His orchestral suite <em>Im Schlosshof</em> (In the Castle Courtyard), published by Breitkopf &amp; Härtel in 1886, exemplifies the melodic fluency, classical poise and picturesque orchestral colour that made his music a staple of late nineteenth-century German concert programmes.
             </p>
 
             <p>
@@ -134,7 +134,7 @@ export const HeinrichHofmannPost: React.FC<HeinrichHofmannPostProps> = ({
         <section id="hofmann-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Im Schlosshof — Suite for Orchestra, Op. 78 (1886)
+              Im Schlosshof — Suite for Orchestra (1886)
             </h2>
 
             {/* Embedded YouTube Recording */}
@@ -144,7 +144,7 @@ export const HeinrichHofmannPost: React.FC<HeinrichHofmannPostProps> = ({
               title="Heinrich Hofmann - Im Schlosshof SAMPLE"
               caption={
                 <>
-                  Heinrich Hofmann — <em>Im Schlosshof</em>, Op. 78 (1886){' '}
+                  Heinrich Hofmann — <em>Im Schlosshof</em> (1886){' '}
                   <strong className="font-bold">SAMPLE</strong>
                 </>
               }

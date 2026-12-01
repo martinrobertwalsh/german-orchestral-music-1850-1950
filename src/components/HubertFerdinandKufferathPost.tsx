@@ -161,7 +161,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
             </p>
 
             <p>
-              His <em>Symphony in C major</em>, Op. 15, dedicated to King Leopold I of Belgium, was first published by Simrock in 1849. It follows a four-movement design: <em>Allegro moderato</em>, <em>Andante con moto</em>, <em>Scherzo</em> and <em>Allegro molto</em>. Written for an orchestra including four horns and three trombones, it represents a substantial contribution to his instrumental output.
+              His <em>Symphony in C major</em>, dedicated to King Leopold I of Belgium, was first published by Simrock in 1849. It follows a four-movement design: <em>Allegro moderato</em>, <em>Andante con moto</em>, <em>Scherzo</em> and <em>Allegro molto</em>. Written for an orchestra including four horns and three trombones, it represents a substantial contribution to his instrumental output.
             </p>
           </div>
         </section>
@@ -187,9 +187,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -211,12 +209,12 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={kufferathScorePlate}
-                alt="Hubert Kufferath — Symphony in C major, Op. 15, manuscript title page (Bibliothèque Royale de Belgique) and opening full score (Allegro moderato)"
+                alt="Hubert Kufferath — Symphony in C major, manuscript title page (Bibliothèque Royale de Belgique) and opening full score (Allegro moderato)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Manuscript score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony in C major</em>, Op. 15 &mdash; I. Allegro moderato (Bibliothèque Royale de Belgique)
+                    <em>Symphony in C major</em> &mdash; I. Allegro moderato (Bibliothèque Royale de Belgique)
                   </>
                 }
               />
@@ -236,7 +234,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
           ]}
         >
           <p>
-            First published by Simrock in 1849 and dedicated to King Leopold I of Belgium, Kufferath&rsquo;s <em>Symphony in C major</em>, Op. 15 is laid out in four movements &mdash; <em>Allegro moderato</em>, <em>Andante con moto</em>, <em>Scherzo</em> and <em>Allegro molto</em> &mdash; for an orchestra with four horns and three trombones.
+            First published by Simrock in 1849 and dedicated to King Leopold I of Belgium, Kufferath&rsquo;s <em>Symphony in C major</em> is laid out in four movements &mdash; <em>Allegro moderato</em>, <em>Andante con moto</em>, <em>Scherzo</em> and <em>Allegro molto</em> &mdash; for an orchestra with four horns and three trombones.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

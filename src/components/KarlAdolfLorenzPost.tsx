@@ -102,7 +102,7 @@ export const KarlAdolfLorenzPost: React.FC<KarlAdolfLorenzPostProps> = ({
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      In der Dämmerung und Frühlingsjubel, Op. 19 (1880)
+                      In der Dämmerung und Frühlingsjubel (1880)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                   </button>
@@ -121,7 +121,7 @@ export const KarlAdolfLorenzPost: React.FC<KarlAdolfLorenzPostProps> = ({
             </p>
 
             <p>
-              Alongside large-scale oratorios such as <em>Otto der Große</em>, <em>Golgatha</em> and <em>Das Licht</em>, stage works and a symphony, Lorenz composed <em>In der Dämmerung und Frühlingsjubel</em> (At Dusk and Spring Rejoicing), Op. 19. Published by Carl Simon in Berlin in 1880 as two orchestral tone-pictures (<em>Zwei Tonbilder für Orchester</em>), the pairing contrasts atmospheric twilight lyricism with buoyant, celebratory orchestral vigour.
+              Alongside large-scale oratorios such as <em>Otto der Große</em>, <em>Golgatha</em> and <em>Das Licht</em>, stage works and a symphony, Lorenz composed <em>In der Dämmerung und Frühlingsjubel</em> (At Dusk and Spring Rejoicing). Published by Carl Simon in Berlin in 1880 as two orchestral tone-pictures (<em>Zwei Tonbilder für Orchester</em>), the pairing contrasts atmospheric twilight lyricism with buoyant, celebratory orchestral vigour.
             </p>
 
             <p>
@@ -134,7 +134,7 @@ export const KarlAdolfLorenzPost: React.FC<KarlAdolfLorenzPostProps> = ({
         <section id="lorenz-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              In der Dämmerung und Frühlingsjubel, Op. 19 (1880)
+              In der Dämmerung und Frühlingsjubel (1880)
             </h2>
 
             {/* Embedded YouTube Recording */}
@@ -144,7 +144,7 @@ export const KarlAdolfLorenzPost: React.FC<KarlAdolfLorenzPostProps> = ({
               title="Karl Adolf Lorenz - In der Dämmerung und Frühlingsjubel SAMPLE"
               caption={
                 <>
-                  Karl Adolf Lorenz — <em>In der Dämmerung und Frühlingsjubel</em>, Op. 19 (1880){' '}
+                  Karl Adolf Lorenz — <em>In der Dämmerung und Frühlingsjubel</em> (1880){' '}
                   <strong className="font-bold">SAMPLE</strong>
                 </>
               }

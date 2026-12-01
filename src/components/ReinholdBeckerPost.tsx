@@ -161,7 +161,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
             </p>
 
             <p>
-              His <em>Symphony in C major</em>, Op. 140, published by F. E. C. Leuckart in 1907, is a substantial late orchestral work. Its four movements comprise an opening <em>Andante–Allegro</em>, an <em>Andante</em>, a <em>Scherzo-Idyll</em> and a <em>Moderato</em> finale. The score employs a large orchestra, including piccolo, cor anglais, bass clarinet, harp and an expanded brass section.
+              His <em>Symphony in C major</em>, published by F. E. C. Leuckart in 1907, is a substantial late orchestral work. Its four movements comprise an opening <em>Andante–Allegro</em>, an <em>Andante</em>, a <em>Scherzo-Idyll</em> and a <em>Moderato</em> finale. The score employs a large orchestra, including piccolo, cor anglais, bass clarinet, harp and an expanded brass section.
             </p>
 
             <p>
@@ -191,9 +191,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -215,12 +213,12 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={beckerScorePlate}
-                alt="Reinhold Becker — Symphony in C major, Op. 140, original F. E. C. Leuckart title page and opening score (Erster Satz: Ruhig bewegt, Andante)"
+                alt="Reinhold Becker — Symphony in C major, original F. E. C. Leuckart title page and opening score (Erster Satz: Ruhig bewegt, Andante)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony in C major</em>, Op. 140 &mdash; Erster Satz: Ruhig bewegt (Andante) (F. E. C. Leuckart, Leipzig, 1907)
+                    <em>Symphony in C major</em> &mdash; Erster Satz: Ruhig bewegt (Andante) (F. E. C. Leuckart, Leipzig, 1907)
                   </>
                 }
               />
@@ -240,7 +238,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
           ]}
         >
           <p>
-            Published by F. E. C. Leuckart in 1907, Becker&rsquo;s late <em>Symphony in C major</em>, Op. 140 comprises an opening <em>Andante&ndash;Allegro</em>, an <em>Andante</em>, a <em>Scherzo-Idyll</em> and a <em>Moderato</em> finale, scored for an expanded orchestra with piccolo, cor anglais, bass clarinet and harp.
+            Published by F. E. C. Leuckart in 1907, Becker&rsquo;s late <em>Symphony in C major</em> comprises an opening <em>Andante&ndash;Allegro</em>, an <em>Andante</em>, a <em>Scherzo-Idyll</em> and a <em>Moderato</em> finale, scored for an expanded orchestra with piccolo, cor anglais, bass clarinet and harp.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

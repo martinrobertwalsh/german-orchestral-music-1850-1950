@@ -142,7 +142,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Symphony No. 4 in B minor, Op. 80 (1851)
+                      Symphony No. 4 in B minor (1851)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                   </button>
@@ -165,7 +165,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
             </p>
 
             <p>
-              The <em>Symphony No. 4 in B minor</em>, Op. 80, published in 1851, belongs to his mature Berlin years. Its four movements are an <em>Allegro</em>, <em>Larghetto con moto</em>, <em>Moderato arioso</em> and an <em>Allegro molto vivace</em> finale.
+              The <em>Symphony No. 4 in B minor</em>, published in 1851, belongs to his mature Berlin years. Its four movements are an <em>Allegro</em>, <em>Larghetto con moto</em>, <em>Moderato arioso</em> and an <em>Allegro molto vivace</em> finale.
             </p>
 
             <p>
@@ -178,7 +178,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
         <section id="taubert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 4 in B minor, Op. 80 (1851)
+              Symphony No. 4 in B minor (1851)
             </h2>
 
             {/* Embedded YouTube Recording */}
@@ -188,16 +188,14 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
               title="Wilhelm Taubert - Symphony No. 4 in B minor"
               caption={
                 <>
-                  Wilhelm Taubert — <em>Symphony No. 4 in B minor</em>, Op. 80 (1851)
+                  Wilhelm Taubert — <em>Symphony No. 4 in B minor</em> (1851)
                 </>
               }
             />
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -219,12 +217,12 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={taubertScorePlate}
-                alt="Wilhelm Taubert — Symphony No. 4 in B minor, Op. 80, original Ed. Bote & G. Bock title page and opening score (Allegro)"
+                alt="Wilhelm Taubert — Symphony No. 4 in B minor, original Ed. Bote & G. Bock title page and opening score (Allegro)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony No. 4 in B minor</em>, Op. 80 &mdash; I. Allegro (Ed. Bote &amp; G. Bock, 1851)
+                    <em>Symphony No. 4 in B minor</em> &mdash; I. Allegro (Ed. Bote &amp; G. Bock, 1851)
                   </>
                 }
               />
@@ -244,7 +242,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
           ]}
         >
           <p>
-            Published by Ed. Bote &amp; G. Bock in 1851 during Taubert&rsquo;s Berlin years as court Kapellmeister, the <em>Symphony No. 4 in B minor</em>, Op. 80 is cast in four movements: <em>Allegro</em>, <em>Larghetto con moto</em>, <em>Moderato arioso</em> and <em>Allegro molto vivace</em>.
+            Published by Ed. Bote &amp; G. Bock in 1851 during Taubert&rsquo;s Berlin years as court Kapellmeister, the <em>Symphony No. 4 in B minor</em> is cast in four movements: <em>Allegro</em>, <em>Larghetto con moto</em>, <em>Moderato arioso</em> and <em>Allegro molto vivace</em>.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

@@ -28,8 +28,8 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     name: 'Ernst Naumann',
     dates: '1832–1910',
     image: `${import.meta.env.BASE_URL}assets/aistudio/naumann-carousel-matched.webp`,
-    notableWork: 'Serenate, Op. 10 — opening of 1st movement',
-    tags: ['Ernst Naumann', 'Serenate', 'Serenade', 'Op. 10']
+    notableWork: 'Serenate — opening of 1st movement',
+    tags: ['Ernst Naumann', 'Serenate', 'Serenade', '']
   },
   {
     id: 'karl-adolf-lorenz',
@@ -40,7 +40,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     tags: [
       'Karl Adolf Lorenz',
       'In der Dämmerung und Frühlingsjubel',
-      'Op. 19',
+      '',
       'Stettin',
       'Berlin',
       'Tone-Pictures'
@@ -56,7 +56,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
       'August Walter',
       'Concert Overture',
       'Konzert-Ouvertüre',
-      'Op. 16',
+      '',
       'Stuttgart',
       'Basel',
       'Overture'
@@ -71,7 +71,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     tags: [
       'Heinrich Hofmann',
       'Im Schlosshof',
-      'Op. 78',
+      '',
       'Berlin',
       'Orchestral Suite'
     ]
@@ -85,7 +85,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     tags: [
       'Max Fiedler',
       'Lustspiel-Ouvertüre',
-      'Op. 11',
+      '',
       'Hamburg',
       'Boston',
       'Essen',
@@ -132,7 +132,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     tags: [
       'Edmund Kretschmer',
       'Dramatisches Tongedicht',
-      'Op. 32',
+      '',
       'Dresden',
       'Die Folkunger',
       'Die Geisterschlacht',
@@ -174,13 +174,13 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
-  const sampleWorks:Record<string,{work:string;workDate:string;videoId:string}> = {"ernst-naumann":{"work":"Serenate, Op. 10","workDate":"1872","videoId":"Lyig6NLQ5ac"},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel, Op. 19","workDate":"1880","videoId":"ogHPwj-IRGs"},"august-walter":{"work":"Concert Overture in D major, Op. 16","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof, Op. 78","workDate":"1886","videoId":"35StVjTqBC0"},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major, Op. 11","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor, Op. 32","workDate":"1882","videoId":"m1zujQwB02M"}};
+  const sampleWorks:Record<string,{work:string;workDate:string;videoId:string}> = {"ernst-naumann":{"work":"Serenate","workDate":"1872","videoId":"Lyig6NLQ5ac"},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel","workDate":"1880","videoId":"ogHPwj-IRGs"},"august-walter":{"work":"Concert Overture in D major","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof","workDate":"1886","videoId":"35StVjTqBC0"},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor","workDate":"1882","videoId":"m1zujQwB02M"}};
   const compactArticle=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedArticleId);
   const compactWork=selectedArticleId?sampleWorks[selectedArticleId]:undefined;
   if(compactArticle&&compactWork)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} {...compactWork} onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {
-    return <ShortSamplePost id="naumann" name="Ernst Naumann" dates="1832–1910" work="Serenate, Op. 10" videoId="Lyig6NLQ5ac" onBack={handleBackToCarousel} />;
+    return <ShortSamplePost id="naumann" name="Ernst Naumann" dates="1832–1910" work="Serenate" videoId="Lyig6NLQ5ac" onBack={handleBackToCarousel} />;
   }
   if (selectedArticleId === 'karl-adolf-lorenz') {
     return (

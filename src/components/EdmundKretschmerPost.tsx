@@ -104,7 +104,7 @@ export const EdmundKretschmerPost: React.FC<EdmundKretschmerPostProps> = ({
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Dramatisches Tongedicht in G minor, Op. 32 (1882)
+                      Dramatisches Tongedicht in G minor (1882)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                   </button>
@@ -123,7 +123,7 @@ export const EdmundKretschmerPost: React.FC<EdmundKretschmerPostProps> = ({
             </p>
 
             <p>
-              The <em>Dramatisches Tongedicht in G minor</em>, Op. 32, published by Kistner in 1882, represents his work for the concert orchestra. This single-movement dramatic tone poem employs a substantial ensemble, including four horns, three trombones, percussion and optional harp.
+              The <em>Dramatisches Tongedicht in G minor</em>, published by Kistner in 1882, represents his work for the concert orchestra. This single-movement dramatic tone poem employs a substantial ensemble, including four horns, three trombones, percussion and optional harp.
             </p>
 
             <p>
@@ -136,17 +136,17 @@ export const EdmundKretschmerPost: React.FC<EdmundKretschmerPostProps> = ({
         <section id="kretschmer-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Dramatisches Tongedicht in G minor, Op. 32 (1882)
+              Dramatisches Tongedicht in G minor (1882)
             </h2>
 
             {/* Embedded YouTube Recording */}
             <FramedYouTubePlayer
               player={workPlayer}
               iframeId="kretschmer-work-youtube-player"
-              title="Edmund Kretschmer - Dramatisches Tongedicht in G minor, Op. 32"
+              title="Edmund Kretschmer - Dramatisches Tongedicht in G minor"
               caption={
                 <>
-                  Edmund Kretschmer — <em>Dramatisches Tongedicht in G minor</em>, Op. 32 (1882){' '}
+                  Edmund Kretschmer — <em>Dramatisches Tongedicht in G minor</em> (1882){' '}
                   <strong className="font-bold">SAMPLE</strong>
                 </>
               }
@@ -155,12 +155,12 @@ export const EdmundKretschmerPost: React.FC<EdmundKretschmerPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={kretschmerScorePlate}
-                alt="Edmund Kretschmer — Dramatisches Tongedicht für grosses Orchester, Op. 32, original Fr. Kistner title page and opening score (Bewegt und energisch)"
+                alt="Edmund Kretschmer — Dramatisches Tongedicht für grosses Orchester, original Fr. Kistner title page and opening score (Bewegt und energisch)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Dramatisches Tongedicht in G minor</em>, Op. 32 &mdash; Bewegt und energisch (Fr. Kistner, 1882)
+                    <em>Dramatisches Tongedicht in G minor</em> &mdash; Bewegt und energisch (Fr. Kistner, 1882)
                   </>
                 }
               />

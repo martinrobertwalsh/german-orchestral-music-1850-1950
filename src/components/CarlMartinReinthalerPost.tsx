@@ -154,7 +154,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
             </p>
 
             <p>
-              Reinthaler&rsquo;s own compositions were chiefly vocal, including sacred choral music, songs, the oratorio <em>Jephtha und seine Tochter</em> and the operas <em>Edda</em> and <em>Das Käthchen von Heilbronn</em>. His instrumental output was comparatively small, making the <em>Symphony in D major</em>, Op. 12 a particularly significant work. Published by Breitkopf &amp; Härtel in 1863 and dedicated to the Musical Society of Cologne, it follows a four-movement design, with a slow introduction to the opening movement, an <em>Andante con moto</em>, a lively scherzo and a finale beginning <em>Un poco maestoso e tranquillo</em>.
+              Reinthaler&rsquo;s own compositions were chiefly vocal, including sacred choral music, songs, the oratorio <em>Jephtha und seine Tochter</em> and the operas <em>Edda</em> and <em>Das Käthchen von Heilbronn</em>. His instrumental output was comparatively small, making the <em>Symphony in D major</em> a particularly significant work. Published by Breitkopf &amp; Härtel in 1863 and dedicated to the Musical Society of Cologne, it follows a four-movement design, with a slow introduction to the opening movement, an <em>Andante con moto</em>, a lively scherzo and a finale beginning <em>Un poco maestoso e tranquillo</em>.
             </p>
 
             <p>
@@ -182,7 +182,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
                 composerName: 'Carl Martin Reinthaler',
                 dates: '1822–1896',
                 workTitle: 'Symphony',
-                workSubtitle: 'in D major, Op. 12',
+                workSubtitle: 'in D major',
                 footerText: 'Orchestral Music 1850–1950',
               }}
               caption={
@@ -194,9 +194,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -218,12 +216,12 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={reinthalerScorePlate}
-                alt="Carl Martin Reinthaler — Symphony in D major, Op. 12, original Breitkopf & Härtel title page (Joseph Joachim-Nachlaß) and opening full score (Andante sostenuto)"
+                alt="Carl Martin Reinthaler — Symphony in D major, original Breitkopf & Härtel title page (Joseph Joachim-Nachlaß) and opening full score (Andante sostenuto)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony in D major</em>, Op. 12 &mdash; I. Andante sostenuto (Breitkopf &amp; Härtel, Leipzig, 1863)
+                    <em>Symphony in D major</em> &mdash; I. Andante sostenuto (Breitkopf &amp; Härtel, Leipzig, 1863)
                   </>
                 }
               />
@@ -243,7 +241,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
           ]}
         >
           <p>
-            Published by Breitkopf &amp; Härtel in 1863 and dedicated to the Musical Society of Cologne, Reinthaler&rsquo;s <em>Symphony in D major</em>, Op. 12 pairs a slow introduction and <em>Allegro</em> with an <em>Andante con moto</em>, a lively <em>Scherzo</em> and a finale opening <em>Un poco maestoso e tranquillo</em>.
+            Published by Breitkopf &amp; Härtel in 1863 and dedicated to the Musical Society of Cologne, Reinthaler&rsquo;s <em>Symphony in D major</em> pairs a slow introduction and <em>Allegro</em> with an <em>Andante con moto</em>, a lively <em>Scherzo</em> and a finale opening <em>Un poco maestoso e tranquillo</em>.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

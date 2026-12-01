@@ -161,11 +161,11 @@ export const AlbertBeckerPost: React.FC<AlbertBeckerPostProps> = ({
             </p>
 
             <p>
-              Becker&rsquo;s wider reputation developed through his <em>Great Mass in B-flat minor</em>, Op. 16, first performed in Leipzig in 1878. Other substantial works included the <em>Reformation Cantata</em>, the oratorio <em>Selig aus Gnade</em>, motets, psalm settings and songs. His writing combined a strong command of counterpoint with expressive Romantic harmony.
+              Becker&rsquo;s wider reputation developed through his <em>Great Mass in B-flat minor</em>, first performed in Leipzig in 1878. Other substantial works included the <em>Reformation Cantata</em>, the oratorio <em>Selig aus Gnade</em>, motets, psalm settings and songs. His writing combined a strong command of counterpoint with expressive Romantic harmony.
             </p>
 
             <p>
-              In 1881 he became a composition teacher at the Scharwenka Conservatory, and in 1889 he assumed leadership of Berlin&rsquo;s Royal Cathedral Choir. His pupils included Jean Sibelius, who studied counterpoint with him in 1889–90. Alongside his choral music, Becker also composed instrumental works, including the <em>Concertstück</em>, Op. 66, for violin and orchestra. He died in Berlin on 10 January 1899, aged sixty-four.
+              In 1881 he became a composition teacher at the Scharwenka Conservatory, and in 1889 he assumed leadership of Berlin&rsquo;s Royal Cathedral Choir. His pupils included Jean Sibelius, who studied counterpoint with him in 1889–90. Alongside his choral music, Becker also composed instrumental works, including the <em>Concertstück</em>, for violin and orchestra. He died in Berlin on 10 January 1899, aged sixty-four.
             </p>
           </div>
         </section>
@@ -191,9 +191,7 @@ export const AlbertBeckerPost: React.FC<AlbertBeckerPostProps> = ({
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}

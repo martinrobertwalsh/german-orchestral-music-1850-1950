@@ -179,7 +179,7 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
                 composerName: 'Heinrich Reuss',
                 dates: '1855–1910',
                 workTitle: 'Symphony No. 1',
-                workSubtitle: 'in C minor, Op. 10',
+                workSubtitle: 'in C minor',
                 footerText: 'Orchestral Music 1850–1950',
               }}
               caption={
@@ -191,9 +191,7 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -215,12 +213,12 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={reussScorePlate}
-                alt="Heinrich XXIV, Prinz Reuss — Symphony No. 1 in C minor, Op. 10, original Bartholf Senff title page (Joseph Joachim-Nachlaß) and opening full score (Assai sostenuto)"
+                alt="Heinrich XXIV, Prinz Reuss — Symphony No. 1 in C minor, original Bartholf Senff title page (Joseph Joachim-Nachlaß) and opening full score (Assai sostenuto)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony No. 1 in C minor</em>, Op. 10 &mdash; I. Assai sostenuto (Bartholf Senff, Leipzig, 1892)
+                    <em>Symphony No. 1 in C minor</em> &mdash; I. Assai sostenuto (Bartholf Senff, Leipzig, 1892)
                   </>
                 }
               />
@@ -240,7 +238,7 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
           ]}
         >
           <p>
-            The first of six symphonies by Heinrich XXIV, Prince Reuss of Köstritz, the <em>Symphony No. 1 in C minor</em>, Op. 10 (1892) is laid out in three movements &mdash; <em>Assai sostenuto</em>, <em>Andante</em> and <em>Allegro molto</em>.
+            The first of six symphonies by Heinrich XXIV, Prince Reuss of Köstritz, the <em>Symphony No. 1 in C minor</em> (1892) is laid out in three movements &mdash; <em>Assai sostenuto</em>, <em>Andante</em> and <em>Allegro molto</em>.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

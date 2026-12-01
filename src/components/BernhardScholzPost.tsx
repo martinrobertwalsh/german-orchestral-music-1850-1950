@@ -176,7 +176,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                       className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                        Symphony No. 1 in B-flat major, Op. 60
+                        Symphony No. 1 in B-flat major
                       </div>
                       <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                     </button>
@@ -187,7 +187,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                       className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                        Symphony No. 2 in A minor, Op. 80
+                        Symphony No. 2 in A minor
                       </div>
                       <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                     </button>
@@ -207,7 +207,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             </p>
 
             <p>
-              His substantial output includes operas, choral works, chamber music, songs and orchestral compositions. Among the latter are <em>Symphony No. 1 in B-flat major</em>, Op. 60, <em>Symphony No. 2 in A minor</em>, Op. 80, and the <em>Piano Concerto in B major</em>, Op. 57. His music reflects his allegiance to the Classical and Romantic traditions, with particular attention to formal construction and craftsmanship.
+              His substantial output includes operas, choral works, chamber music, songs and orchestral compositions. Among the latter are <em>Symphony No. 1 in B-flat major</em>, <em>Symphony No. 2 in A minor</em>, and the <em>Piano Concerto in B major</em>. His music reflects his allegiance to the Classical and Romantic traditions, with particular attention to formal construction and craftsmanship.
             </p>
 
             <p>
@@ -220,7 +220,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
         <section id="scholz-audio-sym1" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 1 in B-flat major, Op. 60
+              Symphony No. 1 in B-flat major
             </h2>
 
             {/* Embedded YouTube Recording */}
@@ -230,16 +230,14 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
               title="Bernhard Scholz - Symphony No. 1 in B-flat major"
               caption={
                 <>
-                  Bernhard Scholz — <em>Symphony No. 1 in B-flat major</em>, Op. 60
+                  Bernhard Scholz — <em>Symphony No. 1 in B-flat major</em>
                 </>
               }
             />
 
             {/* Quick Movement Jump Buttons Bar under Symphony No. 1 */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {sym1MovementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -261,12 +259,12 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={scholzSym1ScorePlate}
-                alt="Bernhard Scholz — Symphony No. 1 in B-flat major, Op. 60, original Julius Hainauer title page and opening score (I. Allegro)"
+                alt="Bernhard Scholz — Symphony No. 1 in B-flat major, original Julius Hainauer title page and opening score (I. Allegro)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony No. 1 in B-flat major</em>, Op. 60 &mdash; I. Allegro (Julius Hainauer, Breslau)
+                    <em>Symphony No. 1 in B-flat major</em> &mdash; I. Allegro (Julius Hainauer, Breslau)
                   </>
                 }
               />
@@ -278,7 +276,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
         <section id="scholz-audio-sym2" className="mt-12 pt-6 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 2 in A minor, Op. 80
+              Symphony No. 2 in A minor
             </h2>
 
             {/* Embedded YouTube Recording */}
@@ -288,16 +286,14 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
               title="Bernhard Scholz - Symphony No. 2 in A minor"
               caption={
                 <>
-                  Bernhard Scholz — <em>Symphony No. 2 in A minor</em>, Op. 80
+                  Bernhard Scholz — <em>Symphony No. 2 in A minor</em>
                 </>
               }
             />
 
             {/* Quick Movement Jump Buttons Bar under Symphony No. 2 */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {sym2MovementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -319,12 +315,12 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={scholzSym2ScorePlate}
-                alt="Bernhard Scholz — Symphony No. 2 in A minor, Op. 80, original Julius Hainauer title page and opening score (I. Allegro deciso)"
+                alt="Bernhard Scholz — Symphony No. 2 in A minor, original Julius Hainauer title page and opening score (I. Allegro deciso)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony No. 2 in A minor</em>, Op. 80 &mdash; I. Allegro deciso (Julius Hainauer, Breslau)
+                    <em>Symphony No. 2 in A minor</em> &mdash; I. Allegro deciso (Julius Hainauer, Breslau)
                   </>
                 }
               />
@@ -351,7 +347,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
           ]}
         >
           <p>
-            Both the <em>Symphony No. 1 in B-flat major</em>, Op. 60 and the <em>Symphony No. 2 in A minor</em>, Op. 80 reflect Scholz&rsquo;s enduring allegiance to the Classical and Romantic symphonic traditions associated with Brahms, Clara Schumann and Joseph Joachim.
+            Both the <em>Symphony No. 1 in B-flat major</em> and the <em>Symphony No. 2 in A minor</em> reflect Scholz&rsquo;s enduring allegiance to the Classical and Romantic symphonic traditions associated with Brahms, Clara Schumann and Joseph Joachim.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

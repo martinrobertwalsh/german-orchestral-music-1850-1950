@@ -159,7 +159,7 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
             </p>
 
             <p>
-              His music drew particularly on the Romantic traditions of Schumann and Weber, combining lyrical writing with strong rhythmic contrasts. His orchestral output includes three symphonies, two serenades, concert overtures, variations and a three-movement <em>Ballade</em>. The <em>Symphony No. 1 in B-flat major</em>, Op. 31, was completed in September 1879 and first performed in Berlin on 15 December 1881 under Joseph Joachim. Published in 1883 and dedicated to Niels Gade, it concludes with an extended theme and variations.
+              His music drew particularly on the Romantic traditions of Schumann and Weber, combining lyrical writing with strong rhythmic contrasts. His orchestral output includes three symphonies, two serenades, concert overtures, variations and a three-movement <em>Ballade</em>. The <em>Symphony No. 1 in B-flat major</em>, was completed in September 1879 and first performed in Berlin on 15 December 1881 under Joseph Joachim. Published in 1883 and dedicated to Niels Gade, it concludes with an extended theme and variations.
             </p>
 
             <p>
@@ -189,9 +189,7 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -213,12 +211,12 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={rudorffScorePlate}
-                alt="Ernst Rudorff — Symphony No. 1 in B-flat major, Op. 31, original Ed. Bote & G. Bock title page and opening score (Allegro vivace)"
+                alt="Ernst Rudorff — Symphony No. 1 in B-flat major, original Ed. Bote & G. Bock title page and opening score (Allegro vivace)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony No. 1 in B-flat major</em>, Op. 31 &mdash; I. Allegro vivace (Ed. Bote &amp; G. Bock, 1883)
+                    <em>Symphony No. 1 in B-flat major</em> &mdash; I. Allegro vivace (Ed. Bote &amp; G. Bock, 1883)
                   </>
                 }
               />
@@ -238,7 +236,7 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
           ]}
         >
           <p>
-            Completed in September 1879, first performed in Berlin under Joseph Joachim on 15 December 1881 and published in 1883 with a dedication to Niels Gade, Rudorff&rsquo;s <em>Symphony No. 1 in B-flat major</em>, Op. 31 concludes with an extended theme and variations.
+            Completed in September 1879, first performed in Berlin under Joseph Joachim on 15 December 1881 and published in 1883 with a dedication to Niels Gade, Rudorff&rsquo;s <em>Symphony No. 1 in B-flat major</em> concludes with an extended theme and variations.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

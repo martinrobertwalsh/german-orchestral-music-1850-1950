@@ -193,7 +193,7 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
 
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-4 text-left">
             <p>
-              In 1891, Koch presented a concert of his own music with the Berlin Philharmonic at the Sing-Akademie and won the Mendelssohn Prize for his String Trio, Op. 9. Both of his symphonies appeared in print that year, the First in D minor, <em>Von der Nordsee</em>, Op. 4, and the Second in G major, Op. 10. He also wrote three operas, chamber music, songs and large-scale choral works, including the oratorio <em>Von den Tageszeiten</em>.
+              In 1891, Koch presented a concert of his own music with the Berlin Philharmonic at the Sing-Akademie and won the Mendelssohn Prize for his String Trio. Both of his symphonies appeared in print that year, the First in D minor, <em>Von der Nordsee</em>, and the Second in G major. He also wrote three operas, chamber music, songs and large-scale choral works, including the oratorio <em>Von den Tageszeiten</em>.
             </p>
 
             <p>
@@ -273,7 +273,7 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
                 composerName: 'Friedrich Ernst Koch',
                 dates: '1862–1927',
                 workTitle: 'Symphony No. 2',
-                workSubtitle: 'in G major, Op. 10',
+                workSubtitle: 'in G major',
                 footerText: 'Orchestral Music 1850–1950',
               }}
               caption={
@@ -286,12 +286,12 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={kochScorePlate}
-                alt="Friedrich Ernst Koch — Symphony No. 2 in G major, Op. 10, original Ed. Bote & G. Bock title page and opening score (Lebhaft und frisch)"
+                alt="Friedrich Ernst Koch — Symphony No. 2 in G major, original Ed. Bote & G. Bock title page and opening score (Lebhaft und frisch)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony No. 2 in G major</em>, Op. 10 &mdash; I. Lebhaft und frisch (Ed. Bote &amp; G. Bock, 1891)
+                    <em>Symphony No. 2 in G major</em> &mdash; I. Lebhaft und frisch (Ed. Bote &amp; G. Bock, 1891)
                   </>
                 }
               />

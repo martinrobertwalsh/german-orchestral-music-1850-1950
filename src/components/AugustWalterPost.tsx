@@ -102,7 +102,7 @@ export const AugustWalterPost: React.FC<AugustWalterPostProps> = ({
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Concert Overture in D major, Op. 16 (1861)
+                      Concert Overture in D major (1861)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                   </button>
@@ -117,11 +117,11 @@ export const AugustWalterPost: React.FC<AugustWalterPostProps> = ({
 
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-4 text-left">
             <p>
-              In 1846 he moved to Basel to take up the post of music director, raising local orchestral standards, championing Classical and Baroque repertoire, and eventually receiving honorary Swiss citizenship in 1884. As a composer he was best known in his lifetime for his Symphony in E-flat major, Op. 9 — performed by the Vienna Philharmonic in 1847 — alongside his Octet, Op. 7, string quartets, choral pieces and songs.
+              In 1846 he moved to Basel to take up the post of music director, raising local orchestral standards, championing Classical and Baroque repertoire, and eventually receiving honorary Swiss citizenship in 1884. As a composer he was best known in his lifetime for his Symphony in E-flat major — performed by the Vienna Philharmonic in 1847 — alongside his Octet, string quartets, choral pieces and songs.
             </p>
 
             <p>
-              His <em>Concert Overture</em> (<em>Konzert-Ouvertüre</em>) in D major, Op. 16, published in Basel in 1861 and dedicated to Franz Lachner, opens with a poised <em>Andante sostenuto</em> introduction leading into an energetic <em>Allegro vivace</em>, combining Classical structural clarity with warm mid-Romantic orchestral expression.
+              His <em>Concert Overture</em> (<em>Konzert-Ouvertüre</em>) in D major, published in Basel in 1861 and dedicated to Franz Lachner, opens with a poised <em>Andante sostenuto</em> introduction leading into an energetic <em>Allegro vivace</em>, combining Classical structural clarity with warm mid-Romantic orchestral expression.
             </p>
 
             <p>
@@ -134,7 +134,7 @@ export const AugustWalterPost: React.FC<AugustWalterPostProps> = ({
         <section id="walter-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Concert Overture in D major, Op. 16 (1861)
+              Concert Overture in D major (1861)
             </h2>
 
             {/* Embedded YouTube Recording */}
@@ -144,7 +144,7 @@ export const AugustWalterPost: React.FC<AugustWalterPostProps> = ({
               title="August Walter - Concert Overture SAMPLE"
               caption={
                 <>
-                  August Walter — <em>Concert Overture in D major</em>, Op. 16 (1861){' '}
+                  August Walter — <em>Concert Overture in D major</em> (1861){' '}
                   <strong className="font-bold">SAMPLE</strong>
                 </>
               }

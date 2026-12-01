@@ -159,7 +159,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
             </p>
 
             <p>
-              Esser composed operas, songs, choral works, chamber music and orchestral pieces. His <em>Symphony in B minor</em>, Op. 79, published by Schott around 1869–70, belongs to his final years. It followed an earlier published <em>Symphony in D minor</em>, Op. 44; his orchestral output also includes two suites. His arrangements of Bach&rsquo;s organ music for orchestra, particularly the <em>Passacaglia</em> and a <em>Toccata</em>, attracted contemporary admiration.
+              Esser composed operas, songs, choral works, chamber music and orchestral pieces. His <em>Symphony in B minor</em>, published by Schott around 1869–70, belongs to his final years. It followed an earlier published <em>Symphony in D minor</em>; his orchestral output also includes two suites. His arrangements of Bach&rsquo;s organ music for orchestra, particularly the <em>Passacaglia</em> and a <em>Toccata</em>, attracted contemporary admiration.
             </p>
 
             <p>
@@ -189,9 +189,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {movementJumps.map((jump, idx) => (
                 <button
                   key={idx}
@@ -213,12 +211,12 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
                 src={esserScorePlate}
-                alt="Heinrich Esser — Symphony in B minor, Op. 79, original B. Schott's Söhne title page and opening score (Lento)"
+                alt="Heinrich Esser — Symphony in B minor, original B. Schott's Söhne title page and opening score (Lento)"
                 buttonLabel="SCORE SNIPPET"
                 modalTitle="Original score excerpt"
                 modalSubtitle={
                   <>
-                    <em>Symphony in B minor</em>, Op. 79 &mdash; Lento (B. Schott&rsquo;s Söhne, Mainz, c. 1869–70)
+                    <em>Symphony in B minor</em> &mdash; Lento (B. Schott&rsquo;s Söhne, Mainz, c. 1869–70)
                   </>
                 }
               />
@@ -238,7 +236,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
           ]}
         >
           <p>
-            Published by Schott around 1869&ndash;70 towards the close of Esser&rsquo;s long tenure at the Vienna Court Opera, the four-movement <em>Symphony in B minor</em>, Op. 79 followed his earlier <em>Symphony in D minor</em>, Op. 44.
+            Published by Schott around 1869&ndash;70 towards the close of Esser&rsquo;s long tenure at the Vienna Court Opera, the four-movement <em>Symphony in B minor</em> followed his earlier <em>Symphony in D minor</em>.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.
