@@ -66,7 +66,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Bernhard Scholz',
     dates: '1835–1916',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo_5de50ddb.webp`,
-    notableWork: 'Symphonies No. 1 in B-flat major & No. 2 in A minor',
+    notableWork: 'Symphony No. 1 in B-flat major · Symphony No. 2 in A minor',
     tags: [
       'Bernhard Scholz',
       'Mainz',
