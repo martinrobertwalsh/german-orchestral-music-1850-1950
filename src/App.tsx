@@ -124,9 +124,9 @@ export default function App() {
 
         {(activeTab === 'home' || activeTab === 'archive' || activeTab === 'to-follow') && (
           <section aria-label="Music collection" className="mx-4 sm:mx-6 lg:mx-8 my-8 rounded-xl border border-stone-300 bg-white p-4 sm:p-6 shadow-lg">
-            <div className="flex gap-3 mb-6 border-b border-stone-200 pb-4" role="group" aria-label="Choose collection">
+            <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-4 mb-4 border-b border-stone-200 pb-4"><div className="flex gap-3" role="group" aria-label="Choose collection">
               {(['archive','to-follow'] as const).map(tab=><button key={tab} type="button" aria-pressed={collection===tab} onClick={()=>handleTabChange(tab)} className={'min-h-10 px-6 py-2 rounded border font-serif font-bold tracking-wide cursor-pointer '+((collection===tab)?'bg-stone-900 text-white border-stone-900':'bg-white text-amber-900 border-stone-300 hover:bg-amber-50')}>{tab==='archive'?'ARCHIVE':'SAMPLES'}</button>)}
-            </div>
+            </div><div id="carousel-top-controls" className="flex justify-center"/></div>
             {collection==='to-follow'?<ToFollowTab key={toFollowKey}/>:<ArchiveTab key={archiveKey}/>}
           </section>
         )}

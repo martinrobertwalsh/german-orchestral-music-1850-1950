@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
 
@@ -39,6 +40,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   showAlphaIndex = false,
   alphaIndexTitle = 'Archive Composers (A–Z)',
 }) => {
+  const [controlsHost,setControlsHost]=useState<HTMLElement|null>(null);
+  useEffect(()=>{setControlsHost(document.getElementById('carousel-top-controls'));},[]);
   const carouselRef = useRef<HTMLDivElement>(null);
   const positionKey = cards.map(card=>card.id).join('|');
   useLayoutEffect(()=>{const el=carouselRef.current;if(!el)return;el.scrollTo({left:savedCarouselPositions.get(positionKey)??0,behavior:'instant'});const save=()=>savedCarouselPositions.set(positionKey,el.scrollLeft);el.addEventListener('scroll',save,{passive:true});return()=>{save();el.removeEventListener('scroll',save);};},[positionKey]);
@@ -190,7 +193,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Controls: Navigation Arrows & Position Counter */}
-      <div className={`flex items-center ${centerControls ? 'justify-center' : 'justify-start'} border-b border-stone-200/80 pb-4`}>
+      {((controls: React.ReactNode)=>controlsHost?createPortal(controls,controlsHost):controls)(
+      <div className={`flex items-center ${centerControls ? 'justify-center' : 'justify-start'}`}>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <button
@@ -228,6 +232,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           )}
         </div>
       </div>
+
+      )}
 
       {/* Scrolling Carousel Container */}
       <div className="relative">
