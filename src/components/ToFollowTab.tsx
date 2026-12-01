@@ -1,16 +1,16 @@
-import {CompactSamplePost} from './CompactSamplePost';
+const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
 import React, { useState, useEffect, useRef } from 'react';
-import { EdmundKretschmerPost } from './EdmundKretschmerPost';
-import { IgnazLachnerPost } from './IgnazLachnerPost';
-import { PeterVonLindpaintnerPost } from './PeterVonLindpaintnerPost';
-import { MaxFiedlerPost } from './MaxFiedlerPost';
-import { HeinrichHofmannPost } from './HeinrichHofmannPost';
-import { AugustWalterPost } from './AugustWalterPost';
-import { KarlAdolfLorenzPost } from './KarlAdolfLorenzPost';
+const EdmundKretschmerPost=React.lazy(()=>import('./EdmundKretschmerPost').then(module=>({default:module.EdmundKretschmerPost})));
+const IgnazLachnerPost=React.lazy(()=>import('./IgnazLachnerPost').then(module=>({default:module.IgnazLachnerPost})));
+const PeterVonLindpaintnerPost=React.lazy(()=>import('./PeterVonLindpaintnerPost').then(module=>({default:module.PeterVonLindpaintnerPost})));
+const MaxFiedlerPost=React.lazy(()=>import('./MaxFiedlerPost').then(module=>({default:module.MaxFiedlerPost})));
+const HeinrichHofmannPost=React.lazy(()=>import('./HeinrichHofmannPost').then(module=>({default:module.HeinrichHofmannPost})));
+const AugustWalterPost=React.lazy(()=>import('./AugustWalterPost').then(module=>({default:module.AugustWalterPost})));
+const KarlAdolfLorenzPost=React.lazy(()=>import('./KarlAdolfLorenzPost').then(module=>({default:module.KarlAdolfLorenzPost})));
 import { CardsCarousel, CarouselCard } from './CardsCarousel';
 import { ArrowLeft } from 'lucide-react';
 import { trackPage } from '../lib/analytics';
-import { ShortSamplePost } from './ShortSamplePost';
+const ShortSamplePost=React.lazy(()=>import('./ShortSamplePost').then(module=>({default:module.ShortSamplePost})));
 
 export interface ToFollowArticle {
   id: string;

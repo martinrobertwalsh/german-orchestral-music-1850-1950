@@ -90,15 +90,7 @@ export function useYouTubeWorkPlayer(
     widgetIdRef.current = nextWidgetInstanceId++;
   }
 
-  const [iframeSrc, setIframeSrc] = useState<string>(() =>
-    buildYouTubeEmbedUrl(
-      videoId,
-      widgetIdRef.current,
-      startOffset > 0 ? startOffset : undefined,
-      undefined,
-      false
-    )
-  );
+  const [iframeSrc, setIframeSrc] = useState<string>('');
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isBuffering, setIsBuffering] = useState<boolean>(false);
   const [isCoverVisible, setIsCoverVisible] = useState<boolean>(true);
@@ -328,6 +320,7 @@ export function useYouTubeWorkPlayer(
 
   const scheduleAutoplayFallback = useCallback(
     (targetSeconds: number, withFade: boolean) => {
+      setIframeSrc(current=>current||buildYouTubeEmbedUrl(videoId,widgetIdRef.current,targetSeconds,undefined,false));
       clearPlayFallbackTimer();
       playFallbackTimerRef.current = window.setTimeout(() => {
         if (!wantPlayingRef.current) return;
@@ -509,6 +502,7 @@ export function useYouTubeWorkPlayer(
 
   // Poll listening handshake until the iframe widget channel responds
   useEffect(() => {
+    if(!iframeSrc)return;
     startHandshakePolling();
     return () => {
       if (handshakeIntervalRef.current !== null) {
@@ -996,10 +990,11 @@ export function useYouTubeWorkPlayer(
   }, [cancelFade, postCommand]);
 
   const handleLoad = useCallback(() => {
+    if(!iframeSrc)return;
     if (!isReadyRef.current) {
       startHandshakePolling();
     }
-  }, [startHandshakePolling]);
+  }, [iframeSrc, startHandshakePolling]);
 
   return {
     videoId,

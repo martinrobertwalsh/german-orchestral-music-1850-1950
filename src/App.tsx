@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { HeroSection } from './components/HeroSection';
-import { HomeColumns } from './components/HomeColumns';
-import { FriedrichErnstKochPost } from './components/FriedrichErnstKochPost';
 import { WelcomeModal } from './components/WelcomeModal';
 import { ArchiveTab, ARCHIVE_ARTICLES } from './components/ArchiveTab';
 import { ToFollowTab, TO_FOLLOW_ARTICLES } from './components/ToFollowTab';
@@ -120,7 +118,7 @@ export default function App() {
       />
 
       {/* Main Tab Views */}
-      <main className="flex-1">
+      <main className="flex-1"><React.Suspense fallback={<div role="status" className="px-6 py-10 font-serif text-stone-600">Loading…</div>}>
 
         {(activeTab === 'home' || activeTab === 'archive' || activeTab === 'to-follow') && (
           <section aria-label="Music collection" className="mx-4 sm:mx-6 lg:mx-8 my-8 rounded-xl border border-stone-300 bg-white p-4 sm:p-6 shadow-lg">
@@ -300,7 +298,7 @@ export default function App() {
             </div>
           </div>
         )}
-      </main>
+      </React.Suspense></main>
 
       {/* Welcome Modal Popup */}
       <WelcomeModal
