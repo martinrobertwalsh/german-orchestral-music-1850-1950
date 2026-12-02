@@ -157,6 +157,7 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
                     </div>
                     
                   <AudioLoadingLabel player={symphony2Player} speaker/></button>
+<div className="mt-3 flex flex-wrap items-center justify-start gap-2">{movementJumps.map(movement=><button key={movement.label} type="button" onClick={()=>handleJumpToMovement(movement.time,movement.label)} title={movement.title} aria-pressed={activeJumpLabel===movement.label} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-50 text-stone-900 border border-stone-300 rounded shadow-sm font-serif text-xs sm:text-sm cursor-pointer"><Play aria-hidden="true" className="w-2.5 h-3 text-amber-900"/>{movement.label}</button>)}</div>
                 </div>
               </div>
 
@@ -257,6 +258,8 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
                 </>
               }
             />
+
+            <div className="mt-3 flex flex-wrap items-center justify-start gap-2">{movementJumps.map(movement=><button key={movement.label} type="button" onClick={()=>handleJumpToMovement(movement.time,movement.label)} title={movement.title} aria-pressed={activeJumpLabel===movement.label} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-50 text-stone-900 border border-stone-300 rounded shadow-sm font-serif text-xs sm:text-sm cursor-pointer"><Play aria-hidden="true" className="w-2.5 h-3 text-amber-900"/>{movement.label}</button>)}</div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
