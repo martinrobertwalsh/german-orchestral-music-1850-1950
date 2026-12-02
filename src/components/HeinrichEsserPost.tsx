@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
@@ -117,7 +118,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
                       Symphony in B minor (c. 1869–70)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={workPlayer}/></button>
                 </div>
               </div>
 

@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2 } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
@@ -82,7 +83,7 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
                       Prinzessin Ilse — Overture
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={workPlayer}/></button>
                 </div>
               </div>
 
