@@ -117,8 +117,8 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Symphony in B minor (c. 1869–70)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={workPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={workPlayer} speaker/></button>
                 </div>
               </div>
 

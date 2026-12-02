@@ -153,8 +153,8 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 1 in B-flat major
                       </div>
-                      <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                    <AudioLoadingLabel player={sym1Player}/></button>
+                      
+                    <AudioLoadingLabel player={sym1Player} speaker/></button>
 
                     <button
                       type="button"
@@ -164,8 +164,8 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 2 in A minor
                       </div>
-                      <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                    <AudioLoadingLabel player={sym2Player}/></button>
+                      
+                    <AudioLoadingLabel player={sym2Player} speaker/></button>
                   </div>
                 </div>
               </div>
