@@ -121,6 +121,26 @@ export const AlbertBeckerPost: React.FC<AlbertBeckerPostProps> = ({
                     </div>
                     
                   <AudioLoadingLabel player={workPlayer} speaker/></button>
+<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
+              
+              {movementJumps.map((jump, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => handleJumpToMovement(jump.time, jump.label)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
+                    activeJumpLabel === jump.label
+                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
+                      : 'bg-white hover:bg-amber-50 text-stone-800'
+                  }`}
+                  title={jump.title}
+                >
+                  <Play className="w-3 h-3 text-amber-900" />
+                  <span>{jump.label}</span>
+                </button>
+              ))}
+            </div>
+
                 </div>
               </div>
 

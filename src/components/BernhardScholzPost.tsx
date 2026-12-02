@@ -155,6 +155,26 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                       </div>
                       
                     <AudioLoadingLabel player={sym1Player} speaker/></button>
+<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
+              
+              {sym1MovementJumps.map((jump, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => handleSym1JumpToMovement(jump.time, jump.label)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
+                    activeSym1JumpLabel === jump.label
+                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
+                      : 'bg-white hover:bg-amber-50 text-stone-800'
+                  }`}
+                  title={jump.title}
+                >
+                  <Play className="w-3 h-3 text-amber-900" />
+                  <span>{jump.label}</span>
+                </button>
+              ))}
+            </div>
+
 
                     <button
                       type="button"
@@ -166,6 +186,26 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                       </div>
                       
                     <AudioLoadingLabel player={sym2Player} speaker/></button>
+<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
+              
+              {sym2MovementJumps.map((jump, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => handleSym2JumpToMovement(jump.time, jump.label)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
+                    activeSym2JumpLabel === jump.label
+                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
+                      : 'bg-white hover:bg-amber-50 text-stone-800'
+                  }`}
+                  title={jump.title}
+                >
+                  <Play className="w-3 h-3 text-amber-900" />
+                  <span>{jump.label}</span>
+                </button>
+              ))}
+            </div>
+
                   </div>
                 </div>
               </div>
