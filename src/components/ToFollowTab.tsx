@@ -249,7 +249,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   return (
     <div className="w-full min-w-0">
       {/* Scrolling Carousel with to-follow cards with centred controls */}
-      <CardsCarousel
+      <CardsCarousel alphaIndexTitle="Sample Composers (A–Z)" showAlphaIndex
         cards={toFollowCards}
         centerControls={true}
         onSelectCard={(id) => {
