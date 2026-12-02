@@ -1,3 +1,4 @@
+import {useDelayedPlayback} from './useDelayedPlayback';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { pauseOtherAudios } from './audioFade';
 
@@ -996,7 +997,7 @@ export function useYouTubeWorkPlayer(
     }
   }, [iframeSrc, startHandshakePolling]);
 
-  return {
+  return useDelayedPlayback({
     videoId,
     iframeSrc,
     iframeRef,
@@ -1016,5 +1017,5 @@ export function useYouTubeWorkPlayer(
     playFromStart,
     setUserVolume,
     toggleMute,
-  };
+  });
 }
