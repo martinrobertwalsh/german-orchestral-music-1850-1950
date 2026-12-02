@@ -1,3 +1,4 @@
+import {initialSharedCollection} from './utils/shareNavigation';
 import {PageLoadBoundary} from './components/PageLoadBoundary';
 import React, { useState, useEffect, useRef } from 'react';
 import { HeroSection } from './components/HeroSection';
@@ -25,7 +26,7 @@ export default function App() {
   const lastTrackedTabRef = useRef<string>('');
   const wasWelcomeOpenRef = useRef<boolean>(false);
 
-  const [collection, setCollection] = useState<'archive' | 'to-follow'>('archive');
+  const [collection, setCollection] = useState<'archive' | 'to-follow'>(initialSharedCollection);
   const handleTabChange = (tab: 'home' | 'welcome' | 'to-follow' | 'archive' | 'contact') => {
     if(tab==='archive'||tab==='to-follow') setCollection(tab);
     if(tab==='home'){if(collection==='archive')setArchiveKey(v=>v+1);else setToFollowKey(v=>v+1);}
