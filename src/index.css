@@ -219,3 +219,8 @@ article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0
 
 /* A second movement row below each top audio-link box. */
 .top-movement-controls{width:100%;max-width:28rem;display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:.5rem;margin-top:.5rem!important}
+
+/* Four navigation buttons fit the mobile width. */
+.country-action-bar>button,.country-action-bar>div>button{width:100%!important;min-width:0;white-space:normal}
+.country-action-bar>div{min-width:0}
+@media(max-width:359px){.country-action-bar>button,.country-action-bar>div>button{font-size:10px;letter-spacing:.025em}}
