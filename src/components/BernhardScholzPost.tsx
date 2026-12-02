@@ -148,7 +148,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                     <button
                       type="button"
                       onClick={() => { sym1Player.play(); }}
-                      className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
+                      className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 1 in B-flat major
@@ -159,7 +159,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
                     <button
                       type="button"
                       onClick={() => { sym2Player.play(); }}
-                      className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
+                      className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 2 in A minor
