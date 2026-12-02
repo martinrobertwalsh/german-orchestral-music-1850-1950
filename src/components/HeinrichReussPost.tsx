@@ -1,3 +1,4 @@
+import {CompactRecordingPage} from './CompactRecordingPage';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
@@ -67,7 +68,7 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
   };
 
   return (
-    <article
+    <CompactRecordingPage><article
       id="heinrich-reuss-post"
       className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900"
     >
@@ -293,6 +294,6 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
           </div>
         )}
       </div>
-    </article>
+    </article></CompactRecordingPage>
   );
 };

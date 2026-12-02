@@ -1,3 +1,4 @@
+import {CompactRecordingPage} from './CompactRecordingPage';
 import React from 'react';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
@@ -7,7 +8,7 @@ export const ShortSamplePost: React.FC<{
 }> = ({ id, name, dates, work, videoId, onBack }) => {
   const player = useYouTubeWorkPlayer(videoId);
   return (
-    <article className="w-full bg-[#FAF8F5] text-stone-900 py-10 px-4 sm:px-6">
+    <CompactRecordingPage><article className="w-full bg-[#FAF8F5] text-stone-900 py-10 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto space-y-6">
         <button type="button" onClick={onBack} className="px-4 py-2 bg-white border border-stone-300 rounded font-serif text-sm cursor-pointer">Back to Samples Cards</button>
         <header className="text-center border-b border-stone-200 pb-6">
@@ -18,6 +19,6 @@ export const ShortSamplePost: React.FC<{
         <FramedYouTubePlayer player={player} iframeId={`${id}-sample-player`} title={`${name} — ${work}`} caption="Opening — Sample" />
         <p className="text-center"><a className="font-serif text-amber-900 underline" href={`https://www.youtube.com/shorts/${videoId}`} target="_blank" rel="noopener noreferrer">Watch the Short on YouTube</a></p>
       </div>
-    </article>
+    </article></CompactRecordingPage>
   );
 };
