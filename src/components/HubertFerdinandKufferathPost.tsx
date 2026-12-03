@@ -162,7 +162,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
           </div>
         </section>
 
-        {/* Some notes in passing */}
+        {/* Work overview */}
         <NotesInPassing data-work-about={0}
           id="kufferath-notes-in-passing"
           listenTargets={[

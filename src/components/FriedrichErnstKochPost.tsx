@@ -231,7 +231,7 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
           </div>
         </section>
 
-        {/* Some notes in passing */}
+        {/* Work overview */}
         <div data-work-about={0} className="mt-5"><GermanWorkNotes workId="friedrich-ernst-koch"/></div>
         <NotesInPassing data-work-about={0}
           id="koch-notes-in-passing"

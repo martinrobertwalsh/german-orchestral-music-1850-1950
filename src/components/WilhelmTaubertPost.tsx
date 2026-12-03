@@ -170,7 +170,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
           </div>
         </section>
 
-        {/* Some notes in passing */}
+        {/* Work overview */}
         <NotesInPassing data-work-about={0}
           id="taubert-notes-in-passing"
           listenTargets={[

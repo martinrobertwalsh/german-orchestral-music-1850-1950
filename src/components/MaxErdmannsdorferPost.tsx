@@ -110,7 +110,7 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
           </div>
         </section>
 
-        {/* Some notes in passing */}
+        {/* Work overview */}
         <NotesInPassing data-work-about={0}
           id="erdmannsdorfer-notes-in-passing"
           listenTargets={[
