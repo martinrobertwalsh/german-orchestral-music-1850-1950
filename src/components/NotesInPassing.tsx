@@ -67,7 +67,7 @@ export const NotesInPassing: React.FC<NotesInPassingProps> = ({
 }) => {
   return (
     <section id={id} className="mt-10 scroll-mt-20">
-      <div className="flex items-center gap-2.5 pt-2">
+      <div data-inline-work-overview className="flex items-center gap-2.5 pt-2">
         <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
           Work overview
         </h3>

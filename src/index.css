@@ -299,3 +299,5 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 :is(dialog, [role="dialog"], [role="menu"], .fixed.inset-0.items-center.justify-center > *) :is(article, section, main, div, header, footer, h1, h2, h3, h4, h5, h6, p, blockquote, ul, ol, li, table, thead, tbody, tr):not([role="dialog"], [role="menu"], [role="button"], [role="tab"]) {
   border-block-width: 0 !important;
 }
+
+[data-overview-promoted] [data-inline-work-overview]{display:none}
