@@ -26,13 +26,13 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
-  {id:'friedrich-ernst-koch',name:'Friedrich Ernst Koch',dates:'1862–1927',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich_ernst_koch_portrait.webp',notableWork:'Symphony No. 2 in G major (1891)',tags:['Friedrich Ernst Koch','Symphony No. 2']},
+  {id:'friedrich-ernst-koch',name:'Friedrich Ernst Koch',dates:'1862–1927',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich_ernst_koch_portrait.webp',notableWork:'Symphony No. 2 (1891)',tags:['Friedrich Ernst Koch','Symphony No. 2']},
   {
     id: 'johann-joseph-abert',
     name: 'Johann Joseph Abert',
     dates: '1832–1915',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo_76337eab.webp`,
-    notableWork: 'Symphony No. 5 in C minor (1869)',
+    notableWork: 'Symphony No. 5 (1869)',
     tags: [
       'Johann Joseph Abert',
       'Stuttgart',
@@ -49,7 +49,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Wilhelm Taubert',
     dates: '1811–1891',
     image: `${import.meta.env.BASE_URL}assets/aistudio/PHOTO2_f027aac7.webp`,
-    notableWork: 'Symphony No. 4 in B minor (1851)',
+    notableWork: 'Symphony No. 4 (1851)',
     tags: [
       'Wilhelm Taubert',
       'Berlin',
@@ -66,7 +66,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Bernhard Scholz',
     dates: '1835–1916',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo_5de50ddb.webp`,
-    notableWork: 'Symphony No. 1 in B-flat major · Symphony No. 2 in A minor',
+    notableWork: 'Symphony No. 1 · Symphony No. 2',
     tags: [
       'Bernhard Scholz',
       'Mainz',
@@ -85,7 +85,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Heinrich Esser',
     dates: '1818–1872',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo_b9fd6d07.webp`,
-    notableWork: 'Symphony in B minor (c. 1869–70)',
+    notableWork: 'Symphony (c. 1869–70)',
     tags: [
       'Heinrich Esser',
       'Mannheim',
@@ -103,7 +103,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Hubert Kufferath',
     dates: '1818–1896',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo_b56f1f69.webp`,
-    notableWork: 'Symphony in C major (1849)',
+    notableWork: 'Symphony (1849)',
     tags: [
       'Hubert Kufferath',
       'Mülheim an der Ruhr',
@@ -120,7 +120,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Albert Becker',
     dates: '1834–1899',
     image: `${import.meta.env.BASE_URL}assets/aistudio/Photo1_3968634b.webp`,
-    notableWork: 'Symphony in G minor (1858)',
+    notableWork: 'Symphony (1858)',
     tags: [
       'Albert Becker',
       'Quedlinburg',
@@ -136,7 +136,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Reinhold Becker',
     dates: '1842–1924',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo_8fe87a9e.webp`,
-    notableWork: 'Symphony in C major (1907)',
+    notableWork: 'Symphony (1907)',
     tags: [
       'Reinhold Becker',
       'Dresden',
@@ -153,7 +153,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Ernst Rudorff',
     dates: '1840–1916',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo3_616da151.webp`,
-    notableWork: 'Symphony No. 1 in B-flat major (1879)',
+    notableWork: 'Symphony No. 1 (1879)',
     tags: [
       'Ernst Rudorff',
       'Berlin',
@@ -189,7 +189,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Heinrich Reuss',
     dates: '1855–1910',
     image: `${import.meta.env.BASE_URL}assets/aistudio/heinrich_reuss_portrait_restored.webp`,
-    notableWork: 'Symphony No. 1 in C minor (1892)',
+    notableWork: 'Symphony No. 1 (1892)',
     tags: [
       'Heinrich Reuss',
       'Prince Reuss of Köstritz',
@@ -207,7 +207,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     name: 'Carl Martin Reinthaler',
     dates: '1822–1896',
     image: `${import.meta.env.BASE_URL}assets/aistudio/carl_martin_reinthaler_portrait_v2.webp`,
-    notableWork: 'Symphony in D major (1863)',
+    notableWork: 'Symphony (1863)',
     tags: [
       'Carl Martin Reinthaler',
       'Bremen',
