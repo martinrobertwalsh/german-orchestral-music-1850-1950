@@ -112,7 +112,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
             </p>
 
             <p>
-              His <em>Symphony in C major</em>, published by F. E. C. Leuckart in 1907, is a substantial late orchestral work. Its four movements comprise an opening <em>Andante–Allegro</em>, an <em>Andante</em>, a <em>Scherzo-Idyll</em> and a <em>Moderato</em> finale. The score employs a large orchestra, including piccolo, cor anglais, bass clarinet, harp and an expanded brass section.
+              His <em>Symphony in C major</em>, published by F. E. C. Leuckart in 1907, is a substantial late orchestral work. The score employs a large orchestra, including piccolo, cor anglais, bass clarinet, harp and an expanded brass section.
             </p>
 
             <p>
@@ -122,11 +122,8 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section data-work-about={0} id="becker-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Andante – Allegro","Andante","Scherzo-Idyll","Moderato"]} id="becker-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony in C major (1907)
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony in C major (1907)" src="https://archive.org/download/becker-r-symphony/BeckerR%20Symphony.mp3" audioRef={workPlayer.audioRef} id="becker-work-youtube-player" showBack/>

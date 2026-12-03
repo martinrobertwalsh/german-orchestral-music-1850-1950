@@ -116,7 +116,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
             </p>
 
             <p>
-              The <em>Symphony No. 4 in B minor</em>, published in 1851, belongs to his mature Berlin years. Its four movements are an <em>Allegro</em>, <em>Larghetto con moto</em>, <em>Moderato arioso</em> and an <em>Allegro molto vivace</em> finale.
+              The <em>Symphony No. 4 in B minor</em>, published in 1851, belongs to his mature Berlin years.
             </p>
 
             <p>
@@ -126,11 +126,8 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section data-work-about={0} id="taubert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Allegro","Larghetto con moto","Moderato arioso","Allegro molto vivace"]} id="taubert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 4 in B minor (1851)
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony No. 4 in B minor (1851)" src="https://archive.org/download/taubert-symphony-no-4/Taubert%20Symphony%20No%204.mp3" audioRef={workPlayer.audioRef} id="taubert-work-youtube-player" showBack/>
@@ -184,7 +181,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
           ]}
         >
           <p>
-            Published by Ed. Bote &amp; G. Bock in 1851 during Taubert&rsquo;s Berlin years as court Kapellmeister, the <em>Symphony No. 4 in B minor</em> is cast in four movements: <em>Allegro</em>, <em>Larghetto con moto</em>, <em>Moderato arioso</em> and <em>Allegro molto vivace</em>.
+            Published by Ed. Bote &amp; G. Bock in 1851 during Taubert&rsquo;s Berlin years as court Kapellmeister.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

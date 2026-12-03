@@ -118,11 +118,8 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
         </section>
 
         {/* Audio Realisation Section */}
-        <section data-work-about={0} id="kufferath-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Allegro moderato","Andante con moto","Scherzo","Allegro molto"]} id="kufferath-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony in C major (1849)
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony in C major (1849)" src="https://archive.org/download/kufferath-symphony/Kufferath%20Symphony.mp3" audioRef={workPlayer.audioRef} id="kufferath-work-youtube-player" showBack/>
@@ -176,7 +173,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
           ]}
         >
           <p>
-            First published by Simrock in 1849 and dedicated to King Leopold I of Belgium, Kufferath&rsquo;s <em>Symphony in C major</em> is laid out in four movements &mdash; <em>Allegro moderato</em>, <em>Andante con moto</em>, <em>Scherzo</em> and <em>Allegro molto</em> &mdash; for an orchestra with four horns and three trombones.
+            First published by Simrock in 1849 and dedicated to King Leopold I of Belgium, Kufferath&rsquo;s <em>Symphony in C major</em> is scored for an orchestra with four horns and three trombones.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

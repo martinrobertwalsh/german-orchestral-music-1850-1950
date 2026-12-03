@@ -109,9 +109,6 @@ export const IgnazLachnerPost: React.FC<IgnazLachnerPostProps> = ({
         {/* Audio Realisation Section */}
         <section data-work-about={0} id="lachner-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Lorely (1846)
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <FramedYouTubePlayer

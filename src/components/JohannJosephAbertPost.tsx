@@ -122,11 +122,8 @@ export const JohannJosephAbertPost: React.FC<JohannJosephAbertPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section data-work-about={0} id="abert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Adagio – Allegro","Scherzo","Adagio","Allegro maestoso"]} id="abert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 5 in C minor (1869)
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony No. 5 in C minor (1869)" src="https://archive.org/download/abert-symphony-no-5/Abert%20Symphony%20No%205.mp3" audioRef={workPlayer.audioRef} id="abert-work-youtube-player" showBack/>
@@ -180,7 +177,7 @@ export const JohannJosephAbertPost: React.FC<JohannJosephAbertPostProps> = ({
           ]}
         >
           <p>
-            Composed in 1869 and dedicated to King Ludwig II of Bavaria, Abert&rsquo;s <em>Symphony No. 5 in C minor</em> was published by B. Schott&rsquo;s Söhne around 1870&ndash;71 in four movements: an <em>Adagio&ndash;Allegro</em> opening, a <em>Scherzo</em>, an <em>Adagio</em> and an <em>Allegro maestoso</em> finale.
+            Composed in 1869 and dedicated to King Ludwig II of Bavaria, Abert&rsquo;s <em>Symphony No. 5 in C minor</em> was published by B. Schott&rsquo;s Söhne around 1870&ndash;71.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

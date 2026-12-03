@@ -117,11 +117,8 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section data-work-about={0} id="reuss-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Assai sostenuto","Andante","Allegro molto"]} id="reuss-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 1 in C minor (1892)
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony No. 1 in C minor (1892)" src="https://archive.org/download/reuss-symphony-no-1/Reuss%20Symphony%20No%201.mp3" audioRef={workPlayer.audioRef} id="reuss-work-youtube-player" showBack/>
@@ -175,7 +172,7 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
           ]}
         >
           <p>
-            The first of six symphonies by Heinrich XXIV, Prince Reuss of Köstritz, the <em>Symphony No. 1 in C minor</em> (1892) is laid out in three movements &mdash; <em>Assai sostenuto</em>, <em>Andante</em> and <em>Allegro molto</em>.
+            Heinrich XXIV, Prince Reuss of Köstritz, went on to write five more symphonies.
           </p>
           <p className="italic text-stone-600 text-base sm:text-lg">
             Further listening notes and time-stamped observations to follow.

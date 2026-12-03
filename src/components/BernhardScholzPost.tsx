@@ -155,11 +155,8 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
         </section>
 
         {/* Audio Realisation Section 1: Symphony No. 1 */}
-        <section data-work-about={0} id="scholz-audio-sym1" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Allegro","Largo","Scherzo: Vivace","Finale: Allegro di molto"]} id="scholz-audio-sym1" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 1 in B-flat major
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony No. 1 in B-flat major (1883)" src="https://archive.org/download/scholz-symphony-no-1/Scholz%20Symphony%20No%201.mp3" audioRef={sym1Player.audioRef} id="scholz-sym1-youtube-player" showBack/>
@@ -210,7 +207,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
               Scholz probably completed the B-flat major symphony around 1883, at the end of his years directing the Breslau Orchestral Society. Julius Hainauer issued the score in Breslau around 1885. Scholz dedicated it to the Faculty of Philosophy at the University of Breslau.
             </p>
             <p>
-              The score calls for paired woodwinds, four horns, two trumpets, three trombones, timpani, triangle and strings. The opening Allegro is the longest movement in this realisation. The Largo starts at 12:36, the Vivace scherzo at 19:33, and the Allegro di molto finale at 27:59. Listen for how the orchestral weight shifts between the broad first two movements and the faster second half.
+              The score calls for paired woodwinds, four horns, two trumpets, three trombones, timpani, triangle and strings. The opening Allegro is the longest movement in this realisation. Listen for how the orchestral weight shifts between the broad first two movements and the faster second half.
             </p>
             <h4 className="font-bold">Early performances and reception</h4>
             <p>
@@ -228,11 +225,8 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
         </section>
 
         {/* Audio Realisation Section 2: Symphony No. 2 */}
-        <section data-work-about={1} id="scholz-audio-sym2" className="mt-12 pt-6 scroll-mt-20">
+        <section data-work-about={1} data-work-movements={["Allegro deciso","Andante","Allegro scherzando","Finale: Adagio – Allegro"]} id="scholz-audio-sym2" className="mt-12 pt-6 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 2 in A minor
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony No. 2 in A minor (1896)" src="https://archive.org/download/scholz-symphony-no-2/Scholz%20Symphony%20No%202.mp3" audioRef={sym2Player.audioRef} id="scholz-sym2-youtube-player" />
@@ -291,7 +285,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             </p>
             <h4 className="font-bold">Listening guide</h4>
             <p>
-              The opening <em>Allegro deciso</em> is the longest of the four movements in this realisation. The <em>Andante</em> begins at 10:17 and gives way to the <em>Allegro scherzando</em> at 15:10. At 21:58 the finale opens with an <em>Adagio</em>. Listen for the shift into <em>Allegro</em>, and how the slow introduction sets up the finale after the scherzo.
+              The opening movement is the longest in this realisation. Listen for how the slow introduction sets up the finale after the scherzo.
             </p>
             <p className="text-base">
               <a className="underline text-amber-900" href="https://imslp.org/wiki/Symphony_No.2,_Op.80_(Scholz,_Bernhard)">First-edition score from the Sibley Music Library</a>

@@ -89,9 +89,6 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
         {/* Audio Realisation Section */}
         <section data-work-about={0} id="erdmannsdorfer-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Prinzessin Ilse — Overture
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Prinzessin Ilse — Overture (1872)" src="https://archive.org/download/erdmannsdorfer-prinzessin-ilse/Erdmannsdorfer%20Prinzessin%20Ilse.mp3" audioRef={workPlayer.audioRef} id="erdmannsdorfer-work-youtube-player" showBack/>

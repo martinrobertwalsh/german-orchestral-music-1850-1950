@@ -122,11 +122,8 @@ export const AlbertBeckerPost: React.FC<AlbertBeckerPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section data-work-about={0} id="albert-becker-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Grave","Adagio","Presto","Allegro"]} id="albert-becker-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony in G minor (1858)
-            </h2>
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony in G minor (1858)" src="https://archive.org/download/becker-a-symphony/BeckerA%20Symphony.mp3" audioRef={workPlayer.audioRef} id="albert-becker-work-youtube-player" showBack/>
