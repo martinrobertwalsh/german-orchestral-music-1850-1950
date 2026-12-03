@@ -115,4 +115,9 @@ export const germanWorkBackground: Record<string, GermanWorkBackground> = {
     listening: 'The opening is marked Bewegt und energisch, or “with motion and energy”. Listen for the emphatic orchestral gestures and the quick runs that answer them.',
     sources: [{label:'First-edition score, Sibley Music Library',href:'https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=12599'},{label:'Publisher’s orchestral catalogue',href:'https://www.kistner-siegel.de/downloads/Mietmaterialkatalog.pdf#page=30'}],
   },
+  'heinrich-zollner': {
+    background: 'Zöllner’s Faust is a music drama based on Part I of Goethe’s play. Hermann Levi conducted the Munich premiere in 1887 after Richard Strauss helped bring the work to the court opera. Zöllner set Goethe’s words directly, an unusual approach to adapting a play for opera at the time.',
+    listening: 'This recording is an orchestral sample from the stage work. It offers a chance to hear how Zöllner establishes the drama through the orchestra.',
+    sources: [{label:'Berlin State Library account of the premiere',href:'https://staatsbibliothek-berlin.de/fileadmin/user_upload/zentrale_Seiten/ueber_uns/Publikationen/Bibliotheksmagazin/Bibliotheksmagazin_2022_1.pdf#page=37'},{label:'Published score',href:'https://imslp.org/wiki/Faust,_Op.40_(Z%C3%B6llner,_Heinrich)'}],
+  },
 };

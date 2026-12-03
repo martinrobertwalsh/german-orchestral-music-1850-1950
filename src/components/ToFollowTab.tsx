@@ -24,6 +24,7 @@ export interface ToFollowArticle {
 }
 
 export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
+ {id:'heinrich-zollner',name:'Heinrich Zöllner',dates:'1854–1941',image:import.meta.env.BASE_URL+'assets/zollner-portrait.webp',notableWork:'Faust (1887)',tags:['Heinrich Zöllner','Faust']},
  {id:'joseph-hartmann-stuntz',name:'Joseph Hartmann Stuntz',dates:'1793–1859',image:import.meta.env.BASE_URL+'assets/stuntz-portrait.webp',notableWork:'Frühlingseinzug (1856)',tags:['Joseph Hartmann Stuntz','Frühlingseinzug']},
   {
     id: 'ernst-naumann',
@@ -176,10 +177,11 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
-  const sampleWorks:Record<string,{work:string;workDate:string;videoId:string;movements?:readonly string[]}> = {"joseph-hartmann-stuntz":{"work":"Frühlingseinzug","workDate":"1856","videoId":"SUy6EWD5O2U"},"ernst-naumann":{"work":"Serenate","workDate":"1872","videoId":"Lyig6NLQ5ac","movements":["Allegro con brio","Romanze: Andante con moto","Menuetto e Trio","Finale: Allegro vivace, ma non troppo"]},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel","workDate":"1880","videoId":"ogHPwj-IRGs","movements":["In der Dämmerung","Frühlingsjubel"]},"august-walter":{"work":"Concert Overture in D major","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof","workDate":"1886","videoId":"35StVjTqBC0","movements":["Thürmerlied – Ankunft der fremden Ritter: Andante","Traum unter der Linde: Andante con moto","Spielmann (Intermezzo): Allegro non troppo","Liebesscene: Andante","Beim Turnier: Allegro moderato, maestoso"]},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor","workDate":"1882","videoId":"m1zujQwB02M"}};
+  const sampleWorks:Record<string,{work:string;workDate:string;videoId?:string;movements?:readonly string[]}> = {"heinrich-zollner":{"work":"Faust","workDate":"1887"},"joseph-hartmann-stuntz":{"work":"Frühlingseinzug","workDate":"1856","videoId":"SUy6EWD5O2U"},"ernst-naumann":{"work":"Serenate","workDate":"1872","videoId":"Lyig6NLQ5ac","movements":["Allegro con brio","Romanze: Andante con moto","Menuetto e Trio","Finale: Allegro vivace, ma non troppo"]},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel","workDate":"1880","videoId":"ogHPwj-IRGs","movements":["In der Dämmerung","Frühlingsjubel"]},"august-walter":{"work":"Concert Overture in D major","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof","workDate":"1886","videoId":"35StVjTqBC0","movements":["Thürmerlied – Ankunft der fremden Ritter: Andante","Traum unter der Linde: Andante con moto","Spielmann (Intermezzo): Allegro non troppo","Liebesscene: Andante","Beim Turnier: Allegro moderato, maestoso"]},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor","workDate":"1882","videoId":"m1zujQwB02M"}};
   const compactArticle=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedArticleId);
   const compactWork=selectedArticleId?sampleWorks[selectedArticleId]:undefined;
   const archiveSamples:Record<string,string>={
+    'heinrich-zollner':'https://archive.org/download/zollner-faust-sample/Zollner%20Faust%20sample.mp3',
     'joseph-hartmann-stuntz':'https://archive.org/download/stuntz-fruhlingseinzug-sample/Stuntz%20Fruhlingseinzug%20sample.mp3',
     'ernst-naumann':'https://archive.org/download/naumann-serenate-sample/Naumann%20Serenate%20sample.mp3',
     'karl-adolf-lorenz':'https://archive.org/download/lorenz-in-der-dammerung-und-fruhlingsjubel-sample/Lorenz%20In%20der%20D%C3%A4mmerung%20und%20Fr%C3%BChlingsjubel%20sample.mp3',
@@ -191,7 +193,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     'edmund-kretschmer':'https://archive.org/download/kretschmer-dramatisches-tongedicht-sample/Kretschmer%20Dramatisches%20Tongedicht%20sample.mp3',
   };
   if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} movements={compactWork.movements} workId={selectedArticleId} onBack={handleBackToCarousel}/>;
-  if(compactArticle&&compactWork)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} {...compactWork} workId={selectedArticleId??undefined} onBack={handleBackToCarousel}/>;
+  if(compactArticle&&compactWork?.videoId)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} videoId={compactWork.videoId} movements={compactWork.movements} workId={selectedArticleId??undefined} onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {
     return <ShortSamplePost id="naumann" name="Ernst Naumann" dates="1832–1910" work="Serenate" videoId="Lyig6NLQ5ac" onBack={handleBackToCarousel} />;

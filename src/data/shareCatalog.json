@@ -108,6 +108,15 @@
     "url": "https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/share/archive/carl-martin-reinthaler/"
   },
   {
+    "id": "heinrich-zollner",
+    "name": "Heinrich Zöllner",
+    "dates": "1854–1941",
+    "work": "Faust (1887)",
+    "image": "/german-orchestral-music-1850-1950/assets/zollner-portrait.webp",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/share/to-follow/heinrich-zollner/"
+  },
+  {
     "id": "joseph-hartmann-stuntz",
     "name": "Joseph Hartmann Stuntz",
     "dates": "1793–1859",
