@@ -182,6 +182,13 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   const archiveSamples:Record<string,string>={
     'joseph-hartmann-stuntz':'https://archive.org/download/stuntz-fruhlingseinzug-sample/Stuntz%20Fruhlingseinzug%20sample.mp3',
     'ernst-naumann':'https://archive.org/download/naumann-serenate-sample/Naumann%20Serenate%20sample.mp3',
+    'karl-adolf-lorenz':'https://archive.org/download/lorenz-in-der-dammerung-und-fruhlingsjubel-sample/Lorenz%20In%20der%20D%C3%A4mmerung%20und%20Fr%C3%BChlingsjubel%20sample.mp3',
+    'august-walter':'https://archive.org/download/walter-concert-overture-sample/Walter%20Concert%20Overture%20sample.mp3',
+    'heinrich-hofmann':'https://archive.org/download/hofmann-im-schlosshof-sample/Hofmann%20Im%20Schlosshof%20sample.mp3',
+    'max-fiedler':'https://archive.org/download/fiedler-lustspiel-overture-sample/Fiedler%20Lustspiel%20Overture%20sample.mp3',
+    'peter-von-lindpaintner':'https://archive.org/download/lindpaintner-der-vampyr-overture-sample/Lindpaintner%20Der%20Vampyr%20Overture%20sample.mp3',
+    'ignaz-lachner':'https://archive.org/download/lachner-lorely-sample/Lachner%20Lorely%20sample.mp3',
+    'edmund-kretschmer':'https://archive.org/download/kretschmer-dramatisches-tongedicht-sample/Kretschmer%20Dramatisches%20Tongedicht%20sample.mp3',
   };
   if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} onBack={handleBackToCarousel}/>;
   if(compactArticle&&compactWork)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} {...compactWork} onBack={handleBackToCarousel}/>;
