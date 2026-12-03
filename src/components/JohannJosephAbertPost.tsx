@@ -1,11 +1,9 @@
-import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
-import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
 import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
@@ -124,7 +122,7 @@ export const JohannJosephAbertPost: React.FC<JohannJosephAbertPostProps> = ({
 
         {/* Audio Realisation Section */}
         <section data-work-about={0} data-work-movements={["Adagio – Allegro","Scherzo","Adagio","Allegro maestoso"]} id="abert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
-          <div className="text-center mb-8 pb-6 border-b border-stone-200">
+          <div className="space-y-4 font-serif text-lg leading-relaxed">
 
             {/* Embedded YouTube Recording */}
             <ArchiveAudioPlayer title="Symphony No. 5 in C minor (1869)" src="https://archive.org/download/abert-symphony-no-5/Abert%20Symphony%20No%205.mp3" audioRef={workPlayer.audioRef} id="abert-work-youtube-player" showBack/>
@@ -163,22 +161,16 @@ export const JohannJosephAbertPost: React.FC<JohannJosephAbertPostProps> = ({
                 }
               />
             </div>
+            <section>
+              <h3 className="font-bold">Background</h3>
+              <p>Abert wrote the Fifth Symphony in 1869, during his years at the Stuttgart court theatre, and dedicated it to King Ludwig II of Bavaria. Abert conducted its first performance on 22 February 1870 and took it to the Leipzig Gewandhaus on 9 November that year.</p>
+            </section>
+            <section>
+              <h3 className="font-bold">Early reception</h3>
+              <p>In his 1916 biography, Hermann Abert remembered that the symphony travelled widely through German concert halls. He also associated its sombre character with the death of the composer’s young son Wilhelm late in 1869, while the work was taking shape.</p>
+            </section>
           </div>
         </section>
-
-        {/* Some notes in passing */}
-        <NotesInPassing data-work-about={0}
-          id="abert-notes-in-passing"
-          listenTargets={[
-            {
-              targetId: 'abert-audio-work',
-              onPlayFromStart: workPlayer.playFromStart,
-              isPlaying: workPlayer.isPlaying,
-            },
-          ]}
-        >
-          <GermanWorkNotes workId="johann-joseph-abert"/>
-        </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}
         <div className="mt-14 pt-8 border-t border-stone-300 flex flex-wrap items-center justify-center gap-3 text-center">
