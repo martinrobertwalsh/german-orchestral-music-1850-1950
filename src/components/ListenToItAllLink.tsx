@@ -1,3 +1,4 @@
+import {InAboutPopup} from './ReadOnPopup';
 import React, { useState, useEffect } from 'react';
 import { Volume2 } from 'lucide-react';
 import { seekDirect, pauseOtherAudios } from '../utils/audioFade';
@@ -101,6 +102,8 @@ export const ListenToItAllLink: React.FC<ListenToItAllLinkProps> = ({
   if (hideDivider) {
     return link;
   }
+
+  if (React.useContext(InAboutPopup)) return null;
 
   return (
     <div className="pt-3 mt-2 border-t border-stone-200/80 flex justify-start">

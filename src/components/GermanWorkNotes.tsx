@@ -15,7 +15,7 @@ export function GermanWorkNotes({workId}:{workId:string}){
       <p>{work.reception.text}</p>
     </>}
     {!!work.sources.length&&<ul aria-label="Sources" className="space-y-1 text-base">
-      {work.sources.map(source=><li key={source.href}><a className="text-amber-900 underline underline-offset-2" href={source.href}>{source.label}</a></li>)}
+      {work.sources.map(source=><li key={source.href}>{source.label}</li>)}
     </ul>}
   </div>;
 }
