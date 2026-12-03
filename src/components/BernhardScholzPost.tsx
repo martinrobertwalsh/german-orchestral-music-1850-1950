@@ -207,12 +207,23 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             }]}
           >
             <p>
-              Julius Hainauer published the First Symphony in Breslau in 1885. It is in B-flat major and has four movements: Allegro, Largo, Scherzo (Vivace), and Finale (Allegro di molto).
+              Scholz probably completed the B-flat major symphony around 1883, at the end of his years directing the Breslau Orchestral Society. Julius Hainauer issued the score in Breslau around 1885. Scholz dedicated it to the Faculty of Philosophy at the University of Breslau.
             </p>
             <p>
-              Listen for the change of pace from the opening Allegro to the Largo. The Vivace scherzo restores the momentum before the fast finale.
+              The score calls for paired woodwinds, four horns, two trumpets, three trombones, timpani, triangle and strings. The opening Allegro is the longest movement in this realisation. The Largo starts at 12:36, the Vivace scherzo at 19:33, and the Allegro di molto finale at 27:59. Listen for how the orchestral weight shifts between the broad first two movements and the faster second half.
             </p>
-            <p><a className="underline text-amber-900" href="https://imslp.org/wiki/Symphony_No.1,_Op.60_(Scholz,_Bernhard)">First-edition score (IMSLP)</a></p>
+            <h4 className="font-bold">Early performances and reception</h4>
+            <p>
+              The <em>Musikalisches Wochenblatt</em> reported a performance in Leipzig in early 1886. On 13 March that year Theodore Thomas conducted the symphony at New York’s Academy of Music with the Philharmonic Society of New York. August Manns conducted it at the Crystal Palace in London in 1889.
+            </p>
+            <p>
+              Reviewing that London performance on 2 November 1889, <em>The Academy</em> admired the construction and development of the opening Allegro but found its themes less striking. The reviewer thought the Largo well written but short on charm and felt that the brass was used too freely in both movements. The Scherzo and Finale made a brighter impression, and the performance earned explicit praise.
+            </p>
+            <p className="text-base">
+              <a className="underline text-amber-900" href="https://imslp.org/wiki/Symphony_No.1,_Op.60_(Scholz,_Bernhard)">First-edition score</a>
+              {' · '}<a className="underline text-amber-900" href="https://upload.wikimedia.org/wikipedia/commons/3/3d/The_Philharmonic_Society_of_New_York_%28IA_cu31924022356822%29.pdf#page=164">New York concert record</a>
+              {' · '}<a className="underline text-amber-900" href="https://repertoire-explorer.musikmph.de/prefaces/4818.html">Score preface and London review</a>
+            </p>
           </NotesInPassing>
         </section>
 
@@ -269,12 +280,19 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             }]}
           >
             <p>
-              B. Firnberg published the Second Symphony in Frankfurt in 1896. The A-minor work opens with an Allegro deciso, followed by an Andante and an Allegro scherzando.
+              B. Firnberg issued the A-minor symphony in Frankfurt in 1896, while Scholz was director of Dr Hoch’s Conservatory. Like the First Symphony, it is dedicated to the Faculty of Philosophy at the University of Breslau, the city where Scholz had directed the Orchestral Society before moving to Frankfurt.
             </p>
             <p>
-              The finale begins with an Adagio before turning to Allegro. Listen for that change of tempo after the lively third movement.
+              Scholz scores the work for paired woodwinds, four horns, two trumpets, three trombones, three timpani, triangle and strings. The score calls for clarinets in A. In his preface to the modern reprint, Karl Hinterbichler places the symphony in the German Romantic tradition of Schumann, Mendelssohn and Brahms.
             </p>
-            <p><a className="underline text-amber-900" href="https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemVersionId=12254">First-edition score (Sibley Music Library)</a></p>
+            <h4 className="font-bold">Listening guide</h4>
+            <p>
+              The opening <em>Allegro deciso</em> is the longest of the four movements in this realisation. The <em>Andante</em> begins at 10:17 and gives way to the <em>Allegro scherzando</em> at 15:10. At 21:58 the finale opens with an <em>Adagio</em>. Listen for the shift into <em>Allegro</em>, and how the slow introduction sets up the finale after the scherzo.
+            </p>
+            <p className="text-base">
+              <a className="underline text-amber-900" href="https://imslp.org/wiki/Symphony_No.2,_Op.80_(Scholz,_Bernhard)">First-edition score from the Sibley Music Library</a>
+              {' · '}<a className="underline text-amber-900" href="https://repertoire-explorer.musikmph.de/prefaces/4808.html">Karl Hinterbichler’s score preface</a>
+            </p>
           </NotesInPassing>
         </section>
 
