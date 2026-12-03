@@ -6,10 +6,6 @@ export function GermanWorkNotes({workId}:{workId:string}){
   if(!work)return null;
   return <div className="space-y-4 font-serif text-lg leading-relaxed text-left">
     <p>{work.background}</p>
-    {work.listening&&<>
-      <h3 className="font-bold">What to listen for</h3>
-      <p>{work.listening}</p>
-    </>}
     {work.reception&&<>
       <h3 className="font-bold">{work.reception.heading??'Contemporary reception'}</h3>
       <p>{work.reception.text}</p>
