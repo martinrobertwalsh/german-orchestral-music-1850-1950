@@ -1,14 +1,14 @@
 import {CompactRecordingPage} from './CompactRecordingPage';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const KUFFERATH_YT_VIDEO_ID = 'xQLMmADaC14';
+
 
 interface HubertFerdinandKufferathPostProps {
   onBack?: () => void;
@@ -28,9 +28,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
   const jumpTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const kufferathPortrait = `${import.meta.env.BASE_URL}assets/aistudio/photo_b56f1f69.webp`;
   const kufferathScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/cover_6aba1f27.webp`;
-  const workPlayer = useYouTubeWorkPlayer(KUFFERATH_YT_VIDEO_ID, undefined, {
-    startOffsetSeconds: 3,
-  });
+  const workPlayer = useArchiveWorkPlayer();
 
   useEffect(() => {
     return () => {
@@ -42,9 +40,9 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
 
   const movementJumps: Array<{ label: string; title: string; time: number }> = [
     { label: '1st mov', title: 'I. Allegro moderato (00:00)', time: 0 },
-    { label: '2nd mov', title: 'II. Andante con moto (12:21)', time: 744 },
-    { label: '3rd mov', title: 'III. Scherzo (20:52)', time: 1255 },
-    { label: '4th mov', title: 'IV. Allegro molto (32:24)', time: 1947 },
+    { label: '2nd mov', title: 'II. Andante con moto (12:22)', time: 742.0342916666667 },
+    { label: '3rd mov', title: 'III. Scherzo (20:54)', time: 1254.4783750000001 },
+    { label: '4th mov', title: 'IV. Allegro molto (32:53)', time: 1973.6555208333334 },
   ];
 
   const handleJumpToMovement = (time: number, label: string) => {
@@ -100,50 +98,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
-              <div
-                id="kufferath-audio-selector"
-                className="w-full sm:w-3/4 lg:w-2/3 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { workPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Symphony in C major (1849)
-                    </div>
-                    
-                  <AudioLoadingLabel player={workPlayer} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
               
-              {movementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleJumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeJumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Hubert Kufferath (1818–1896) was a German-born composer, pianist and teacher who spent most of his professional life in Belgium. Born in Mülheim an der Ruhr on 10 June 1818, he was the youngest of seven musical brothers. His early training included piano, violin and flute, followed by study with his brother Johann Hermann in Utrecht. His playing attracted Mendelssohn&rsquo;s attention in 1839, leading to further studies in Leipzig with Mendelssohn, Moritz Hauptmann and Ferdinand David. There he also formed lasting friendships with Robert and Clara Schumann.
@@ -170,16 +125,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={workPlayer}
-              iframeId="kufferath-work-youtube-player"
-              title="Hubert Kufferath - Symphony in C major"
-              caption={
-                <>
-                  Hubert Kufferath — <em>Symphony in C major</em> (1849)
-                </>
-              }
-            />
+            <ArchiveAudioPlayer title="Symphony in C major (1849)" src="https://archive.org/download/kufferath-symphony/Kufferath%20Symphony.mp3" audioRef={workPlayer.audioRef} id="kufferath-work-youtube-player" showBack/>
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">

@@ -1,5 +1,6 @@
 import React from 'react';
 import {FramedYouTubePlayer} from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import {ReadOnPopup} from './ReadOnPopup';
 
 function textOf(node:React.ReactNode):string{
@@ -18,7 +19,7 @@ export function CompactRecordingPage({children}:{children:React.ReactElement}){
   if(Array.isArray(node))return node.map(walk);
   if(!React.isValidElement<Record<string,any>>(node))return node;
   const props=node.props;
-  if(node.type===FramedYouTubePlayer){top.push(React.cloneElement(node,{key:props.iframeId,className:'w-full max-w-md mt-0'}));return null;}
+  if(node.type===FramedYouTubePlayer||node.type===ArchiveAudioPlayer){top.push(React.cloneElement(node,{key:props.iframeId??props.src,className:'w-full max-w-md mt-0'}));return null;}
   if(node.type==='h1'){if(!heading)heading=node;return null;}
   if((typeof props.id==='string'&&props.id.endsWith('-audio-selector'))||props['data-top-movement-controls']!==undefined)return null;
   if(typeof props.className==='string'&&props.className.split(' ').includes('audio-work-link'))return null;

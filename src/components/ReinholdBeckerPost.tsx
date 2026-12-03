@@ -1,14 +1,14 @@
 import {CompactRecordingPage} from './CompactRecordingPage';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const BECKER_YT_VIDEO_ID = 'y2FiRtbhAVg';
+
 
 interface ReinholdBeckerPostProps {
   onBack?: () => void;
@@ -28,9 +28,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
   const jumpTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const beckerPortrait = `${import.meta.env.BASE_URL}assets/aistudio/photo_8fe87a9e.webp`;
   const beckerScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/cover_9470595a.webp`;
-  const workPlayer = useYouTubeWorkPlayer(BECKER_YT_VIDEO_ID, undefined, {
-    startOffsetSeconds: 6,
-  });
+  const workPlayer = useArchiveWorkPlayer();
 
   useEffect(() => {
     return () => {
@@ -42,9 +40,9 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
 
   const movementJumps: Array<{ label: string; title: string; time: number }> = [
     { label: '1st mov', title: 'I. Andante–Allegro (00:00)', time: 0 },
-    { label: '2nd mov', title: 'II. Andante (10:36)', time: 642 },
-    { label: '3rd mov', title: 'III. Scherzo-Idyll (20:16)', time: 1222 },
-    { label: '4th mov', title: 'IV. Moderato (26:19)', time: 1585 },
+    { label: '2nd mov', title: 'II. Andante (10:34)', time: 634.93225 },
+    { label: '3rd mov', title: 'III. Scherzo-Idyll (20:11)', time: 1211.1673541666667 },
+    { label: '4th mov', title: 'IV. Moderato (26:13)', time: 1573.0416458333334 },
   ];
 
   const handleJumpToMovement = (time: number, label: string) => {
@@ -100,50 +98,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
-              <div
-                id="becker-audio-selector"
-                className="w-full sm:w-3/4 lg:w-2/3 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { workPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Symphony in C major (1907)
-                    </div>
-                    
-                  <AudioLoadingLabel player={workPlayer} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
               
-              {movementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleJumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeJumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Reinhold Becker (1842–1924) was a German composer, violinist and choral conductor closely associated with Dresden. Born in Adorf, Saxony, on 11 August 1842, he showed early promise as a violinist. In 1860 he joined Louis Eller&rsquo;s quartet in Pau, southern France, where he remained until the Franco-Prussian War forced his return to Germany. A persistent hand condition subsequently ended his performing career, leading him towards composition and teaching.
@@ -174,16 +129,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={workPlayer}
-              iframeId="becker-work-youtube-player"
-              title="Reinhold Becker - Symphony in C major"
-              caption={
-                <>
-                  Reinhold Becker — <em>Symphony in C major</em> (1907)
-                </>
-              }
-            />
+            <ArchiveAudioPlayer title="Symphony in C major (1907)" src="https://archive.org/download/becker-r-symphony/BeckerR%20Symphony.mp3" audioRef={workPlayer.audioRef} id="becker-work-youtube-player" showBack/>
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">

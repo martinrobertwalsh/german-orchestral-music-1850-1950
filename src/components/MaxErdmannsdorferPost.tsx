@@ -1,14 +1,14 @@
 import {CompactRecordingPage} from './CompactRecordingPage';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2 } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const ERDMANNSDORFER_YT_VIDEO_ID = 'pnJ_9JfzyxQ';
+
 
 interface MaxErdmannsdorferPostProps {
   onBack?: () => void;
@@ -26,7 +26,7 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
   } | null>(null);
   const erdmannsdorferPortrait = `${import.meta.env.BASE_URL}assets/aistudio/photo_7d1e637d.webp`;
   const erdmannsdorferScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/cover_a17ffa26.webp`;
-  const workPlayer = useYouTubeWorkPlayer(ERDMANNSDORFER_YT_VIDEO_ID);
+  const workPlayer = useArchiveWorkPlayer();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -59,34 +59,11 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
         {/* Portrait on Left & Audio Realisation Selector + Opening Paragraph on Right */}
         <section id="erdmannsdorfer-bio">
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
-              <div
-                id="erdmannsdorfer-audio-selector"
-                className="w-full sm:w-3/4 lg:w-2/3 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => { workPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Prinzessin Ilse — Overture
-                    </div>
-                    
-                  <AudioLoadingLabel player={workPlayer} speaker/></button>
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Max Erdmannsdörfer (1848–1905) was a German conductor, pianist and composer whose career connected the musical worlds of Germany and Russia. Born in Nuremberg on 14 June 1848, he received his earliest training from his father before studying at the Leipzig Conservatory and completing his conducting studies with Julius Rietz in Dresden. In 1871 he succeeded Max Bruch as court conductor at Sondershausen, where he became an enthusiastic advocate of Liszt and Wagner.
@@ -117,16 +94,7 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={workPlayer}
-              iframeId="erdmannsdorfer-work-youtube-player"
-              title="Max Erdmannsdörfer - Prinzessin Ilse Overture"
-              caption={
-                <>
-                  Max Erdmannsdörfer — <em>Prinzessin Ilse</em> (Overture)
-                </>
-              }
-            />
+            <ArchiveAudioPlayer title="Prinzessin Ilse — Overture (1872)" src="https://archive.org/download/erdmannsdorfer-prinzessin-ilse/Erdmannsdorfer%20Prinzessin%20Ilse.mp3" audioRef={workPlayer.audioRef} id="erdmannsdorfer-work-youtube-player" showBack/>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <ScoreSnippetTrigger
@@ -173,7 +141,7 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
             <ArrowUp className="w-4 h-4 text-amber-900" />
             <span>Return to top of Max Erdmannsdörfer post</span>
           </button>
-          
+
         </div>
 
         {/* Image Enlarge Modal */}

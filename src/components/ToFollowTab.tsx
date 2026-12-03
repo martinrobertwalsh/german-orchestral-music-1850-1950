@@ -1,3 +1,4 @@
+import {ArchiveSamplePost} from './ArchiveSamplePost';
 const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
 import React, { useState, useEffect, useRef } from 'react';
 const EdmundKretschmerPost=React.lazy(()=>import('./EdmundKretschmerPost').then(module=>({default:module.EdmundKretschmerPost})));
@@ -178,6 +179,11 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   const sampleWorks:Record<string,{work:string;workDate:string;videoId:string}> = {"joseph-hartmann-stuntz":{"work":"Frühlingseinzug","workDate":"1856","videoId":"SUy6EWD5O2U"},"ernst-naumann":{"work":"Serenate","workDate":"1872","videoId":"Lyig6NLQ5ac"},"karl-adolf-lorenz":{"work":"In der Dämmerung und Frühlingsjubel","workDate":"1880","videoId":"ogHPwj-IRGs"},"august-walter":{"work":"Concert Overture in D major","workDate":"1861","videoId":"WsOozUnqm_c"},"heinrich-hofmann":{"work":"Im Schlosshof","workDate":"1886","videoId":"35StVjTqBC0"},"max-fiedler":{"work":"Lustspiel-Ouvertüre in E major","workDate":"1914","videoId":"f6w5ExUrjIE"},"peter-von-lindpaintner":{"work":"Der Vampyr — Overture","workDate":"1828","videoId":"r4b1eub8HNE"},"ignaz-lachner":{"work":"Lorely","workDate":"1846","videoId":"k4-zrecJZeA"},"edmund-kretschmer":{"work":"Dramatisches Tongedicht in G minor","workDate":"1882","videoId":"m1zujQwB02M"}};
   const compactArticle=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedArticleId);
   const compactWork=selectedArticleId?sampleWorks[selectedArticleId]:undefined;
+  const archiveSamples:Record<string,string>={
+    'joseph-hartmann-stuntz':'https://archive.org/download/stuntz-fruhlingseinzug-sample/Stuntz%20Fruhlingseinzug%20sample.mp3',
+    'ernst-naumann':'https://archive.org/download/naumann-serenate-sample/Naumann%20Serenate%20sample.mp3',
+  };
+  if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} onBack={handleBackToCarousel}/>;
   if(compactArticle&&compactWork)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} {...compactWork} onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {

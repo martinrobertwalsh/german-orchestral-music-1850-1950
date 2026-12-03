@@ -1,14 +1,14 @@
 import {CompactRecordingPage} from './CompactRecordingPage';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const RUDORFF_YT_VIDEO_ID = 'HMQ_Wnh8IGc';
+
 
 interface ErnstRudorffPostProps {
   onBack?: () => void;
@@ -28,7 +28,7 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
   const jumpTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rudorffPortrait = `${import.meta.env.BASE_URL}assets/aistudio/photo3_616da151.webp`;
   const rudorffScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/cover_8d03cc13.webp`;
-  const workPlayer = useYouTubeWorkPlayer(RUDORFF_YT_VIDEO_ID);
+  const workPlayer = useArchiveWorkPlayer();
 
   useEffect(() => {
     return () => {
@@ -40,9 +40,9 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
 
   const movementJumps: Array<{ label: string; title: string; time: number }> = [
     { label: '1st mov', title: '1st movement (00:00)', time: 0 },
-    { label: '2nd mov', title: '2nd movement (13:51)', time: 831 },
-    { label: '3rd mov', title: '3rd movement (24:21)', time: 1461 },
-    { label: '4th mov', title: '4th movement (31:51)', time: 1911 },
+    { label: '2nd mov', title: '2nd movement (13:51)', time: 831.6865416666667 },
+    { label: '3rd mov', title: '3rd movement (24:21)', time: 1461.0808333333334 },
+    { label: '4th mov', title: '4th movement (31:51)', time: 1911.4841041666668 },
   ];
 
   const handleJumpToMovement = (time: number, label: string) => {
@@ -98,50 +98,7 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
-              <div
-                id="rudorff-audio-selector"
-                className="w-full sm:w-3/4 lg:w-2/3 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { workPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Symphony No. 1 in B-flat major (1879)
-                    </div>
-                    
-                  <AudioLoadingLabel player={workPlayer} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
               
-              {movementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleJumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeJumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Ernst Rudorff (1840–1916) was a German composer, pianist, conductor and teacher, whose musical career was accompanied by a pioneering commitment to nature conservation. Born in Berlin on 18 January 1840, he grew up in a cultivated household with close connections to the Mendelssohn family. He studied with Woldemar Bargiel, received lessons from Clara Schumann and continued his training at the Leipzig Conservatory, where his teachers included Ignaz Moscheles, Moritz Hauptmann and Carl Reinecke.
@@ -172,16 +129,7 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={workPlayer}
-              iframeId="rudorff-work-youtube-player"
-              title="Ernst Rudorff - Symphony No. 1 in B-flat major"
-              caption={
-                <>
-                  Ernst Rudorff — <em>Symphony No. 1 in B-flat major</em> (1879)
-                </>
-              }
-            />
+            <ArchiveAudioPlayer title="Symphony No. 1 in B-flat major (1879)" src="https://archive.org/download/rudorff-symphony-no-1/Rudorff%20Symphony%20No%201.mp3" audioRef={workPlayer.audioRef} id="rudorff-work-youtube-player" showBack/>
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">

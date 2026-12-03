@@ -1,15 +1,15 @@
 import {CompactRecordingPage} from './CompactRecordingPage';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const SCHOLZ_SYM1_YT_VIDEO_ID = '97t2wj4F4XY';
-const SCHOLZ_SYM2_YT_VIDEO_ID = 'sRyuqfRSdCY';
+
+
 
 interface BernhardScholzPostProps {
   onBack?: () => void;
@@ -32,10 +32,8 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
   const scholzPortrait = `${import.meta.env.BASE_URL}assets/aistudio/photo_5de50ddb.webp`;
   const scholzSym1ScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/cover_dc3e2437.webp`;
   const scholzSym2ScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/cover_971c8969.webp`;
-  const sym1Player = useYouTubeWorkPlayer(SCHOLZ_SYM1_YT_VIDEO_ID);
-  const sym2Player = useYouTubeWorkPlayer(SCHOLZ_SYM2_YT_VIDEO_ID, undefined, {
-    startOffsetSeconds: 5,
-  });
+  const sym1Player = useArchiveWorkPlayer();
+  const sym2Player = useArchiveWorkPlayer();
 
   useEffect(() => {
     return () => {
@@ -50,9 +48,9 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
 
   const sym1MovementJumps: Array<{ label: string; title: string; time: number }> = [
     { label: '1st mov', title: '1st movement (00:00)', time: 0 },
-    { label: '2nd mov', title: '2nd movement (12:36)', time: 756 },
-    { label: '3rd mov', title: '3rd movement (19:33)', time: 1173 },
-    { label: '4th mov', title: '4th movement (27:59)', time: 1679 },
+    { label: '2nd mov', title: '2nd movement (12:36)', time: 756.689 },
+    { label: '3rd mov', title: '3rd movement (19:33)', time: 1173.4465625 },
+    { label: '4th mov', title: '4th movement (27:59)', time: 1679.4645416666667 },
   ];
 
   const handleSym1JumpToMovement = (time: number, label: string) => {
@@ -75,9 +73,9 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
 
   const sym2MovementJumps: Array<{ label: string; title: string; time: number }> = [
     { label: '1st mov', title: '1st movement (00:00)', time: 0 },
-    { label: '2nd mov', title: '2nd movement (10:18)', time: 623 },
-    { label: '3rd mov', title: '3rd movement (15:12)', time: 917 },
-    { label: '4th mov', title: '4th movement (22:02)', time: 1327 },
+    { label: '2nd mov', title: '2nd movement (10:17)', time: 617.2734791666667 },
+    { label: '3rd mov', title: '3rd movement (15:10)', time: 910.5241041666667 },
+    { label: '4th mov', title: '4th movement (21:58)', time: 1318.8441041666667 },
   ];
 
   const handleSym2JumpToMovement = (time: number, label: string) => {
@@ -133,83 +131,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
-              <div
-                id="scholz-audio-selector"
-                className="w-full sm:w-3/4 lg:w-2/3 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisations
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => { sym1Player.togglePlay(); }}
-                      className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                    >
-                      <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                        Symphony No. 1 in B-flat major
-                      </div>
-                      
-                    <AudioLoadingLabel player={sym1Player} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
               
-              {sym1MovementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleSym1JumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeSym1JumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-
-                    <button
-                      type="button"
-                      onClick={() => { sym2Player.togglePlay(); }}
-                      className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                    >
-                      <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                        Symphony No. 2 in A minor
-                      </div>
-                      
-                    <AudioLoadingLabel player={sym2Player} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
-              
-              {sym2MovementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleSym2JumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeSym2JumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-                  </div>
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Bernhard Scholz (1835–1916) was a German composer, conductor and teacher closely associated with the circle of Brahms, Clara Schumann and Joseph Joachim. Born in Mainz on 30 March 1835, he initially trained for his father&rsquo;s printing business before choosing music. His teachers included the pianist Ernst Pauer and the composition teacher Siegfried Wilhelm Dehn. Conducting appointments took him to Zürich, Nuremberg, Hanover and Florence before he became director of the Breslau Orchestral Society&rsquo;s concerts in 1871.
@@ -240,16 +162,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={sym1Player}
-              iframeId="scholz-sym1-youtube-player"
-              title="Bernhard Scholz - Symphony No. 1 in B-flat major"
-              caption={
-                <>
-                  Bernhard Scholz — <em>Symphony No. 1 in B-flat major</em>
-                </>
-              }
-            />
+            <ArchiveAudioPlayer title="Symphony No. 1 in B-flat major (1883)" src="https://archive.org/download/scholz-symphony-no-1/Scholz%20Symphony%20No%201.mp3" audioRef={sym1Player.audioRef} id="scholz-sym1-youtube-player" showBack/>
 
             {/* Quick Movement Jump Buttons Bar under Symphony No. 1 */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -296,16 +209,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={sym2Player}
-              iframeId="scholz-sym2-youtube-player"
-              title="Bernhard Scholz - Symphony No. 2 in A minor"
-              caption={
-                <>
-                  Bernhard Scholz — <em>Symphony No. 2 in A minor</em>
-                </>
-              }
-            />
+            <ArchiveAudioPlayer title="Symphony No. 2 in A minor (1896)" src="https://archive.org/download/scholz-symphony-no-2/Scholz%20Symphony%20No%202.mp3" audioRef={sym2Player.audioRef} id="scholz-sym2-youtube-player" />
 
             {/* Quick Movement Jump Buttons Bar under Symphony No. 2 */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">

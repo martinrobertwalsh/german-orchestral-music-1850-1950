@@ -1,14 +1,14 @@
 import {CompactRecordingPage} from './CompactRecordingPage';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const REINTHALER_YT_VIDEO_ID = '-IcZ7xpGPa0';
+
 
 interface CarlMartinReinthalerPostProps {
   onBack?: () => void;
@@ -24,7 +24,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
   const jumpTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reinthalerPortrait = `${import.meta.env.BASE_URL}assets/aistudio/carl_martin_reinthaler_portrait_v2.webp`;
   const reinthalerScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/snippet_d67d0f0b.webp`;
-  const workPlayer = useYouTubeWorkPlayer(REINTHALER_YT_VIDEO_ID);
+  const workPlayer = useArchiveWorkPlayer();
 
   useEffect(() => {
     return () => {
@@ -36,9 +36,9 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
 
   const movementJumps: Array<{ label: string; title: string; time: number }> = [
     { label: '1st mov', title: 'I. Slow introduction – Allegro (00:00)', time: 0 },
-    { label: '2nd mov', title: 'II. Andante con moto (12:35)', time: 755 },
-    { label: '3rd mov', title: 'III. Scherzo (21:05)', time: 1265 },
-    { label: '4th mov', title: 'IV. Un poco maestoso e tranquillo (28:32)', time: 1712 },
+    { label: '2nd mov', title: 'II. Andante con moto (12:34)', time: 754.2857291666667 },
+    { label: '3rd mov', title: 'III. Scherzo (21:05)', time: 1265.3192083333333 },
+    { label: '4th mov', title: 'IV. Un poco maestoso e tranquillo (28:32)', time: 1712.3526875 },
   ];
 
   const handleJumpToMovement = (time: number, label: string) => {
@@ -94,50 +94,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
-              <div
-                id="reinthaler-audio-selector"
-                className="w-full sm:w-3/4 lg:w-2/3 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { workPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Symphony in D major (1863)
-                    </div>
-                    
-                  <AudioLoadingLabel player={workPlayer} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
               
-              {movementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleJumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeJumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Carl Martin Reinthaler (1822–1896) was a German composer, organist and conductor who became a central figure in the musical life of Bremen. Born in Erfurt on 13 October 1822, he received his early musical training from August Gottfried Ritter. He initially studied theology in Berlin, following his father&rsquo;s wishes, while also studying composition with Adolf Bernhard Marx. Music eventually became his profession, and a royal scholarship enabled further study in Paris and Rome.
@@ -172,26 +129,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={workPlayer}
-              iframeId="reinthaler-work-youtube-player"
-              title="Carl Martin Reinthaler - Symphony in D major"
-              titleCard={{
-                portraitSrc: reinthalerPortrait,
-                portraitAlt: 'Carl Martin Reinthaler (1822–1896)',
-                kicker: 'FORGOTTEN COMPOSERS',
-                composerName: 'Carl Martin Reinthaler',
-                dates: '1822–1896',
-                workTitle: 'Symphony',
-                workSubtitle: 'in D major',
-                footerText: 'Orchestral Music 1850–1950',
-              }}
-              caption={
-                <>
-                  Carl Martin Reinthaler — <em>Symphony in D major</em> (1863)
-                </>
-              }
-            />
+            <ArchiveAudioPlayer title="Symphony in D major (1863)" src="https://archive.org/download/reinthaler-symphony/Reinthaler%20Symphony.mp3" audioRef={workPlayer.audioRef} id="reinthaler-work-youtube-player" showBack/>
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
