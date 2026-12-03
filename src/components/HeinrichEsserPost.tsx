@@ -1,15 +1,11 @@
 import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUp, ArrowLeft, ZoomIn, X, Volume2, Play } from 'lucide-react';
-import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { NotesInPassing } from './NotesInPassing';
 import { ScoreSnippetTrigger } from './ScoreSnippetTrigger';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
-
-const ESSER_YT_VIDEO_ID = 'Iis7YqWiPkk';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
 interface HeinrichEsserPostProps {
   onBack?: () => void;
@@ -29,7 +25,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
   const jumpTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const esserPortrait = `${import.meta.env.BASE_URL}assets/aistudio/photo_b9fd6d07.webp`;
   const esserScorePlate = `${import.meta.env.BASE_URL}assets/aistudio/cover_048b7a8a.webp`;
-  const workPlayer = useYouTubeWorkPlayer(ESSER_YT_VIDEO_ID);
+  const workPlayer = useArchiveWorkPlayer();
 
   useEffect(() => {
     return () => {
@@ -41,9 +37,9 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
 
   const movementJumps: Array<{ label: string; title: string; time: number }> = [
     { label: '1st mov', title: '1st movement (00:00)', time: 0 },
-    { label: '2nd mov', title: '2nd movement (10:53)', time: 653 },
-    { label: '3rd mov', title: '3rd movement (16:27)', time: 987 },
-    { label: '4th mov', title: '4th movement (22:09)', time: 1329 },
+    { label: '2nd mov', title: '2nd movement (10:52)', time: 652 },
+    { label: '3rd mov', title: '3rd movement (16:22)', time: 982 },
+    { label: '4th mov', title: '4th movement (22:02)', time: 1322 },
   ];
 
   const handleJumpToMovement = (time: number, label: string) => {
@@ -98,52 +94,6 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
             
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
-              {/* Audio Realisation Work-Page Selector */}
-              <div
-                id="esser-audio-selector"
-                className="w-full sm:w-3/4 lg:w-2/3 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { workPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Symphony in B minor (c. 1869–70)
-                    </div>
-                    
-                  <AudioLoadingLabel player={workPlayer} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
-              
-              {movementJumps.map((jump, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleJumpToMovement(jump.time, jump.label)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                    activeJumpLabel === jump.label
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                      : 'bg-white hover:bg-amber-50 text-stone-800'
-                  }`}
-                  title={jump.title}
-                >
-                  <Play className="w-3 h-3 text-amber-900" />
-                  <span>{jump.label}</span>
-                </button>
-              ))}
-            </div>
-
-                </div>
-              </div>
-
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Heinrich Esser (1818–1872) was a German composer and conductor whose career centred on the musical life of Vienna. Born in Mannheim on 15 July 1818, he studied with Franz Lachner before continuing his training with Simon Sechter in Vienna. He subsequently became music director of the Mainz Liedertafel and conducted at the city&rsquo;s theatre. Among his composition pupils was Peter Cornelius.
               </p>
@@ -169,16 +119,12 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
         <section data-work-about={0} data-work-movements={["Lento","Adagio","Scherzo: Allegro non troppo","Finale: Allegro animato"]} id="esser-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
 
-            {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={workPlayer}
-              iframeId="esser-work-youtube-player"
-              title="Heinrich Esser - Symphony in B minor"
-              caption={
-                <>
-                  Heinrich Esser — <em>Symphony in B minor</em> (c. 1869–70)
-                </>
-              }
+            <ArchiveAudioPlayer
+              title="Symphony in B minor (c. 1869–70)"
+              src="https://archive.org/download/esser-symphony/Esser%20Symphony.mp3"
+              audioRef={workPlayer.audioRef}
+              id="esser-work-audio-player"
+              showBack
             />
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
