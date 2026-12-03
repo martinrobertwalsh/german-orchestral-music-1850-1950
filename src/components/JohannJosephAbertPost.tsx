@@ -122,7 +122,7 @@ export const JohannJosephAbertPost: React.FC<JohannJosephAbertPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section id="abert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="abert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Symphony No. 5 in C minor (1869)
@@ -169,7 +169,7 @@ export const JohannJosephAbertPost: React.FC<JohannJosephAbertPostProps> = ({
         </section>
 
         {/* Some notes in passing */}
-        <NotesInPassing
+        <NotesInPassing data-work-about={0}
           id="abert-notes-in-passing"
           listenTargets={[
             {

@@ -122,7 +122,7 @@ export const AlbertBeckerPost: React.FC<AlbertBeckerPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section id="albert-becker-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="albert-becker-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Symphony in G minor (1858)
@@ -169,7 +169,7 @@ export const AlbertBeckerPost: React.FC<AlbertBeckerPostProps> = ({
         </section>
 
         {/* Some notes in passing */}
-        <NotesInPassing
+        <NotesInPassing data-work-about={0}
           id="albert-becker-notes-in-passing"
           listenTargets={[
             {

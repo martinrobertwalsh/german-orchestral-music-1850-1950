@@ -165,7 +165,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section id="esser-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="esser-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Symphony in B minor (c. 1869–70)
@@ -221,7 +221,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
         </section>
 
         {/* Some notes in passing */}
-        <NotesInPassing
+        <NotesInPassing data-work-about={0}
           id="esser-notes-in-passing"
           listenTargets={[
             {

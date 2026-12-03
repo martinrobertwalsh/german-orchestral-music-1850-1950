@@ -126,7 +126,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section id="taubert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="taubert-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Symphony No. 4 in B minor (1851)
@@ -173,7 +173,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
         </section>
 
         {/* Some notes in passing */}
-        <NotesInPassing
+        <NotesInPassing data-work-about={0}
           id="taubert-notes-in-passing"
           listenTargets={[
             {
@@ -192,7 +192,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
         </NotesInPassing>
 
         {/* Contemporary Review Quote */}
-        <section id="taubert-contemporary-review" className="mt-10">
+        <section data-work-about={0} id="taubert-contemporary-review" className="mt-10">
           <blockquote className="bg-white/90 border border-stone-300 border-l-4 border-l-amber-800 rounded-r-lg px-6 sm:px-8 py-5 sm:py-6 shadow-2xs font-serif text-stone-800 text-base sm:text-lg leading-relaxed space-y-4 text-left">
             <p className="italic">
               &ldquo;A contemporary review in the Dutch journal <em>Caecilia</em> reports a warm reception for Taubert&rsquo;s Fourth Symphony at the Leipzig Gewandhaus on 6 February 1851. The reviewer identifies it as the work&rsquo;s first public performance and says Taubert himself conducted from manuscript. IMSLP&rsquo;s catalogue note credits Julius Rietz, but the printed review explicitly names the composer as conductor.&rdquo;
