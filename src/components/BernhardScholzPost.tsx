@@ -199,6 +199,21 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
               />
             </div>
           </div>
+          <NotesInPassing
+            listenTargets={[{
+              targetId: 'scholz-sym1-youtube-player',
+              onPlayFromStart: sym1Player.playFromStart,
+              isPlaying: sym1Player.isPlaying,
+            }]}
+          >
+            <p>
+              Julius Hainauer published the First Symphony in Breslau in 1885. It is in B-flat major and has four movements: Allegro, Largo, Scherzo (Vivace), and Finale (Allegro di molto).
+            </p>
+            <p>
+              Listen for the change of pace from the opening Allegro to the Largo. The Vivace scherzo restores the momentum before the fast finale.
+            </p>
+            <p><a className="underline text-amber-900" href="https://imslp.org/wiki/Symphony_No.1,_Op.60_(Scholz,_Bernhard)">First-edition score (IMSLP)</a></p>
+          </NotesInPassing>
         </section>
 
         {/* Audio Realisation Section 2: Symphony No. 2 */}
@@ -246,33 +261,22 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
               />
             </div>
           </div>
-        </section>
-
-        {/* Some notes in passing */}
-        <NotesInPassing data-work-about={[0,1]}
-          id="scholz-notes-in-passing"
-          listenTargets={[
-            {
-              targetId: 'scholz-audio-sym1',
-              onPlayFromStart: sym1Player.playFromStart,
-              isPlaying: sym1Player.isPlaying,
-              label: 'LISTEN TO SYMPHONY NO. 1',
-            },
-            {
-              targetId: 'scholz-audio-sym2',
+          <NotesInPassing
+            listenTargets={[{
+              targetId: 'scholz-sym2-youtube-player',
               onPlayFromStart: sym2Player.playFromStart,
               isPlaying: sym2Player.isPlaying,
-              label: 'LISTEN TO SYMPHONY NO. 2',
-            },
-          ]}
-        >
-          <p>
-            Both the <em>Symphony No. 1 in B-flat major</em> and the <em>Symphony No. 2 in A minor</em> reflect Scholz&rsquo;s enduring allegiance to the Classical and Romantic symphonic traditions associated with Brahms, Clara Schumann and Joseph Joachim.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
-        </NotesInPassing>
+            }]}
+          >
+            <p>
+              B. Firnberg published the Second Symphony in Frankfurt in 1896. The A-minor work opens with an Allegro deciso, followed by an Andante and an Allegro scherzando.
+            </p>
+            <p>
+              The finale begins with an Adagio before turning to Allegro. Listen for that change of tempo after the lively third movement.
+            </p>
+            <p><a className="underline text-amber-900" href="https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemVersionId=12254">First-edition score (Sibley Music Library)</a></p>
+          </NotesInPassing>
+        </section>
 
         {/* Bottom Navigation Buttons */}
         <div className="mt-14 pt-8 border-t border-stone-300 flex flex-wrap items-center justify-center gap-3 text-center">
