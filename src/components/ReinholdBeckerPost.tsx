@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -176,12 +177,7 @@ export const ReinholdBeckerPost: React.FC<ReinholdBeckerPostProps> = ({
             },
           ]}
         >
-          <p>
-            Published by F. E. C. Leuckart in 1907, Becker&rsquo;s late <em>Symphony in C major</em> comprises an opening <em>Andante&ndash;Allegro</em>, an <em>Andante</em>, a <em>Scherzo-Idyll</em> and a <em>Moderato</em> finale, scored for an expanded orchestra with piccolo, cor anglais, bass clarinet and harp.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="reinhold-becker"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

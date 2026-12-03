@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -231,6 +232,7 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
         </section>
 
         {/* Some notes in passing */}
+        <div data-work-about={0} className="mt-5"><GermanWorkNotes workId="friedrich-ernst-koch"/></div>
         <NotesInPassing data-work-about={0}
           id="koch-notes-in-passing"
           listenTargets={[

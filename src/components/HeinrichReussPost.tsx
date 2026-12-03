@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -171,12 +172,7 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
             },
           ]}
         >
-          <p>
-            Heinrich XXIV, Prince Reuss of Köstritz, went on to write five more symphonies.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="heinrich-reuss"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

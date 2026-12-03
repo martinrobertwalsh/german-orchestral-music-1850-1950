@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState } from 'react';
@@ -87,7 +88,7 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
         </section>
 
         {/* Audio Realisation Section */}
-        <section data-work-about={0} id="erdmannsdorfer-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Andante ma non troppo","Allegro"]} id="erdmannsdorfer-audio-work" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
 
             {/* Embedded YouTube Recording */}
@@ -120,12 +121,7 @@ export const MaxErdmannsdorferPost: React.FC<MaxErdmannsdorferPostProps> = ({
             },
           ]}
         >
-          <p>
-            Drawn from Erdmannsdörfer&rsquo;s Harz Mountains forest legend for soloists, chorus and orchestra, the overture to <em>Prinzessin Ilse</em> also stands independently in his orchestral worklist and reflects his allegiance to the New German School of Liszt and Wagner.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="max-erdmannsdorfer"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

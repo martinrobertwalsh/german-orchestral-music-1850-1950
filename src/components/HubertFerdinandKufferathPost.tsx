@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -172,12 +173,7 @@ export const HubertFerdinandKufferathPost: React.FC<HubertFerdinandKufferathPost
             },
           ]}
         >
-          <p>
-            First published by Simrock in 1849 and dedicated to King Leopold I of Belgium, Kufferath&rsquo;s <em>Symphony in C major</em> is scored for an orchestra with four horns and three trombones.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="hubert-ferdinand-kufferath"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

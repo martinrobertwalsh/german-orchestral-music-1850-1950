@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -176,12 +177,7 @@ export const ErnstRudorffPost: React.FC<ErnstRudorffPostProps> = ({
             },
           ]}
         >
-          <p>
-            Completed in September 1879, first performed in Berlin under Joseph Joachim on 15 December 1881 and published in 1883 with a dedication to Niels Gade, Rudorff&rsquo;s <em>Symphony No. 1 in B-flat major</em> concludes with an extended theme and variations.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="ernst-rudorff"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -180,12 +181,7 @@ export const WilhelmTaubertPost: React.FC<WilhelmTaubertPostProps> = ({
             },
           ]}
         >
-          <p>
-            Published by Ed. Bote &amp; G. Bock in 1851 during Taubert&rsquo;s Berlin years as court Kapellmeister.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="wilhelm-taubert"/>
         </NotesInPassing>
 
         {/* Contemporary Review Quote */}

@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef, useEffect } from 'react';
@@ -228,12 +229,7 @@ export const HeinrichEsserPost: React.FC<HeinrichEsserPostProps> = ({
             },
           ]}
         >
-          <p>
-            Published by Schott around 1869&ndash;70 towards the close of Esser&rsquo;s long tenure at the Vienna Court Opera, the four-movement <em>Symphony in B minor</em> followed his earlier <em>Symphony in D minor</em>.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="heinrich-esser"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -176,12 +177,7 @@ export const AlbertBeckerPost: React.FC<AlbertBeckerPostProps> = ({
             },
           ]}
         >
-          <p>
-            Dated 1858 in the Musikland Sachsen-Anhalt worklist, Becker&rsquo;s four-movement <em>Symphony in G minor</em> won second prize in the 1861 competition held by Vienna&rsquo;s Gesellschaft der Musikfreunde.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="albert-becker"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

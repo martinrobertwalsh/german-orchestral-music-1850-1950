@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -176,12 +177,7 @@ export const JohannJosephAbertPost: React.FC<JohannJosephAbertPostProps> = ({
             },
           ]}
         >
-          <p>
-            Composed in 1869 and dedicated to King Ludwig II of Bavaria, Abert&rsquo;s <em>Symphony No. 5 in C minor</em> was published by B. Schott&rsquo;s Söhne around 1870&ndash;71.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="johann-joseph-abert"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}

@@ -1,3 +1,4 @@
+import {GermanWorkNotes} from './GermanWorkNotes';
 import {CompactRecordingPage} from './CompactRecordingPage';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -176,12 +177,7 @@ export const CarlMartinReinthalerPost: React.FC<CarlMartinReinthalerPostProps> =
             },
           ]}
         >
-          <p>
-            Published by Breitkopf &amp; Härtel in 1863 and dedicated to the Musical Society of Cologne, Reinthaler&rsquo;s <em>Symphony in D major</em> pairs a slow introduction and <em>Allegro</em> with an <em>Andante con moto</em>, a lively <em>Scherzo</em> and a finale opening <em>Un poco maestoso e tranquillo</em>.
-          </p>
-          <p className="italic text-stone-600 text-base sm:text-lg">
-            Further listening notes and time-stamped observations to follow.
-          </p>
+          <GermanWorkNotes workId="carl-martin-reinthaler"/>
         </NotesInPassing>
 
         {/* Bottom Navigation Buttons */}
