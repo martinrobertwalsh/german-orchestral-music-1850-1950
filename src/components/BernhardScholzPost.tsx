@@ -285,6 +285,10 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             <p>
               Scholz scores the work for paired woodwinds, four horns, two trumpets, three trombones, three timpani, triangle and strings. The score calls for clarinets in A. In his preface to the modern reprint, Karl Hinterbichler places the symphony in the German Romantic tradition of Schumann, Mendelssohn and Brahms.
             </p>
+            <h4 className="font-bold">A Frankfurt performance</h4>
+            <p>
+              The Frankfurter Orchester-Gesellschaft performed the symphony at the Palmengarten on 4 March 1994 in a programme of Frankfurt composers marking the city's 1,200th anniversary. The same programme included Clara Schumann’s piano concerto with Monica Gutman as soloist.
+            </p>
             <h4 className="font-bold">Listening guide</h4>
             <p>
               The opening <em>Allegro deciso</em> is the longest of the four movements in this realisation. The <em>Andante</em> begins at 10:17 and gives way to the <em>Allegro scherzando</em> at 15:10. At 21:58 the finale opens with an <em>Adagio</em>. Listen for the shift into <em>Allegro</em>, and how the slow introduction sets up the finale after the scherzo.
@@ -292,6 +296,7 @@ export const BernhardScholzPost: React.FC<BernhardScholzPostProps> = ({
             <p className="text-base">
               <a className="underline text-amber-900" href="https://imslp.org/wiki/Symphony_No.2,_Op.80_(Scholz,_Bernhard)">First-edition score from the Sibley Music Library</a>
               {' · '}<a className="underline text-amber-900" href="https://repertoire-explorer.musikmph.de/prefaces/4808.html">Karl Hinterbichler’s score preface</a>
+              {' · '}<a className="underline text-amber-900" href="https://www.frankfurter-orchester-gesellschaft.de/chronik.htm">Frankfurt concert archive</a>
             </p>
           </NotesInPassing>
         </section>
