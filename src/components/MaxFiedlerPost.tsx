@@ -56,7 +56,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
         {/* Portrait on Left & Audio Realisation Selector + Opening Paragraph on Right */}
         <section id="fiedler-bio">
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
@@ -80,7 +80,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Lustspiel-Ouvertüre in E major (1914)
                     </div>
-                    
+
                   <AudioLoadingLabel player={workPlayer} speaker/></button>
                 </div>
               </div>
@@ -135,16 +135,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
             <ArrowUp className="w-4 h-4 text-amber-900" />
             <span>Return to top of Max Fiedler post</span>
           </button>
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-stone-100 rounded-lg font-serif text-sm font-semibold shadow-2xs transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4 text-amber-300" />
-              <span>{isFeatured ? 'Back to Home' : 'Back to Samples Cards'}</span>
-            </button>
-          )}
+
         </div>
 
         {/* Image Enlarge Modal */}
