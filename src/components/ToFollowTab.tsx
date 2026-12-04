@@ -192,7 +192,12 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     'ignaz-lachner':'https://archive.org/download/lachner-lorely-sample/Lachner%20Lorely%20sample.mp3',
     'edmund-kretschmer':'https://archive.org/download/kretschmer-dramatisches-tongedicht-sample/Kretschmer%20Dramatisches%20Tongedicht%20sample.mp3',
   };
-  if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} workFirst={selectedArticleId==='karl-adolf-lorenz'} movements={compactWork.movements} workId={selectedArticleId} onBack={handleBackToCarousel}/>;
+  const biography=selectedArticleId==='heinrich-zollner'?<>
+    <p>Heinrich Zöllner (1854–1941) was a German composer and conductor, born in Leipzig. His father, Carl Friedrich Zöllner, was known for his choral music. Heinrich initially studied law before entering the Leipzig Conservatory. In 1878 he became university music director in Dorpat, now Tartu, and in 1885 he moved to Cologne to teach at the conservatory and direct the city’s male-voice choir.</p>
+    <p>In 1890 Zöllner took charge of the Deutscher Liederkranz in New York. He returned to Leipzig as university music director in 1898 and later served as Kapellmeister at the Flemish Opera in Antwerp from 1907 to 1914. He died in Freiburg im Breisgau in 1941.</p>
+    <p>Zöllner wrote extensively for choirs, but his output also included orchestral works and operas. Among his stage works were <em>Frithjof</em> and <em>Faust</em>, the latter first performed in Munich in 1887.</p>
+  </>:undefined;
+  if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} biography={biography} workFirst={selectedArticleId==='karl-adolf-lorenz'} movements={compactWork.movements} workId={selectedArticleId} onBack={handleBackToCarousel}/>;
   if(compactArticle&&compactWork?.videoId)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} videoId={compactWork.videoId} movements={compactWork.movements} workId={selectedArticleId??undefined} onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {

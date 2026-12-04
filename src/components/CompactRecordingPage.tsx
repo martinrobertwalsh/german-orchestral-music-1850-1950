@@ -13,7 +13,7 @@ function flattened(nodes:React.ReactNode):React.ReactNode[]{
  return React.Children.toArray(nodes).flatMap(node=>React.isValidElement<{children?:React.ReactNode}>(node)&&node.type===React.Fragment?flattened(node.props.children):[node]);
 }
 /** Compose the existing page content without duplicating its playback controller. */
-export function CompactRecordingPage({children}:{children:React.ReactElement}){
+export function CompactRecordingPage({children,sampleBiography}:{children:React.ReactElement;sampleBiography?:React.ReactNode}){
  const top:React.ReactNode[]=[];const players=new Map<number,number>();const sampleRecordings=new Set<number>();let heading:React.ReactNode=null;
  function walk(node:React.ReactNode):React.ReactNode{
   if(Array.isArray(node))return node.map(walk);
@@ -35,7 +35,7 @@ export function CompactRecordingPage({children}:{children:React.ReactElement}){
  const biographyContent=<>{heading}{biography}</>;
  const recordingLinks=(index:number)=>{
   const sample=sampleRecordings.has(index);
-  const bio=sample?<p className="font-serif text-lg">{noWorkNotesMessage}</p>:biographyContent;
+  const bio=sample?(sampleBiography??<p className="font-serif text-lg">{noWorkNotesMessage}</p>):biographyContent;
   return <RecordingLinks key={'links-'+index} work={works.get(index)} sample={sample} biography={index===0?bio:undefined}/>;
  };
  const recordingTop:React.ReactNode[]=[];
