@@ -33,10 +33,10 @@ function withoutLinks(children:React.ReactNode,moveOverview=false):React.ReactNo
 function biographyInline(children:React.ReactNode):React.ReactNode {
  return React.Children.map(children,child=>{
   if(typeof child==='string'||typeof child==='number')return child;
-  if(!React.isValidElement<{children?:React.ReactNode;href?:string;target?:string;rel?:string}>(child))return null;
+  if(!React.isValidElement<{children?:React.ReactNode;href?:string;target?:string;rel?:string;onClick?:React.MouseEventHandler<HTMLAnchorElement>;'aria-haspopup'?:'dialog'}>(child))return null;
   const content=biographyInline(child.props.children);
   if(child.type==='a'&&child.props.href&&React.Children.toArray(content).length){
-   return <a href={child.props.href} target={child.props.target} rel={child.props.rel} className="text-amber-900 underline">{content}</a>;
+   return <a href={child.props.href} target={child.props.target} rel={child.props.rel} onClick={child.props.onClick} aria-haspopup={child.props['aria-haspopup']} className="text-amber-900 underline">{content}</a>;
   }
   if(typeof child.type==='string'&&/^(?:em|strong|i|b|cite|q|sup|sub)$/.test(child.type)){
    return React.createElement(child.type,null,content);
