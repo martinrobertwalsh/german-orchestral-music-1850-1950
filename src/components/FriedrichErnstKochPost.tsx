@@ -60,6 +60,7 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
     src: string;
     title: string;
     wide?: boolean;
+    caption?: string;
   } | null>(null);
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
   const jumpTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -138,7 +139,7 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
 
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-                Friedrich Ernst Koch (1862–1927) was a German composer, cellist and teacher. Born in Berlin, he studied cello with Robert Hausmann and composition with Woldemar Bargiel at the Berlin <a href={import.meta.env.BASE_URL+'assets/aistudio/koch-hochschule.png'} aria-haspopup="dialog" onClick={event=>{event.preventDefault();setActiveImageModal({src:import.meta.env.BASE_URL+'assets/aistudio/koch-hochschule.png',title:'Hochschule für Musik',wide:true});}} className="text-amber-900 underline underline-offset-4">Hochschule</a> für Musik. He played cello in the Royal Court Orchestra from 1882 to 1891 and briefly worked as a conductor in Baden-Baden before returning to Berlin to teach.
+                Friedrich Ernst Koch (1862–1927) was a German composer, cellist and teacher. Born in Berlin, he studied cello with Robert Hausmann and composition with Woldemar Bargiel at the Berlin <a href={import.meta.env.BASE_URL+'assets/aistudio/koch-hochschule.png'} aria-haspopup="dialog" onClick={event=>{event.preventDefault();setActiveImageModal({src:import.meta.env.BASE_URL+'assets/aistudio/koch-hochschule.png',title:'Hochschule für Musik',wide:true,caption:'The university orchestra at an orchestra rehearsal with Julius Prüwer at the podium, 1928'});}} className="text-amber-900 underline underline-offset-4">Hochschule</a> für Musik. He played cello in the Royal Court Orchestra from 1882 to 1891 and briefly worked as a conductor in Baden-Baden before returning to Berlin to teach.
               </p>
             </div>
           </div>
@@ -301,10 +302,11 @@ export const FriedrichErnstKochPost: React.FC<FriedrichErnstKochPostProps> = ({
               <div className="overflow-hidden rounded border border-stone-200 bg-white">
                 <img
                   src={activeImageModal.src}
-                  alt={activeImageModal.title}
+                  alt={activeImageModal.caption??activeImageModal.title}
                   referrerPolicy="no-referrer"
                   className="w-full h-auto max-h-[80vh] object-contain mx-auto"
                 />
+                {activeImageModal.caption&&<p className="mt-3 font-serif text-base text-stone-700 leading-relaxed">{activeImageModal.caption}</p>}
               </div>
             </div>
           </div>
