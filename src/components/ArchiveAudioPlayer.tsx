@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {PlayerHeading} from './PlayerHeading';
 import React,{useEffect,useRef,useState} from 'react';
 import {CornerDownLeft,Volume2} from 'lucide-react';
@@ -40,16 +41,16 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
      {showBack&&<ComposerShareLink/>}
     </div>
     <div className="mb-1.5 flex w-full items-center justify-between gap-2 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 text-left font-serif text-lg leading-7">
-     <span>{workFirstLabel}</span>
+     <span>{withoutSymphonyKey(workFirstLabel)}</span>
     </div>
    </>}
    {sample && !workFirstLabel && <>
      <div className="font-serif text-base leading-5 tracking-wider text-amber-900 mb-1">AUDIO REALISATION ♫</div>
-     <button type="button" onClick={toggle} className="w-full flex items-center justify-between gap-3 rounded border border-stone-300 bg-[#FAF8F5] px-2 py-1 text-left font-serif text-lg leading-6 cursor-pointer" aria-label={`Play or pause ${title}`}>
-      <span>{title}</span><span className="flex items-center gap-2 shrink-0"><span role="status" className="text-xs text-amber-900">{loading?'LOADING…':''}</span><Volume2 size={18}/></span>
+     <button type="button" onClick={toggle} className="w-full flex items-center justify-between gap-3 rounded border border-stone-300 bg-[#FAF8F5] px-2 py-1 text-left font-serif text-lg leading-6 cursor-pointer" aria-label={`Play or pause ${withoutSymphonyKey(title)}`}>
+      <span>{withoutSymphonyKey(title)}</span><span className="flex items-center gap-2 shrink-0"><span role="status" className="text-xs text-amber-900">{loading?'LOADING…':''}</span><Volume2 size={18}/></span>
      </button>
    </>}
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={workFirstLabel??title} className={`block w-full h-[42px]${sample ? ' mt-1.5' : ''}`} onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={withoutSymphonyKey(workFirstLabel??title)} className={`block w-full h-[42px]${sample ? ' mt-1.5' : ''}`} onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {(!sample||workFirstLabel) && loading && <p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>

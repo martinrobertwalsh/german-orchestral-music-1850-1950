@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 const samplePortraits:Record<string,string>={"Ernst Naumann":"assets/aistudio/naumann-carousel-matched.webp","Karl Adolf Lorenz":"assets/aistudio/karl_adolf_lorenz_carousel.webp","August Walter":"assets/aistudio/walter-carousel-matched.webp","Heinrich Hofmann":"assets/aistudio/hofmann-carousel-matched.webp","Max Fiedler":"assets/aistudio/fiedler-carousel-matched.webp","Peter von Lindpaintner":"assets/aistudio/lindpaintner-carousel-matched.webp","Ignaz Lachner":"assets/aistudio/ignaz_lachner_portrait.webp","Edmund Kretschmer":"assets/aistudio/kretschmer-carousel-matched.webp"};
 interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;workDate?:string;}
@@ -18,7 +19,7 @@ export function FullRecordingCover({title,details,sample=false,caption}:{title:s
   setDiscovered({workDate,composerName:name||parts[0],dates:dateMatch?.[1]||'',portraitSrc:portrait?.src||(samplePortraits[name]?import.meta.env.BASE_URL+samplePortraits[name]:undefined),workTitle:sample?(article?.querySelector('h2')?.textContent?.trim()||parts.slice(1).join(' — ')):(parts.length>1?parts.slice(1).join(' — '):title)});
  },[title,sample,caption]);
  const cover={...discovered,...details};
- const work=[cover.workTitle,cover.workSubtitle].filter(Boolean).join(' — ');
+ const work=withoutSymphonyKey([cover.workTitle,cover.workSubtitle].filter(Boolean).join(' — '));
  const plainWork=work
   .replace(/\bOp(?:us)?\.?\s*\d+[a-z]?(?:\s*[,;]?\s*No\.?\s*\d+)?/gi,'')
   .replace(/\([^)]*\b(?:18|19|20)\d{2}[^)]*\)/g,'')
