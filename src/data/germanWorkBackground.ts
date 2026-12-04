@@ -71,7 +71,7 @@ export const germanWorkBackground: Record<string, GermanWorkBackground> = {
     sources: [{label:'First-edition score',href:'https://imslp.org/wiki/Symphony_in_D_major,_Op.12_(Reinthaler,_Carl_Martin)'}],
   },
   'joseph-hartmann-stuntz': {
-    background: 'Frühlingseinzug means “The Arrival of Spring”. Stuntz was still serving as Munich’s court Kapellmeister in 1856, the date associated with the work. The early score is catalogued under the German title.',
+    background: 'Frühlingseinzug means “The Arrival of Spring”. Stuntz was still serving as Munich’s court Kapellmeister in 1856, the date associated with the work. The published score identifies it as a concert overture for orchestra.',
     listening: 'The sample presents the opening. Listen for how changes of orchestral weight shape the beginning and give the music its forward motion.',
     sources: [{label:'Work catalogue',href:'https://imslp.org/wiki/Category:Stuntz,_Joseph_Hartmann'},{label:'Munich court theatre records',href:'https://spielplanprojekt.de/person/P2000/'}],
   },
@@ -87,7 +87,7 @@ export const germanWorkBackground: Record<string, GermanWorkBackground> = {
   },
   'august-walter': {
     background: 'Walter’s D-major Concert Overture appeared in 1861 through Hunold in Basel, with Hofmeister in Leipzig. It belongs to the relatively small body of orchestral work by the Stuttgart-born musician who made his career in Basel.',
-    listening: 'The sample gives the opening of an independent orchestral piece. Compare how it sets up its own musical argument with the way the stage overtures in this collection establish a dramatic setting.',
+    listening: 'The overture opens Andante sostenuto before moving into a quicker Allegro vivace. The sample begins with the slow introduction.',
     sources: [{label:'Publication record',href:'https://imslp.org/wiki/List_of_works_by_August_Walter'},{label:'Swiss Orchestra composer profile',href:'https://www.swissorchestra.ch/en/komponist-innen/august-walter'}],
   },
   'heinrich-hofmann': {
@@ -118,6 +118,7 @@ export const germanWorkBackground: Record<string, GermanWorkBackground> = {
   'heinrich-zollner': {
     background: 'Zöllner’s Faust is a music drama based on Part I of Goethe’s play. Hermann Levi conducted the Munich premiere in 1887 after Richard Strauss helped bring the work to the court opera. Zöllner set Goethe’s words directly, an unusual approach to adapting a play for opera at the time.',
     listening: 'This recording is an orchestral sample from the stage work. It offers a chance to hear how Zöllner establishes the drama through the orchestra.',
-    sources: [{label:'Berlin State Library account of the premiere',href:'https://staatsbibliothek-berlin.de/fileadmin/user_upload/zentrale_Seiten/ueber_uns/Publikationen/Bibliotheksmagazin/Bibliotheksmagazin_2022_1.pdf#page=37'},{label:'Published score',href:'https://imslp.org/wiki/Faust,_Op.40_(Z%C3%B6llner,_Heinrich)'}],
+    reception:{heading:'Early reception',text:'Alfred von Mensi reported a successful Munich premiere in the Neue Freie Presse of 26 October 1887. As summarised in the Goethe-Jahrbuch, he described a prologue and four acts, with the last two devoted to Gretchen. The adaptation left out several scenes from the play, including the Walpurgis Night.'},
+    sources: [{label:'Goethe-Jahrbuch summary of the 1887 review, p. 319',href:'https://www.e-rara.ch/download/pdf/31906523.pdf#page=96'},{label:'Berlin State Library account of the premiere',href:'https://staatsbibliothek-berlin.de/fileadmin/user_upload/zentrale_Seiten/ueber_uns/Publikationen/Bibliotheksmagazin/Bibliotheksmagazin_2022_1.pdf#page=37'},{label:'Published score',href:'https://imslp.org/wiki/Faust,_Op.40_(Z%C3%B6llner,_Heinrich)'}],
   },
 };
