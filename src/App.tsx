@@ -190,9 +190,6 @@ export default function App() {
             <div className="bg-white border-2 border-stone-300 rounded-lg p-6 sm:p-8 shadow-sm relative">
               <div className="flex items-start justify-between pb-3 border-b border-stone-200 mb-4">
                 <div>
-                  <div className="text-xs font-serif uppercase tracking-widest text-amber-900 mb-1">
-                    Correspondence & Collaboration
-                  </div>
                   <h2 className="font-serif text-3xl font-bold text-stone-900" style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
                     Contact & Enquiries
                   </h2>
@@ -200,11 +197,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleTabChange(previousTab || 'home')}
-                  className="font-serif text-sm sm:text-base font-semibold text-amber-900 hover:text-amber-950 transition-colors cursor-pointer tracking-wide"
+                  className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center text-stone-600 hover:text-amber-900 cursor-pointer"
                   aria-label="Close contact"
-                >
-                  Close
-                </button>
+                ><span aria-hidden="true" className="text-3xl leading-none">×</span></button>
               </div>
               <p className="font-serif text-sm text-stone-700 mb-6">
                 Feedback welcome whether it&apos;s highlighting inaccuracies or offering suggestions - thank you
