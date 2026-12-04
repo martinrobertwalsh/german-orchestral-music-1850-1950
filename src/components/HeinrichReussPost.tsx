@@ -161,7 +161,7 @@ export const HeinrichReussPost: React.FC<HeinrichReussPostProps> = ({
           </div>
         </section>
 
-        {/* Work overview */}
+        {/* Work notes */}
         <NotesInPassing data-work-about={0}
           id="reuss-notes-in-passing"
           listenTargets={[
