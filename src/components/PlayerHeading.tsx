@@ -15,7 +15,7 @@ const withoutDate=(value:string)=>withoutOpus(value).replace(/\([^()]*(?:\b(?:18
 export const ShowComposerHeading=createContext(true);
 
 /** Keep recording headings visible even when the biography popup is closed. */
-export function PlayerHeading({title,caption,source=''}:{title:string;caption?:React.ReactNode;source?:string}) {
+export function PlayerHeading({title,caption,source='',workFirst=false}:{title:string;caption?:React.ReactNode;source?:string;workFirst?:boolean}) {
   const showComposer=useContext(ShowComposerHeading);
   const root=useRef<HTMLDivElement>(null);
   const [details,setDetails]=useState({name:'',dates:'',work:withoutDate(title),date:dateIn(title)});
@@ -43,8 +43,9 @@ export function PlayerHeading({title,caption,source=''}:{title:string;caption?:R
     const preceding=Array.from(article?.querySelectorAll('h2')??[]).filter(element=>root.current&&Boolean(element.compareDocumentPosition(root.current)&Node.DOCUMENT_POSITION_FOLLOWING)).at(-1)?.textContent??'';
     setDetails({name:composer,dates:dates||item?.dates||'',work,date:dateIn(title)||dateIn(captionText)||dateIn(segment??'')||dateIn(preceding)});
   },[title,captionText,source]);
-  return <div ref={root} className="player-details" aria-label="Recording details">
-    {showComposer&&(details.name||details.dates)&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>}
-    <div className="player-work-title" role="heading" aria-level={2}>{details.work}{details.date&&` (${details.date})`}</div>
+  const composerHeading=showComposer&&(details.name||details.dates)&&<div className="player-composer-name" role={workFirst?undefined:'heading'} aria-level={workFirst?undefined:1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>;
+  const workHeading=<div className="player-work-title" role="heading" aria-level={workFirst?1:2}>{details.work}{details.date&&` (${details.date})`}</div>;
+  return <div ref={root} className={workFirst?'player-details player-details-work-first':'player-details'} aria-label="Recording details">
+    {workFirst?<>{workHeading}{composerHeading}</>:<>{composerHeading}{workHeading}</>}
   </div>;
 }

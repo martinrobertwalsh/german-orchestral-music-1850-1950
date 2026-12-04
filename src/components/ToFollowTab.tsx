@@ -192,7 +192,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     'ignaz-lachner':'https://archive.org/download/lachner-lorely-sample/Lachner%20Lorely%20sample.mp3',
     'edmund-kretschmer':'https://archive.org/download/kretschmer-dramatisches-tongedicht-sample/Kretschmer%20Dramatisches%20Tongedicht%20sample.mp3',
   };
-  if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} movements={compactWork.movements} workId={selectedArticleId} onBack={handleBackToCarousel}/>;
+  if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} workFirst={selectedArticleId==='karl-adolf-lorenz'} movements={compactWork.movements} workId={selectedArticleId} onBack={handleBackToCarousel}/>;
   if(compactArticle&&compactWork?.videoId)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} videoId={compactWork.videoId} movements={compactWork.movements} workId={selectedArticleId??undefined} onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {
