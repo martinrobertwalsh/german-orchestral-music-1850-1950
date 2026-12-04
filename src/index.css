@@ -468,9 +468,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   width: 34px;
   min-height: 30px;
   height: 30px !important;
-  float: left;
+  float: right;
   justify-content: center;
-  margin: 3px 10px 0 0 !important;
+  margin: 3px 0 0 10px !important;
   padding: 0 !important;
 }
 .archive-audio-work-first .player-details-work-first {
