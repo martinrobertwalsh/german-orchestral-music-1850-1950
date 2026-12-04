@@ -153,11 +153,11 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
-     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'border-0 px-4 pt-4 pb-4 sm:px-6':'px-4 pt-4 sm:px-6'}`}>
+     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'border-0 px-4 pt-4 pb-4 sm:px-6':'border-b border-stone-200 p-4'}`}>
       <h2 id={title} className="m-0 border-0 p-0 font-serif text-3xl font-bold leading-tight sm:text-4xl text-amber-900">{label==='CONTEXT'?'Context':label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
-     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'space-y-4 px-4 pb-6 pt-[2lh] font-serif text-lg leading-relaxed text-stone-900 sm:px-6'}`}>
+     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'recording-biography-content p-4 sm:p-6'}`}>
       {contextWork&&<h3 className="mb-3 font-serif text-xl font-semibold">{contextWork}</h3>}
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(
