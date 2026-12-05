@@ -4,6 +4,8 @@ export interface WorkSource {
 }
 
 export interface GermanWorkBackground {
+  contextTitle?: string;
+  contextIntro?: string;
   background: string;
   listening?: string;
   reception?: { heading?: string; text: string };
@@ -81,9 +83,11 @@ export const germanWorkBackground: Record<string, GermanWorkBackground> = {
     sources: [{label:'Printed parts and dedication',href:'https://imslp.org/wiki/Serenate,_Op.10_(Naumann,_Ernst)'}],
   },
   'karl-adolf-lorenz': {
+    contextTitle: 'In der Dämmerung (1880)',
+    contextIntro: 'This is the first part of In der Dämmerung und Frühlingsjubel.',
     background: 'The printed score groups In der Dämmerung and Frühlingsjubel as two orchestral tone pictures. The first, “At Dusk”, is in E major. “Spring Rejoicing”, the second, is in C major. Lorenz also arranged the first picture for a small ensemble with harmonium or piano.',
-    listening: 'The contrast between the two titles is part of the design. The first evokes fading light and the second celebrates spring. The recording offered here is an excerpt.',
-    sources: [{label:'Digitised orchestral score',href:'https://zbc.ksiaznica.szczecin.pl/publication/20186'},{label:'Publisher’s catalogue of Lorenz’s works',href:'https://s9.imslp.org/files/imglnks/usimg/a/ad/IMSLP502534-PMLP814189-KALorenz_8_Nachspiele_f%C3%BCr_Orgel_zum_Gebrauch_beim_Gottesdienst%2C_Op.55.pdf#page=1'}],
+    listening: 'The contrast between the two titles is part of the design. The first evokes fading light and the second celebrates spring.',
+    sources: [],
   },
   'august-walter': {
     background: 'Walter’s D-major Concert Overture appeared in 1861 through Hunold in Basel, with Hofmeister in Leipzig. It belongs to the relatively small body of orchestral work by the Stuttgart-born musician who made his career in Basel.',

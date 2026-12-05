@@ -63,7 +63,7 @@ function biographyParagraphs(children:React.ReactNode):React.ReactNode {
 
 export const noWorkNotesMessage='No work notes or reviews are currently available.';
 
-type WorkReading={notes:React.ReactNode[];snippets:React.ReactNode[];movements?:readonly (string|null)[]};
+type WorkReading={notes:React.ReactNode[];snippets:React.ReactNode[];contextTitle?:string;contextIntro?:string;movements?:readonly (string|null)[]};
 
 export function splitRecordingReading(children:React.ReactNode){
  const works=new Map<number,WorkReading>();
@@ -107,6 +107,8 @@ export function splitRecordingReading(children:React.ReactNode){
   if(!recordings.length)return content;
   recordings.forEach(recording=>{
    const work=workAt(recording);
+   if(props['data-work-context-title'])work.contextTitle=props['data-work-context-title'];
+   if(props['data-work-context-intro'])work.contextIntro=props['data-work-context-intro'];
    if(props['data-work-movements'])work.movements=props['data-work-movements'];
    const {notes}=work;
    if(content!==null)notes.push(<React.Fragment key={notes.length}>{content}</React.Fragment>);
@@ -132,7 +134,7 @@ function contextNotes(children:React.ReactNode,title:string):React.ReactNode {
  return visit(withoutLinks(children,true));
 }
 
-export function ReadingButton({label,children,movements,showWorkTitle=false}:{showWorkTitle?:boolean;label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
+export function ReadingButton({label,children,movements,contextTitle,contextIntro,showWorkTitle=false}:{contextTitle?:string;contextIntro?:string;showWorkTitle?:boolean;label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
  const showOverview=label==='CONTEXT'&&(showWorkTitle||!!movements?.length)&&React.Children.toArray(children).length>0
   && textOf(children).trim()!==noWorkNotesMessage;
  const [open,setOpen]=useState(false);
@@ -166,7 +168,7 @@ export function ReadingButton({label,children,movements,showWorkTitle=false}:{sh
     if(label==='CONTEXT'){
      const headings=Array.from(trigger.current?.closest('article')?.querySelectorAll<HTMLElement>('.player-work-title')??[]);
      const heading=headings.reverse().find(item=>trigger.current&&Boolean(item.compareDocumentPosition(trigger.current)&Node.DOCUMENT_POSITION_FOLLOWING));
-     setContextWork(heading?.dataset.contextWork??heading?.textContent?.trim()??'');
+     setContextWork(contextTitle??heading?.dataset.contextWork??heading?.textContent?.trim()??'');
     }
     setOpen(true);
    }} className="recording-reading-button">{automaticLabel||label.toUpperCase()}</button>
@@ -179,6 +181,7 @@ export function ReadingButton({label,children,movements,showWorkTitle=false}:{sh
      </div>
      <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'recording-biography-content p-4 sm:p-6'}`}>
       {contextWork&&<h3 data-symphony-context-title={/^(?:Symphony|Symphonies|Sinfonie|Sinfonia)\b/i.test(contextWork)||undefined} className="recording-context-work-title">{contextWork}</h3>}
+      {contextIntro&&<p className="mb-4 font-serif text-lg">{contextIntro}</p>}
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(
         <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">
@@ -229,7 +232,7 @@ export function RecordingLinks({work,biography,sample=false}:{work?:WorkReading;
  const movements=sample&&!hasNotes?undefined:work?.movements;
  return <div ref={linksRef} className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
-  <ReadingButton label="CONTEXT" movements={movements} showWorkTitle={sample&&hasNotes}>{hasNotes?work?.notes:!movements?.length&&<p className="font-serif text-lg">{noWorkNotesMessage}</p>}</ReadingButton>
+  <ReadingButton label="CONTEXT" movements={movements} showWorkTitle={sample&&hasNotes} contextTitle={work?.contextTitle} contextIntro={work?.contextIntro}>{hasNotes?work?.notes:!movements?.length&&<p className="font-serif text-lg">{noWorkNotesMessage}</p>}</ReadingButton>
   {biography!==undefined&&<ReadingButton label="Biography">{biography}</ReadingButton>}
  </div>;
 }
