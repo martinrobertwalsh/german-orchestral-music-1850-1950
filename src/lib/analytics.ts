@@ -64,6 +64,9 @@ export const initAnalytics = () => {
 export const trackPage = (path: string, title: string) => {
   if (typeof window === 'undefined') return;
 
+  // Namespace virtual pages so countries never share the same dashboard row.
+  path = '/germany' + (path === '/' ? '/' : '/' + path.replace(/^\/+/, ''));
+  title = 'Germany — ' + title;
   const now = Date.now();
   const key = `${path}::${title}`;
   if (key === lastSentKey && now - lastSentAt < 500) {
