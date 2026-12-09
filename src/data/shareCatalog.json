@@ -1,5 +1,23 @@
 [
   {
+    "id": "georg-rauchenecker",
+    "name": "Georg Rauchenecker",
+    "dates": "1844–1906",
+    "work": "Adelheid von Burgund — Prelude to Act I (1886)",
+    "image": "/german-orchestral-music-1850-1950/assets/aistudio/georg-rauchenecker.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/share/archive/georg-rauchenecker/"
+  },
+  {
+    "id": "hugo-kaun",
+    "name": "Hugo Kaun",
+    "dates": "1863–1932",
+    "work": "Am Rhein (1912)",
+    "image": "/german-orchestral-music-1850-1950/assets/aistudio/hugo-kaun.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/share/archive/hugo-kaun/"
+  },
+  {
     "id": "max-meyer-olbersleben",
     "name": "Max Meyer-Olbersleben",
     "dates": "1850–1927",

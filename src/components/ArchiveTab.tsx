@@ -1,3 +1,5 @@
+const HugoKaunPost=React.lazy(()=>import('./HugoKaunPost').then(module=>({default:module.HugoKaunPost})));
+const GeorgRaucheneckerPost=React.lazy(()=>import('./GeorgRaucheneckerPost').then(module=>({default:module.GeorgRaucheneckerPost})));
 const MaxMeyerOlberslebenPost=React.lazy(()=>import('./MaxMeyerOlberslebenPost').then(module=>({default:module.MaxMeyerOlberslebenPost})));
 const RichardWuerstPost=React.lazy(()=>import('./RichardWuerstPost').then(module=>({default:module.RichardWuerstPost})));
 const HansVonBulowPost=React.lazy(()=>import('./HansVonBulowPost').then(module=>({default:module.HansVonBulowPost})));
@@ -30,6 +32,8 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+ {id:'hugo-kaun',name:'Hugo Kaun',dates:'1863–1932',image:import.meta.env.BASE_URL+'assets/aistudio/hugo-kaun.webp',notableWork:'Am Rhein (1912)',tags:['Hugo Kaun','Am Rhein (1912)']},
+ {id:'georg-rauchenecker',name:'Georg Rauchenecker',dates:'1844–1906',image:import.meta.env.BASE_URL+'assets/aistudio/georg-rauchenecker.webp',notableWork:'Adelheid von Burgund — Prelude to Act I (1886)',tags:['Georg Rauchenecker','Adelheid von Burgund — Prelude to Act I (1886)']},
  {id:'max-meyer-olbersleben',name:'Max Meyer-Olbersleben',dates:'1850–1927',image:import.meta.env.BASE_URL+'assets/aistudio/max-meyer-olbersleben.webp',notableWork:'Fest-Ouverture (published 1888)',tags:['Max Meyer-Olbersleben','Fest-Ouverture','Würzburg']},
  {id:'richard-wuerst',name:'Richard Wüerst',dates:'1824–1881',image:import.meta.env.BASE_URL+'assets/aistudio/richard-wuerst.webp',notableWork:'Ein Märchen (by 1865)',tags:['Richard Wüerst','Ein Märchen','Fantasia']},
  {id:'hans-von-bulow',name:'Hans von Bülow',dates:'1830–1894',image:import.meta.env.BASE_URL+'assets/aistudio/hans-von-bulow.webp',notableWork:'Marche des Impériaux · Ouverture héroïque',tags:['Hans von Bülow','Marche des Impériaux','Julius Caesar']},
@@ -262,6 +266,8 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='georg-rauchenecker')return <GeorgRaucheneckerPost/>;
+  if(selectedArticleId==='hugo-kaun')return <HugoKaunPost/>;
   if(selectedArticleId==='max-meyer-olbersleben')return <MaxMeyerOlberslebenPost/>;
   if(selectedArticleId==='richard-wuerst')return <RichardWuerstPost/>;
   if(selectedArticleId==='hans-von-bulow')return <HansVonBulowPost/>;
