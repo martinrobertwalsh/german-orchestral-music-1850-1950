@@ -7,6 +7,8 @@ import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMe
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
 
 const savedCarouselPositions = new Map<string, number>();
+const alphabetGroups=[{label:'A–E',from:'A',to:'E'},{label:'F–J',from:'F',to:'J'},{label:'K–O',from:'K',to:'O'},{label:'P–T',from:'P',to:'T'},{label:'U–Z',from:'U',to:'Z'}];
+function inAlphabetGroup(name:string,index:number){const initial=splitNameBySurname(name).surname.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()[0]??'';const group=alphabetGroups[index];return initial>=group.from&&initial<=group.to;}
 
 export interface CarouselCard {
   id: string;
@@ -62,6 +64,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMouseDown, setIsMouseDown] = useState(false);
   const [isAlphaModalOpen, setIsAlphaModalOpen] = useState(false);
+  const [alphaGroup,setAlphaGroup]=useState(0);
 
   const sortedCardsBySurname = useMemo(
     () =>
@@ -236,7 +239,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           {showAlphaIndex && cards.length > 0 && (
             <button
               type="button"
-              onClick={() => setIsAlphaModalOpen(true)}
+              onClick={() => {setAlphaGroup(Math.max(0,alphabetGroups.findIndex((_,index)=>cards.some(card=>inAlphabetGroup(card.name,index)))));setIsAlphaModalOpen(true);}}
               className="ml-2 h-[34px] px-3 inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-amber-50/70 hover:border-amber-900 text-stone-800 hover:text-amber-950 font-serif text-sm font-bold leading-none tracking-wider shadow-2xs transition-all cursor-pointer active:scale-95"
               title="List composers alphabetically by surname"
               aria-label="Open A to Z composer index"
@@ -395,9 +398,9 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-900">
                   {alphaIndexTitle}
                 </h3>
-                <p className="font-serif italic text-xs sm:text-sm text-stone-600 mt-0.5">
-                  Alphabetical order by surname
-                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Surname letter groups">
+                  {alphabetGroups.map((group,index)=><button key={group.label} type="button" aria-pressed={alphaGroup===index} disabled={!cards.some(card=>inAlphabetGroup(card.name,index))} onClick={()=>setAlphaGroup(index)} className="px-2.5 py-1 font-serif text-sm sm:text-base rounded border border-[#b69a60] bg-[#f7f0df] text-stone-800 aria-pressed:bg-[#dcc38b] aria-pressed:font-semibold hover:bg-[#eadbb9] disabled:opacity-40 disabled:cursor-default cursor-pointer">{group.label}</button>)}
+                </div>
               </div>
               <button
                 type="button"
@@ -410,7 +413,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
             </div>
 
             <ul className="divide-y divide-stone-200 bg-[#FAF8F5] border border-stone-200 rounded max-h-[245px] overflow-y-scroll alpha-index-scroll">
-              {sortedCardsBySurname.map((card) => {
+              {sortedCardsBySurname.filter(card=>inAlphabetGroup(card.name,alphaGroup)).map((card) => {
                 const { surname, forenames } = splitNameBySurname(card.name);
                 return (
                   <li key={card.id}>
