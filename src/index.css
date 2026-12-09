@@ -243,10 +243,15 @@ button.player-composer-return svg{flex-shrink:0}
 .carousel-arrival-fade{animation:carousel-arrival 1.5s ease-out}
 @media(prefers-reduced-motion:reduce){.carousel-arrival-fade{animation:none}}
 
-/* Centre collection navigation on desktop and omit it on phones. */
+/* Centre collection navigation; keep the alphabetical index available on phones. */
 #carousel-top-controls{grid-column:2!important;justify-content:center!important}
 .carousel-navigation-controls{justify-content:center!important}
-@media(max-width:639px){#carousel-top-controls,.carousel-navigation-controls{display:none!important}}
+@media(max-width:639px){
+  #carousel-top-controls{display:flex!important;grid-column:1/-1!important;justify-content:center!important}
+  .carousel-navigation-controls{display:flex!important}
+  .carousel-navigation-controls>div>div,.carousel-navigation-controls>div>span{display:none!important}
+  .carousel-navigation-controls button[aria-label='Open A to Z composer index']{margin-left:0;min-height:44px}
+}
 
 /* Half-size composer return graphic; retain a comfortable tap target. */
 button.player-composer-return[aria-label='Composer index']{font-size:12px!important;gap:.625rem!important;min-height:44px;height:44px!important}
