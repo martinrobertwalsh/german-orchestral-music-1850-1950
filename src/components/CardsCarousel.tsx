@@ -7,7 +7,7 @@ import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMe
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
 
 const savedCarouselPositions = new Map<string, number>();
-const alphabetGroups=[{label:'A–E',from:'A',to:'E'},{label:'F–J',from:'F',to:'J'},{label:'K–O',from:'K',to:'O'},{label:'P–T',from:'P',to:'T'},{label:'U–Z',from:'U',to:'Z'}];
+const alphabetGroups=[{label:'A–J',from:'A',to:'J'},{label:'K–O',from:'K',to:'O'},{label:'P–Z',from:'P',to:'Z'}];
 function inAlphabetGroup(name:string,index:number){const initial=splitNameBySurname(name).surname.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()[0]??'';const group=alphabetGroups[index];return initial>=group.from&&initial<=group.to;}
 
 export interface CarouselCard {
