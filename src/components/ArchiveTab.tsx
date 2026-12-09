@@ -1,3 +1,4 @@
+const FranzKesselPost=React.lazy(()=>import('./FranzKesselPost').then(module=>({default:module.FranzKesselPost})));
 const HugoKaunPost=React.lazy(()=>import('./HugoKaunPost').then(module=>({default:module.HugoKaunPost})));
 const GeorgRaucheneckerPost=React.lazy(()=>import('./GeorgRaucheneckerPost').then(module=>({default:module.GeorgRaucheneckerPost})));
 const MaxMeyerOlberslebenPost=React.lazy(()=>import('./MaxMeyerOlberslebenPost').then(module=>({default:module.MaxMeyerOlberslebenPost})));
@@ -32,6 +33,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+ {id:'franz-kessel',name:'Franz Kessel',dates:'1862–1931',image:import.meta.env.BASE_URL+'assets/aistudio/franz-kessel.webp',notableWork:'Kain',tags:['Franz Kessel','Kain','Byron']},
  {id:'hugo-kaun',name:'Hugo Kaun',dates:'1863–1932',image:import.meta.env.BASE_URL+'assets/aistudio/hugo-kaun.webp',notableWork:'Am Rhein (1912)',tags:['Hugo Kaun','Am Rhein (1912)']},
  {id:'georg-rauchenecker',name:'Georg Rauchenecker',dates:'1844–1906',image:import.meta.env.BASE_URL+'assets/aistudio/georg-rauchenecker.webp',notableWork:'Adelheid von Burgund — Prelude to Act I (1886)',tags:['Georg Rauchenecker','Adelheid von Burgund — Prelude to Act I (1886)']},
  {id:'max-meyer-olbersleben',name:'Max Meyer-Olbersleben',dates:'1850–1927',image:import.meta.env.BASE_URL+'assets/aistudio/max-meyer-olbersleben.webp',notableWork:'Fest-Ouverture (published 1888)',tags:['Max Meyer-Olbersleben','Fest-Ouverture','Würzburg']},
@@ -267,6 +269,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
   };
 
   if(selectedArticleId==='georg-rauchenecker')return <GeorgRaucheneckerPost/>;
+  if(selectedArticleId==='franz-kessel')return <FranzKesselPost/>;
   if(selectedArticleId==='hugo-kaun')return <HugoKaunPost/>;
   if(selectedArticleId==='max-meyer-olbersleben')return <MaxMeyerOlberslebenPost/>;
   if(selectedArticleId==='richard-wuerst')return <RichardWuerstPost/>;
