@@ -292,7 +292,6 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                 <div className="composer-card-media p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
                   <div
-                    style={article.id==='friedrich-klose'?{aspectRatio:'176 / 200'}:undefined}
                     className={`composer-card-portrait w-40 sm:w-44 ${
                       onSelectCard ? 'group-hover:border-amber-800 group/portrait' : ''
                     } aspect-3/4 overflow-hidden rounded border border-stone-300 bg-white shadow-[0_12px_22px_-2px_rgba(28,25,23,0.62),0_6px_12px_-1px_rgba(28,25,23,0.42)] shrink-0 transition-all duration-200`}
@@ -301,7 +300,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     {article.image ? (
                       <img
                         src={carouselPortrait(article.image)}
-                        
+
                         loading="lazy" decoding="async" width={176} height={235}
                         alt={`${article.name} (${article.dates})`}
                         referrerPolicy="no-referrer"
