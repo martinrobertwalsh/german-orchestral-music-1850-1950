@@ -300,7 +300,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     {article.image ? (
                       <img
                         src={carouselPortrait(article.image)}
-                        style={article.id==='friedrich-klose'?{objectFit:'contain',padding:'22px 18px',backgroundColor:'#252422'}:undefined}
+                        style={article.id==='friedrich-klose'?{objectFit:'contain',padding:'35px 29px',backgroundColor:'#252422'}:undefined}
                         loading="lazy" decoding="async" width={176} height={235}
                         alt={`${article.name} (${article.dates})`}
                         referrerPolicy="no-referrer"
