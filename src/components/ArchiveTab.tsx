@@ -1,3 +1,4 @@
+const FriedrichKlosePost=React.lazy(()=>import('./FriedrichKlosePost').then(module=>({default:module.FriedrichKlosePost})));
 const FriedrichErnstKochPost=React.lazy(()=>import('./FriedrichErnstKochPost').then(module=>({default:module.FriedrichErnstKochPost})));
 import React, { useState, useEffect, useRef } from 'react';
 const AlbertBeckerPost=React.lazy(()=>import('./AlbertBeckerPost').then(module=>({default:module.AlbertBeckerPost})));
@@ -26,6 +27,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+  {id:'friedrich-klose',name:'Friedrich Klose',dates:'1862–1942',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich-klose.webp',notableWork:'Elfenreigen (1892) · Festzug (1892)',tags:['Friedrich Klose','Elfenreigen','Festzug','Bruckner']},
   {id:'friedrich-ernst-koch',name:'Friedrich Ernst Koch',dates:'1862–1927',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich_ernst_koch_portrait.webp',notableWork:'Symphony No. 2 (1891)',tags:['Friedrich Ernst Koch','Symphony No. 2']},
   {
     id: 'johann-joseph-abert',
@@ -254,6 +256,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='friedrich-klose') return <FriedrichKlosePost/>;
   if(selectedArticleId==='friedrich-ernst-koch') return <FriedrichErnstKochPost onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'johann-joseph-abert') {
