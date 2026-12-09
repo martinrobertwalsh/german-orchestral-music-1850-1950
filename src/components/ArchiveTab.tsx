@@ -1,3 +1,4 @@
+const HansVonBulowPost=React.lazy(()=>import('./HansVonBulowPost').then(module=>({default:module.HansVonBulowPost})));
 const FriedrichKlosePost=React.lazy(()=>import('./FriedrichKlosePost').then(module=>({default:module.FriedrichKlosePost})));
 const FriedrichErnstKochPost=React.lazy(()=>import('./FriedrichErnstKochPost').then(module=>({default:module.FriedrichErnstKochPost})));
 import React, { useState, useEffect, useRef } from 'react';
@@ -27,6 +28,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+ {id:'hans-von-bulow',name:'Hans von Bülow',dates:'1830–1894',image:import.meta.env.BASE_URL+'assets/aistudio/hans-von-bulow.webp',notableWork:'Marche des Impériaux (published 1867)',tags:['Hans von Bülow','Marche des Impériaux','Julius Caesar']},
   {id:'friedrich-klose',name:'Friedrich Klose',dates:'1862–1942',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich-klose.webp',notableWork:'Elfenreigen (1892) · Festzug (1892)',tags:['Friedrich Klose','Elfenreigen','Festzug','Bruckner']},
   {id:'friedrich-ernst-koch',name:'Friedrich Ernst Koch',dates:'1862–1927',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich_ernst_koch_portrait.webp',notableWork:'Symphony No. 2 (1891)',tags:['Friedrich Ernst Koch','Symphony No. 2']},
   {
@@ -256,6 +258,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='hans-von-bulow')return <HansVonBulowPost/>;
   if(selectedArticleId==='friedrich-klose') return <FriedrichKlosePost/>;
   if(selectedArticleId==='friedrich-ernst-koch') return <FriedrichErnstKochPost onBack={handleBackToCarousel}/>;
   // Selected Article Views
