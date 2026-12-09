@@ -32,7 +32,7 @@ export interface ArchiveArticle {
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
  {id:'max-meyer-olbersleben',name:'Max Meyer-Olbersleben',dates:'1850–1927',image:import.meta.env.BASE_URL+'assets/aistudio/max-meyer-olbersleben.webp',notableWork:'Fest-Ouverture (published 1888)',tags:['Max Meyer-Olbersleben','Fest-Ouverture','Würzburg']},
  {id:'richard-wuerst',name:'Richard Wüerst',dates:'1824–1881',image:import.meta.env.BASE_URL+'assets/aistudio/richard-wuerst.webp',notableWork:'Ein Märchen (by 1865)',tags:['Richard Wüerst','Ein Märchen','Fantasia']},
- {id:'hans-von-bulow',name:'Hans von Bülow',dates:'1830–1894',image:import.meta.env.BASE_URL+'assets/aistudio/hans-von-bulow.webp',notableWork:'Marche des Impériaux (published 1867)',tags:['Hans von Bülow','Marche des Impériaux','Julius Caesar']},
+ {id:'hans-von-bulow',name:'Hans von Bülow',dates:'1830–1894',image:import.meta.env.BASE_URL+'assets/aistudio/hans-von-bulow.webp',notableWork:'Marche des Impériaux · Ouverture héroïque',tags:['Hans von Bülow','Marche des Impériaux','Julius Caesar']},
   {id:'friedrich-klose',name:'Friedrich Klose',dates:'1862–1942',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich-klose.webp',notableWork:'Elfenreigen (1892) · Festzug (1892)',tags:['Friedrich Klose','Elfenreigen','Festzug','Bruckner']},
   {id:'friedrich-ernst-koch',name:'Friedrich Ernst Koch',dates:'1862–1927',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich_ernst_koch_portrait.webp',notableWork:'Symphony No. 2 (1891)',tags:['Friedrich Ernst Koch','Symphony No. 2']},
   {
