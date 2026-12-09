@@ -1,3 +1,4 @@
+const MaxMeyerOlberslebenPost=React.lazy(()=>import('./MaxMeyerOlberslebenPost').then(module=>({default:module.MaxMeyerOlberslebenPost})));
 const RichardWuerstPost=React.lazy(()=>import('./RichardWuerstPost').then(module=>({default:module.RichardWuerstPost})));
 const HansVonBulowPost=React.lazy(()=>import('./HansVonBulowPost').then(module=>({default:module.HansVonBulowPost})));
 const FriedrichKlosePost=React.lazy(()=>import('./FriedrichKlosePost').then(module=>({default:module.FriedrichKlosePost})));
@@ -29,6 +30,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+ {id:'max-meyer-olbersleben',name:'Max Meyer-Olbersleben',dates:'1850–1927',image:import.meta.env.BASE_URL+'assets/aistudio/max-meyer-olbersleben.webp',notableWork:'Fest-Ouverture (published 1888)',tags:['Max Meyer-Olbersleben','Fest-Ouverture','Würzburg']},
  {id:'richard-wuerst',name:'Richard Wüerst',dates:'1824–1881',image:import.meta.env.BASE_URL+'assets/aistudio/richard-wuerst.webp',notableWork:'Ein Märchen (by 1865)',tags:['Richard Wüerst','Ein Märchen','Fantasia']},
  {id:'hans-von-bulow',name:'Hans von Bülow',dates:'1830–1894',image:import.meta.env.BASE_URL+'assets/aistudio/hans-von-bulow.webp',notableWork:'Marche des Impériaux (published 1867)',tags:['Hans von Bülow','Marche des Impériaux','Julius Caesar']},
   {id:'friedrich-klose',name:'Friedrich Klose',dates:'1862–1942',image:import.meta.env.BASE_URL+'assets/aistudio/friedrich-klose.webp',notableWork:'Elfenreigen (1892) · Festzug (1892)',tags:['Friedrich Klose','Elfenreigen','Festzug','Bruckner']},
@@ -260,6 +262,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='max-meyer-olbersleben')return <MaxMeyerOlberslebenPost/>;
   if(selectedArticleId==='richard-wuerst')return <RichardWuerstPost/>;
   if(selectedArticleId==='hans-von-bulow')return <HansVonBulowPost/>;
   if(selectedArticleId==='friedrich-klose') return <FriedrichKlosePost/>;
