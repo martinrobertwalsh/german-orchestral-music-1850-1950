@@ -294,7 +294,6 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     : 'cursor-default'
                 }`}
               >
-                {showAlphaIndex && <button type="button" aria-label="Open A to Z composer index" onClick={(event)=>{event.stopPropagation();setAlphaGroup(Math.max(0,alphabetGroups.findIndex((_,index)=>cards.some(card=>inAlphabetGroup(card.name,index)))));setIsAlphaModalOpen(true);}} className="absolute right-2 top-2 z-10 sm:hidden min-h-11 px-3 rounded border border-stone-300 bg-white text-stone-800 font-serif text-sm font-bold shadow-sm cursor-pointer">A–Z</button>}
                 {/* Portrait Container - cleanly proportioned photo, left-justified */}
                 <div className="composer-card-media p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
