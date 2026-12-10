@@ -65,6 +65,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   const [isMouseDown, setIsMouseDown] = useState(false);
   const [isAlphaModalOpen, setIsAlphaModalOpen] = useState(false);
   const [alphaGroup,setAlphaGroup]=useState(0);
+  const [centredCardWidth,setCentredCardWidth]=useState<number|null>(null);
 
   const sortedCardsBySurname = useMemo(
     () =>
@@ -157,7 +158,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
     const articles = container.querySelectorAll<HTMLElement>('article');
     if (articles[idx]) {
       const target = articles[idx];
-      const targetLeft = target.offsetLeft - container.offsetLeft;
+      const targetLeft = target.offsetLeft - container.offsetLeft - (centredCardWidth===null?0:(container.clientWidth-target.offsetWidth)/2);
       container.scrollTo({
         left: targetLeft,
         behavior: 'smooth'
@@ -265,7 +266,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           className={`composer-card-track flex gap-6 overflow-x-auto pb-6 pt-2 px-1 scrollbar-none select-none touch-pan-x ${
             isMouseDown ? 'cursor-grabbing scroll-auto' : 'cursor-grab scroll-smooth snap-x snap-mandatory'
           }`}
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', ...(centredCardWidth===null?{}:{paddingInline:`max(4px, calc(50% - ${centredCardWidth/2}px))`}) }}
         >
           {cards.map((article) => {
             const isToFollow = article.category === 'to-follow';
@@ -273,6 +274,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
               <article
                 key={article.id}
                 tabIndex={-1}
+                style={centredCardWidth===null?undefined:{scrollSnapAlign:'center'}}
                 onClick={
                   !onSelectCard
                     ? undefined
@@ -423,8 +425,12 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                       onClick={() => {
                         setIsAlphaModalOpen(false);
                         const idx = cards.findIndex((c) => c.id === card.id);
+                        const selected=carouselRef.current?.querySelectorAll<HTMLElement>('article')[idx];
+                        if(selected)setCentredCardWidth(selected.offsetWidth);
                         if (idx !== -1) requestAnimationFrame(() => {
-                          scrollToIndex(idx);
+                          const container=carouselRef.current;
+                          const target=container?.querySelectorAll<HTMLElement>('article')[idx];
+                          if(container&&target){container.scrollTo({left:target.offsetLeft-container.offsetLeft-(container.clientWidth-target.offsetWidth)/2,behavior:'smooth'});setCurrentIndex(idx);}
                           carouselRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
                           carouselRef.current?.querySelectorAll<HTMLElement>('article')[idx]?.focus({preventScroll:true});
                         });
