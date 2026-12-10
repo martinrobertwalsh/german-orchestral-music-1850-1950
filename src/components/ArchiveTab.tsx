@@ -1,3 +1,4 @@
+const AlbertDietrichPost=React.lazy(()=>import('./AlbertDietrichPost').then(module=>({default:module.AlbertDietrichPost})));
 const GeorgSchumannPost=React.lazy(()=>import('./GeorgSchumannPost').then(module=>({default:module.GeorgSchumannPost})));
 const FranzKesselPost=React.lazy(()=>import('./FranzKesselPost').then(module=>({default:module.FranzKesselPost})));
 const HugoKaunPost=React.lazy(()=>import('./HugoKaunPost').then(module=>({default:module.HugoKaunPost})));
@@ -34,6 +35,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+{id:'albert-dietrich',name:'Albert Dietrich',dates:'1829–1908',image:import.meta.env.BASE_URL+'assets/aistudio/albert-dietrich.webp',quote:'',notableWork:'Normannenfahrt (published 1872)',tags:['Albert Dietrich','Normannenfahrt']},
 {id:'georg-schumann',name:'Georg Schumann',dates:'1866–1952',image:import.meta.env.BASE_URL+'assets/aistudio/georg-schumann.webp',quote:'',notableWork:'Tanz der Nymphen und Satyrn (1888) · Liebesfrühling (1901)',tags:['Georg Schumann']},
  {id:'franz-kessel',name:'Franz Kessel',dates:'1862–1931',image:import.meta.env.BASE_URL+'assets/aistudio/franz-kessel.webp',notableWork:'Kain',tags:['Franz Kessel','Kain','Byron']},
  {id:'hugo-kaun',name:'Hugo Kaun',dates:'1863–1932',image:import.meta.env.BASE_URL+'assets/aistudio/hugo-kaun.webp',notableWork:'Am Rhein (1912)',tags:['Hugo Kaun','Am Rhein (1912)']},
@@ -270,6 +272,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='albert-dietrich')return <AlbertDietrichPost/>;
   if(selectedArticleId==='georg-schumann')return <GeorgSchumannPost/>;
   if(selectedArticleId==='georg-rauchenecker')return <GeorgRaucheneckerPost/>;
   if(selectedArticleId==='franz-kessel')return <FranzKesselPost/>;
