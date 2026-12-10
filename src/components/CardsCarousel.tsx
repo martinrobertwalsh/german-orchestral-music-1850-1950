@@ -431,7 +431,6 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                           const container=carouselRef.current;
                           const target=container?.querySelectorAll<HTMLElement>('article')[idx];
                           if(container&&target){container.scrollTo({left:target.offsetLeft-container.offsetLeft-(container.clientWidth-target.offsetWidth)/2,behavior:'smooth'});setCurrentIndex(idx);}
-                          carouselRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
                           carouselRef.current?.querySelectorAll<HTMLElement>('article')[idx]?.focus({preventScroll:true});
                         });
                       }}
