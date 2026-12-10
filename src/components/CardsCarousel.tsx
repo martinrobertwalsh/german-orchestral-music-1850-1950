@@ -272,6 +272,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
             return (
               <article
                 key={article.id}
+                tabIndex={-1}
                 onClick={
                   !onSelectCard
                     ? undefined
@@ -421,12 +422,12 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                       type="button"
                       onClick={() => {
                         setIsAlphaModalOpen(false);
-                        if (onSelectCard) {
-                          openComposer(card.id);
-                        } else {
-                          const idx = cards.findIndex((c) => c.id === card.id);
-                          if (idx !== -1) scrollToIndex(idx);
-                        }
+                        const idx = cards.findIndex((c) => c.id === card.id);
+                        if (idx !== -1) requestAnimationFrame(() => {
+                          scrollToIndex(idx);
+                          carouselRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
+                          carouselRef.current?.querySelectorAll<HTMLElement>('article')[idx]?.focus({preventScroll:true});
+                        });
                       }}
                       className="w-full px-4 py-3 text-left hover:bg-amber-50/80 transition-colors flex items-center justify-between gap-3 cursor-pointer group"
                     >
