@@ -1,3 +1,4 @@
+const AlexanderRitterPost=React.lazy(()=>import('./AlexanderRitterPost').then(module=>({default:module.AlexanderRitterPost})));
 const CarlJosephBrambachPost=React.lazy(()=>import('./CarlJosephBrambachPost').then(module=>({default:module.CarlJosephBrambachPost})));
 const AlbertDietrichPost=React.lazy(()=>import('./AlbertDietrichPost').then(module=>({default:module.AlbertDietrichPost})));
 const GeorgSchumannPost=React.lazy(()=>import('./GeorgSchumannPost').then(module=>({default:module.GeorgSchumannPost})));
@@ -36,6 +37,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+{id:'alexander-ritter',name:'Alexander Ritter',dates:'1833–1896',image:import.meta.env.BASE_URL+'assets/aistudio/alexander-ritter.webp',quote:'',notableWork:'Der faule Hans — Overture (1885)',tags:['Alexander Ritter','Der faule Hans']},
 {id:'carl-joseph-brambach',name:'Carl Joseph Brambach',dates:'1833–1902',image:import.meta.env.BASE_URL+'assets/aistudio/carl-joseph-brambach.webp',quote:'',notableWork:'Ariadne — Overture',tags:['Brambach','Ariadne']},
 {id:'albert-dietrich',name:'Albert Dietrich',dates:'1829–1908',image:import.meta.env.BASE_URL+'assets/aistudio/albert-dietrich.webp',quote:'',notableWork:'Normannenfahrt (published 1872)',tags:['Albert Dietrich','Normannenfahrt']},
 {id:'georg-schumann',name:'Georg Schumann',dates:'1866–1952',image:import.meta.env.BASE_URL+'assets/aistudio/georg-schumann.webp',quote:'',notableWork:'Tanz der Nymphen und Satyrn (1888) · Liebesfrühling (1901)',tags:['Georg Schumann']},
@@ -274,6 +276,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='alexander-ritter')return <AlexanderRitterPost/>;
   if(selectedArticleId==='carl-joseph-brambach')return <CarlJosephBrambachPost/>;
   if(selectedArticleId==='albert-dietrich')return <AlbertDietrichPost/>;
   if(selectedArticleId==='georg-schumann')return <GeorgSchumannPost/>;
