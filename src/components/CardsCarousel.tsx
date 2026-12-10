@@ -288,12 +288,13 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   isToFollow
                     ? 'w-[268px] sm:w-[314px] first:ml-auto last:mr-auto'
                     : 'w-[268px] sm:w-[314px]'
-                } shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
+                } relative shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
                   onSelectCard
                     ? 'hover:shadow-md group cursor-pointer'
                     : 'cursor-default'
                 }`}
               >
+                {showAlphaIndex && <button type="button" aria-label="Open A to Z composer index" onClick={(event)=>{event.stopPropagation();setAlphaGroup(Math.max(0,alphabetGroups.findIndex((_,index)=>cards.some(card=>inAlphabetGroup(card.name,index)))));setIsAlphaModalOpen(true);}} className="absolute right-2 top-2 z-10 sm:hidden min-h-11 px-3 rounded border border-stone-300 bg-white text-stone-800 font-serif text-sm font-bold shadow-sm cursor-pointer">A–Z</button>}
                 {/* Portrait Container - cleanly proportioned photo, left-justified */}
                 <div className="composer-card-media p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
