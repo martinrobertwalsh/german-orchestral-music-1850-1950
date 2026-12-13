@@ -9,7 +9,7 @@ export function RichardWuerstPost(){const [snippet,setSnippet]=useState(false);r
 <p>Richard Ferdinand Wüerst was a German composer, violinist, teacher and music critic, born in Berlin in 1824. After early violin studies with Hubert Ries, he studied composition with Felix Mendelssohn and violin with Ferdinand David in Leipzig. He also visited Paris before establishing himself as a music teacher in Berlin.</p>
 <p>In 1858 he succeeded Siegfried Dehn as a composition teacher at Theodor Kullak’s conservatory. His pupils included Heinrich Hofmann, Moritz Moszkowski, Jean Louis Nicodé and the Scharwenka brothers. Alongside teaching he performed chamber music, conducted and wrote concert criticism. He edited the Neue Berliner Musikzeitung in 1874–75.</p>
 <p>His output includes operas, symphonies, a violin concerto, chamber music, songs and the cantata <strong>Der Wasserneck</strong>. Although respected as a teacher, much of his own music disappeared from the repertoire. He died in Berlin in October 1881.</p>
-<p className="text-sm">Biographical source: <a href="https://www.deutsche-biographie.de/117375268.html?language=en" target="_blank" rel="noreferrer">Allgemeine Deutsche Biographie</a>.</p>
+
 </section>
 <ArchiveAudioPlayer title="Richard Wüerst - Ein Märchen (by 1865)" src="https://archive.org/download/wuerst-ein-marchen/Wuerst%20Ein%20Marchen.mp3" showBack/>
 <section data-work-about={0} className="font-serif text-lg leading-relaxed space-y-4">

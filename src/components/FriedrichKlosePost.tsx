@@ -10,7 +10,7 @@ export function FriedrichKlosePost(){return <CompactRecordingPage><article id="f
   <p>Friedrich Klose was born in Karlsruhe and later settled in Switzerland. He studied with Vinzenz Lachner and Adolf Ruthardt before working with Anton Bruckner in Vienna from 1886 to 1889. His musical outlook also drew strongly on Berlioz, Liszt and Wagner.</p>
   <p>After teaching in Geneva and spending several years chiefly as an independent composer, Klose taught in Basel in 1906–07. He then succeeded Ludwig Thuille at Munich’s Academy of Music, remaining until 1919. He subsequently retired to Switzerland, where he died in 1942.</p>
   <p>His output ranges from orchestral and chamber music to large vocal works. Among its principal achievements are the symphonic poem <strong>Das Leben ein Traum</strong>, the opera <strong>Ilsebill</strong> and the dramatic cantata <strong>Der Sonne-Geist</strong>. His two early orchestral pieces presented here reveal contrasting sides of his late-Romantic imagination: an elfin dance and a ceremonial procession.</p>
-  <p className="text-sm">Biographical source: <a href="https://www.deutsche-biographie.de/pnd119312247.html" target="_blank" rel="noreferrer">Deutsche Biographie</a>.</p>
+
  </section>
  <ArchiveAudioPlayer title="Elfenreigen (1892)" src="https://archive.org/download/friedrich-klose-elfenreigen-festzug/Elfenreigenharp.mp3" showBack/>
  <section data-work-about={0} data-work-context-title="Elfenreigen (1892)">

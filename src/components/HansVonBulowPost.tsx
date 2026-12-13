@@ -9,7 +9,7 @@ export function HansVonBulowPost(){const [snippet,setSnippet]=useState<number|nu
 <p>Hans von Bülow was a German pianist, conductor and composer, born in Dresden in 1830. He initially studied law before turning to music, becoming a pupil of Franz Liszt and an important interpreter of the music of his time.</p>
 <p>In Munich he conducted the first performances of Wagner’s <strong>Tristan und Isolde</strong> in 1865 and <strong>Die Meistersinger von Nürnberg</strong> in 1868. His later conducting career included work with the Meiningen court orchestra and the Berlin Philharmonic, whose principal conductor he became in 1887. He also championed Brahms and remained an internationally active pianist.</p>
 <p>Bülow’s reputation as an interpreter has largely overshadowed his own compositions. His output includes songs, piano pieces and orchestral music. He died in Cairo in February 1894.</p>
-<p className="text-sm">Biographical source: <a href="https://www.deutsche-biographie.de/pnd118664638.html" target="_blank" rel="noreferrer">Deutsche Biographie</a>.</p>
+
 </section>
 <ArchiveAudioPlayer title="Hans von Bülow - Marche des Impériaux (published 1867)" src="https://archive.org/download/bulow-marche-des-imperiaux/Bulow%20Marche%20des%20Imperiaux.mp3" showBack/>
 <section data-work-about={0} className="font-serif text-lg leading-relaxed space-y-4">

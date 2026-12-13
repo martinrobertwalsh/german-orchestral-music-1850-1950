@@ -9,7 +9,7 @@ export function MaxMeyerOlberslebenPost(){const [snippet,setSnippet]=useState(fa
 <p>Max Meyer-Olbersleben was a German composer, pianist and teacher, born in Olbersleben in 1850. His studies took him to Weimar, where his teachers included Carl Müllerhartung and Franz Liszt, and to Munich, where he studied with Josef Rheinberger, Franz Wüllner and Peter Cornelius.</p>
 <p>After teaching piano and theory in Weimar, he moved to Würzburg, becoming a professor of counterpoint and composition. He directed the city’s music school and conservatory from 1907 to 1920. His work also included conducting the Würzburger Liedertafel for many years, placing him at the centre of the region’s choral life.</p>
 <p>His compositions include operas, orchestral pieces, chamber music, songs and choral works. His son Ernst also became a composer. Meyer-Olbersleben died in Würzburg in December 1927.</p>
-<p className="text-sm">Biographical sources: <a href="https://wuerzburgwiki.de/wiki/Max_Meyer-Olbersleben" target="_blank" rel="noreferrer">WürzburgWiki</a> and <a href="https://de.wikipedia.org/wiki/Max_Meyer-Olbersleben" target="_blank" rel="noreferrer">biographical overview</a>.</p>
+
 </section>
 <ArchiveAudioPlayer title="Max Meyer-Olbersleben - Fest-Ouverture (published 1888)" src="https://archive.org/download/meyer-olbersleben-fest-overture/Meyer-Olbersleben%20Fest-Overture.mp3" showBack/>
 <section data-work-about={0} className="font-serif text-lg leading-relaxed space-y-4">
