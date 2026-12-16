@@ -1,3 +1,4 @@
+const HugoUlrichPost=React.lazy(()=>import('./HugoUlrichPost').then(module=>({default:module.HugoUlrichPost})));
 const JuliusRietzPost=React.lazy(()=>import('./JuliusRietzPost').then(module=>({default:module.JuliusRietzPost})));
 const AlexanderRitterPost=React.lazy(()=>import('./AlexanderRitterPost').then(module=>({default:module.AlexanderRitterPost})));
 const CarlJosephBrambachPost=React.lazy(()=>import('./CarlJosephBrambachPost').then(module=>({default:module.CarlJosephBrambachPost})));
@@ -38,6 +39,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+{id:'hugo-ulrich',name:'Hugo Ulrich',dates:'1827–1872',image:import.meta.env.BASE_URL+'assets/aistudio/hugo-ulrich-cover.webp',quote:'',notableWork:'Symphony No. 1, Op. 6 (1852)',tags:['Hugo Ulrich','Symphony No. 1']},
 {id:'julius-rietz',name:'Julius Rietz',dates:'1812–1877',image:import.meta.env.BASE_URL+'assets/aistudio/julius-rietz.webp',quote:'',notableWork:'Symphony No. 3 (1854–1855)',tags:['Julius Rietz','Symphony No. 3']},
 {id:'alexander-ritter',name:'Alexander Ritter',dates:'1833–1896',image:import.meta.env.BASE_URL+'assets/aistudio/alexander-ritter.webp',quote:'',notableWork:'Der faule Hans — Overture (1885)',tags:['Alexander Ritter','Der faule Hans']},
 {id:'carl-joseph-brambach',name:'Carl Joseph Brambach',dates:'1833–1902',image:import.meta.env.BASE_URL+'assets/aistudio/carl-joseph-brambach.webp',quote:'',notableWork:'Ariadne — Overture',tags:['Brambach','Ariadne']},
@@ -278,6 +280,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+  if(selectedArticleId==='hugo-ulrich')return <HugoUlrichPost/>;
   if(selectedArticleId==='julius-rietz')return <JuliusRietzPost/>;
   if(selectedArticleId==='alexander-ritter')return <AlexanderRitterPost/>;
   if(selectedArticleId==='carl-joseph-brambach')return <CarlJosephBrambachPost/>;
