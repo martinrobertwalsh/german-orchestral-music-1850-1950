@@ -89,6 +89,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 <button role="menuitem" type="button" data-menu-popup="welcome" onClick={()=>{setIsMenuOpen(false);onOpenWelcome();}} className="justify-self-center text-center hover:underline underline-offset-4 cursor-pointer">WELCOME</button>
 <button role="menuitem" type="button" data-menu-popup="contact" onClick={()=>{setIsMenuOpen(false);onTabChange('contact');}} className="justify-self-end text-right hover:underline underline-offset-4 cursor-pointer">CONTACT</button>
 </div>
+<div aria-label="German collections" className="grid grid-cols-2 gap-2 border-b border-stone-300 pb-3 font-serif text-amber-900"><a role="menuitem" href="https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/" aria-current="page" className="rounded border border-[#bda77e] bg-[#f1e6ce] px-3 py-2 text-center">Germany · Volume 1</a><a role="menuitem" href="https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950-volume-2/" className="rounded border border-[#bda77e] bg-white px-3 py-2 text-center hover:bg-amber-50">Germany · Volume 2</a></div>
 <CountryMenuLinks onSelect={()=>setIsMenuOpen(false)}/>
 </div>
           )}
