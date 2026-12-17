@@ -14,7 +14,7 @@ export function MaxMeyerOlberslebenPost(){const [snippet,setSnippet]=useState(fa
 <ArchiveAudioPlayer title="Max Meyer-Olbersleben - Fest-Ouverture (published 1888)" src="https://archive.org/download/meyer-olbersleben-fest-overture/Meyer-Olbersleben%20Fest-Overture.mp3" showBack/>
 <section data-work-about={0} className="font-serif text-lg leading-relaxed space-y-4">
 <h2>Fest-Ouverture</h2>
-<button type="button" onClick={()=>setSnippet(true)}>♫ Score snippets</button>
+<button type="button" onClick={()=>setSnippet(true)}>♫ Score snippet</button>
 <p><strong>Fest-Ouverture</strong> is a single-movement overture for full orchestra, dedicated to Queen Elisabeth of Saxony. Robert Forberg published the score in Leipzig in 1888; that is the publication date used here. It is distinct from the composer’s earlier <strong>Concert-Ouverture</strong>.</p>
 <p>The opening is marked Bewegt, with a metronome indication of 116. Quiet rhythmic horn figures lead into low-string movement, followed by an expressive flute line over sustained strings. The orchestra consists of paired woodwind, four horns, two trumpets, three trombones, timpani and strings. The opening pages offer a restrained introduction to the work’s festive character.</p>
 <p className="text-sm">Work details: <a href="https://imslp.org/wiki/Fest-Ouverture,_Op.30_(Meyer-Olbersleben,_Max)" target="_blank" rel="noreferrer">IMSLP catalogue</a> and the supplied score.</p>

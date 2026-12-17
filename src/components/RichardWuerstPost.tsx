@@ -14,7 +14,7 @@ export function RichardWuerstPost(){const [snippet,setSnippet]=useState(false);r
 <ArchiveAudioPlayer title="Richard Wüerst - Ein Märchen (by 1865)" src="https://archive.org/download/wuerst-ein-marchen/Wuerst%20Ein%20Marchen.mp3" showBack/>
 <section data-work-about={0} className="font-serif text-lg leading-relaxed space-y-4">
 <h2>Ein Märchen</h2>
-<button type="button" onClick={()=>setSnippet(true)}>♫ Score snippets</button>
+<button type="button" onClick={()=>setSnippet(true)}>♫ Score snippet</button>
 <p><strong>Ein Märchen</strong> (A Fairy Tale), also titled <strong>Conte des fées</strong>, is a single-movement fantasia for orchestra dedicated to Heinrich Dorn. A piano reduction was advertised in 1865; the Bote &amp; Bock orchestral score is dated approximately 1866 in the IMSLP catalogue. The work therefore existed by 1865, rather than having a firmly established composition date here.</p>
 <p>The opening is marked Moderato e Comodo, in triple time. Quiet cellos and basses introduce a gently moving figure, with upper strings entering after the opening bars. The score calls for paired woodwind, four horns, three trumpets, three trombones, timpani, percussion and strings. The title suggests a fairy-tale atmosphere without specifying a particular story.</p>
 <p className="text-sm">Work and publication details: <a href="https://imslp.org/wiki/Ein_M%C3%A4rchen,_Op.44_(W%C3%BCerst,_Richard)" target="_blank" rel="noreferrer">IMSLP catalogue</a> and the supplied score.</p>
