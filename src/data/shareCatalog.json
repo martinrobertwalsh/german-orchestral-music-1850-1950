@@ -225,6 +225,15 @@
     "url": "https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/share/archive/carl-martin-reinthaler/"
   },
   {
+    "id": "august-bungert",
+    "name": "August Bungert",
+    "dates": "1845–1915",
+    "work": "Auf der Wartburg, Op. 29 (1884)",
+    "image": "/german-orchestral-music-1850-1950/assets/images/bungert-wartburg-cover.webp",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/share/to-follow/august-bungert/"
+  },
+  {
     "id": "heinrich-zollner",
     "name": "Heinrich Zöllner",
     "dates": "1854–1941",

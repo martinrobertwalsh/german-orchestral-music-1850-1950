@@ -1,3 +1,4 @@
+import {AugustBungertPost} from './AugustBungertPost';
 import {germanSampleBiographies} from '../data/germanSampleBiographies';
 import {ArchiveSamplePost} from './ArchiveSamplePost';
 const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
@@ -25,6 +26,7 @@ export interface ToFollowArticle {
 }
 
 export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
+ {id:'august-bungert',name:'August Bungert',dates:'1845–1915',image:import.meta.env.BASE_URL+'assets/images/bungert-wartburg-cover.webp',notableWork:'Auf der Wartburg, Op. 29 (1884)',tags:['August Bungert','Auf der Wartburg']},
  {id:'heinrich-zollner',name:'Heinrich Zöllner',dates:'1854–1941',image:import.meta.env.BASE_URL+'assets/zollner-portrait.webp',notableWork:'Faust (1887)',tags:['Heinrich Zöllner','Faust']},
  {id:'joseph-hartmann-stuntz',name:'Joseph Hartmann Stuntz',dates:'1793–1859',image:import.meta.env.BASE_URL+'assets/stuntz-portrait.webp',notableWork:'Frühlingseinzug (1856)',tags:['Joseph Hartmann Stuntz','Frühlingseinzug']},
   {
@@ -196,6 +198,7 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
   const biography=selectedArticleId?germanSampleBiographies[selectedArticleId]:undefined;
   if(compactArticle&&compactWork&&selectedArticleId&&archiveSamples[selectedArticleId])return <ArchiveSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} audioSrc={archiveSamples[selectedArticleId]} biography={biography} workFirst={selectedArticleId==='karl-adolf-lorenz'} movements={compactWork.movements} workId={selectedArticleId} onBack={handleBackToCarousel}/>;
   if(compactArticle&&compactWork?.videoId)return <CompactSamplePost name={compactArticle.name} dates={compactArticle.dates} work={compactWork.work} workDate={compactWork.workDate} videoId={compactWork.videoId} biography={biography} movements={compactWork.movements} workId={selectedArticleId??undefined} onBack={handleBackToCarousel}/>;
+  if(selectedArticleId==='august-bungert')return <AugustBungertPost/>;
   // Selected Article Views
   if (selectedArticleId === 'ernst-naumann') {
     return <ShortSamplePost id="naumann" name="Ernst Naumann" dates="1832–1910" work="Serenate" videoId="Lyig6NLQ5ac" onBack={handleBackToCarousel} />;
