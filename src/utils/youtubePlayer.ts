@@ -93,7 +93,7 @@ export function useYouTubeWorkPlayer(
     widgetIdRef.current = nextWidgetInstanceId++;
   }
 
-  const [iframeSrc, setIframeSrc] = useState<string>(() => buildYouTubeEmbedUrl(videoId, widgetIdRef.current, startOffset, undefined, false));
+  const [iframeSrc, setIframeSrc] = useState<string>(() => buildYouTubeEmbedUrl(videoId, widgetIdRef.current, undefined, undefined, false));
   const [playbackError,setPlaybackError]=useState<string|undefined>();
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isBuffering, setIsBuffering] = useState<boolean>(false);
@@ -107,7 +107,6 @@ export function useYouTubeWorkPlayer(
 
   const isReadyRef = useRef<boolean>(false);
   const hasStartedPlaybackRef = useRef<boolean>(false);
-  const hasPlayedRef = useRef<boolean>(false);
   const playerStateRef = useRef<number>(-1);
   const wantPlayingRef = useRef<boolean>(false);
   const currentTimeRef = useRef<number>(startOffset);
@@ -181,8 +180,6 @@ export function useYouTubeWorkPlayer(
   const registerWidgetEvents = useCallback(() => {
     postCommand('addEventListener', ['onReady']);
     postCommand('addEventListener', ['onStateChange']);
-    postCommand('addEventListener', ['onAutoplayBlocked']);
-    postCommand('addEventListener', ['onError']);
   }, [postCommand]);
 
   const cancelFade = useCallback(
@@ -325,19 +322,30 @@ export function useYouTubeWorkPlayer(
     [cancelFade, postCommand]
   );
 
-  // Retry commands on the same frame: replacing it loses the phone's tap activation.
   const scheduleAutoplayFallback = useCallback(
-    (_targetSeconds: number, _withFade: boolean) => {
+    (targetSeconds: number, withFade: boolean) => {
+      setIframeSrc(current=>current||buildYouTubeEmbedUrl(videoId,widgetIdRef.current,targetSeconds,undefined,false));
       clearPlayFallbackTimer();
-      const retry = () => {
-        if (!wantPlayingRef.current || playerStateRef.current === 1) return;
-        sendListeningHandshake();
-        if (isReadyRef.current && playerStateRef.current !== 3) postCommand('playVideo');
-        playFallbackTimerRef.current = window.setTimeout(retry, 700);
-      };
-      playFallbackTimerRef.current = window.setTimeout(retry, 700);
+      playFallbackTimerRef.current = window.setTimeout(() => {
+        if (!wantPlayingRef.current) return;
+        if (playerStateRef.current !== 1 && playerStateRef.current !== 3) {
+          pendingFallbackFadeRef.current = withFade;
+          pendingActionRef.current = null;
+          isReadyRef.current = false;
+          hasStartedPlaybackRef.current = false;
+          playerStateRef.current = -1;
+          setIframeSrc(
+            buildYouTubeEmbedUrl(
+              videoId,
+              widgetIdRef.current,
+              targetSeconds,
+              createRefreshToken()
+            )
+          );
+        }
+      }, 1800);
     },
-    [clearPlayFallbackTimer, sendListeningHandshake, postCommand]
+    [videoId, clearPlayFallbackTimer]
   );
 
   const executeReadyAction = useCallback(
@@ -354,8 +362,7 @@ export function useYouTubeWorkPlayer(
             postCommand('seekTo', [clamped, true]);
             postCommand('playVideo');
           } else {
-            postCommand('seekTo', [clamped, true]);
-          postCommand('playVideo');
+            postCommand('loadVideoById', [videoId, clamped]);
             postCommand('setVolume', [0]);
           }
           startFadeIn(2200);
@@ -402,8 +409,7 @@ export function useYouTubeWorkPlayer(
         postCommand('setVolume', [isMutedRef.current ? 0 : targetVolumeRef.current]);
         if (!hasStartedPlaybackRef.current && resumeAt > 0.5) {
           pendingSeekTargetRef.current = resumeAt;
-          postCommand('seekTo', [resumeAt, true]);
-          postCommand('playVideo');
+          postCommand('loadVideoById', [videoId, resumeAt]);
         } else {
           postCommand('playVideo');
         }
@@ -418,8 +424,7 @@ export function useYouTubeWorkPlayer(
             postCommand('seekTo', [clamped, true]);
             postCommand('playVideo');
           } else {
-            postCommand('seekTo', [clamped, true]);
-          postCommand('playVideo');
+            postCommand('loadVideoById', [videoId, clamped]);
           }
           scheduleAutoplayFallback(clamped, false);
         } else if (hasStartedPlaybackRef.current) {
@@ -466,7 +471,6 @@ export function useYouTubeWorkPlayer(
 
     isReadyRef.current = false;
     hasStartedPlaybackRef.current = false;
-    hasPlayedRef.current = false;
     playerStateRef.current = -1;
     setIframeSrc(
       buildYouTubeEmbedUrl(
@@ -572,18 +576,6 @@ export function useYouTubeWorkPlayer(
         }
       }
 
-      if (payload.event === 'onAutoplayBlocked' || payload.event === 'onError') {
-        clearPlayFallbackTimer();
-        pendingActionRef.current = null;
-        wantPlayingRef.current = false;
-        cancelFade(true);
-        setIsPlaying(false);
-        setIsBuffering(false);
-        setPlaybackError(payload.event === 'onAutoplayBlocked'
-          ? 'Playback was blocked. Please retry.'
-          : 'YouTube could not play this recording. Please retry.');
-        return;
-      }
       const info = payload.info;
       let stateUpdate: number | undefined;
 
@@ -710,8 +702,6 @@ export function useYouTubeWorkPlayer(
         }
 
         if (stateUpdate === 1) {
-          setPlaybackError(undefined);
-          hasPlayedRef.current = true;
           clearPlayFallbackTimer();
           if (isFadingRef.current && fadeStartedAtRef.current === null) {
             postCommand('setVolume', [0]);
@@ -741,13 +731,6 @@ export function useYouTubeWorkPlayer(
             onPlayStartRef.current?.();
           }
         } else if (stateUpdate === 2) {
-          // A cued/paused notification during first load does not cancel the tap.
-          // An explicit Pause already clears wantPlayingRef before sending its command.
-          if (wantPlayingRef.current && !hasPlayedRef.current) {
-            setIsBuffering(true);
-            postCommand('playVideo');
-            return;
-          }
           clearPlayFallbackTimer();
           // Ignore momentary pause emitted during active seek while playing
           if (wantPlayingRef.current && performance.now() < seekingGuardUntilRef.current) {
@@ -774,7 +757,6 @@ export function useYouTubeWorkPlayer(
     clearPlayFallbackTimer,
     sendListeningHandshake,
     registerWidgetEvents,
-    cancelFade,
     executeReadyAction,
     postCommand,
   ]);
@@ -877,9 +859,6 @@ export function useYouTubeWorkPlayer(
       executeReadyAction(action);
     } else {
       pendingActionRef.current = action;
-      // Send during the original tap as well as replaying once the frame is ready.
-      postCommand('playVideo');
-      sendListeningHandshake();
       scheduleAutoplayFallback(resumeAt, false);
     }
   }, [startOffset, executeReadyAction, scheduleAutoplayFallback]);
