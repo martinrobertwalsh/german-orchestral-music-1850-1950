@@ -181,6 +181,8 @@ export function useYouTubeWorkPlayer(
   const registerWidgetEvents = useCallback(() => {
     postCommand('addEventListener', ['onReady']);
     postCommand('addEventListener', ['onStateChange']);
+    postCommand('addEventListener', ['onAutoplayBlocked']);
+    postCommand('addEventListener', ['onError']);
   }, [postCommand]);
 
   const cancelFade = useCallback(
@@ -570,6 +572,18 @@ export function useYouTubeWorkPlayer(
         }
       }
 
+      if (payload.event === 'onAutoplayBlocked' || payload.event === 'onError') {
+        clearPlayFallbackTimer();
+        pendingActionRef.current = null;
+        wantPlayingRef.current = false;
+        cancelFade(true);
+        setIsPlaying(false);
+        setIsBuffering(false);
+        setPlaybackError(payload.event === 'onAutoplayBlocked'
+          ? 'Please tap the YouTube play button to start playback.'
+          : 'YouTube could not play this recording. Please retry.');
+        return;
+      }
       const info = payload.info;
       let stateUpdate: number | undefined;
 
@@ -696,6 +710,7 @@ export function useYouTubeWorkPlayer(
         }
 
         if (stateUpdate === 1) {
+          setPlaybackError(undefined);
           hasPlayedRef.current = true;
           clearPlayFallbackTimer();
           if (isFadingRef.current && fadeStartedAtRef.current === null) {
@@ -759,6 +774,7 @@ export function useYouTubeWorkPlayer(
     clearPlayFallbackTimer,
     sendListeningHandshake,
     registerWidgetEvents,
+    cancelFade,
     executeReadyAction,
     postCommand,
   ]);
