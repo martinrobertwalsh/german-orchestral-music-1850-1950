@@ -26,7 +26,7 @@ export interface ToFollowArticle {
 }
 
 export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
- {id:'august-bungert',name:'August Bungert',dates:'1845–1915',image:import.meta.env.BASE_URL+'assets/images/august-bungert-portrait.png',notableWork:'Auf der Wartburg, Op. 29 (1884)',tags:['August Bungert','Auf der Wartburg']},
+ {id:'august-bungert',name:'August Bungert',dates:'1845–1915',image:import.meta.env.BASE_URL+'assets/images/august-bungert-portrait.webp',notableWork:'Auf der Wartburg, Op. 29 (1884)',tags:['August Bungert','Auf der Wartburg']},
  {id:'heinrich-zollner',name:'Heinrich Zöllner',dates:'1854–1941',image:import.meta.env.BASE_URL+'assets/zollner-portrait.webp',notableWork:'Faust (1887)',tags:['Heinrich Zöllner','Faust']},
  {id:'joseph-hartmann-stuntz',name:'Joseph Hartmann Stuntz',dates:'1793–1859',image:import.meta.env.BASE_URL+'assets/stuntz-portrait.webp',notableWork:'Frühlingseinzug (1856)',tags:['Joseph Hartmann Stuntz','Frühlingseinzug']},
   {
