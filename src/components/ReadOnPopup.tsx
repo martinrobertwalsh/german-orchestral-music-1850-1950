@@ -51,7 +51,8 @@ function biographyInline(children:React.ReactNode):React.ReactNode {
 
 function biographyParagraphs(children:React.ReactNode):React.ReactNode {
  return React.Children.map(children,child=>{
-  if(!React.isValidElement<{children?:React.ReactNode}>(child))return null;
+  if(!React.isValidElement<{children?:React.ReactNode;'data-biography-photo'?:string;'data-biography-photo-alt'?:string}>(child))return null;
+  if(child.props['data-biography-photo'])return <div className="biography-with-portrait"><img src={child.props['data-biography-photo']} alt={child.props['data-biography-photo-alt']??''} className="biography-side-portrait"/>{biographyParagraphs(child.props.children)}</div>;
   if(child.type==='p'||child.type==='a'){
    const content=biographyInline(child.type==='p'?child.props.children:child);
    return React.Children.toArray(content).length?<p>{content}</p>:null;
