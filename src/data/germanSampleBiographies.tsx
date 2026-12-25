@@ -1,3 +1,4 @@
+import {LeipzigConservatoryLink} from '../components/LeipzigConservatoryLink';
 import type {ReactNode} from 'react';
 
 export const germanSampleBiographies: Readonly<Partial<Record<string, ReactNode>>> = {
@@ -27,7 +28,7 @@ export const germanSampleBiographies: Readonly<Partial<Record<string, ReactNode>
     <p>Beginning his career as a pianist and teacher in Berlin, Hofmann scored his first notable success with the comic opera <em>Cartouche</em> (1869) and achieved international acclaim with his <em>Hungarian Suite</em> (1873) and the <em>Frithjof Symphony</em>. Thereafter he devoted himself entirely to composition, being elected a member of the Berlin Royal Academy of Arts in 1882 and joining its senate in 1898.</p>
   </>,
   'max-fiedler': <>
-    <p>August Max Fiedler (1859–1939) was a German conductor, pianist and composer celebrated above all as an authoritative interpreter of Johannes Brahms. Born in Zittau, Saxony, in December 1859, he trained at the Leipzig Conservatory under Carl Reinecke, graduating with high honours in 1882 alongside his lifelong colleague Karl Muck.</p>
+    <p>August Max Fiedler (1859–1939) was a German conductor, pianist and composer celebrated above all as an authoritative interpreter of Johannes Brahms. Born in Zittau, Saxony, in December 1859, he trained at the <LeipzigConservatoryLink/> under Carl Reinecke, graduating with high honours in 1882 alongside his lifelong colleague Karl Muck.</p>
     <p>He settled in Hamburg, teaching at the Conservatory — of which he became director in 1903 — and taking over the Hamburg Philharmonic Orchestra in 1904. On Karl Muck’s recommendation he crossed the Atlantic to serve as music director of the Boston Symphony Orchestra from 1908 to 1912. Returning to Germany, he worked in Berlin before serving from 1916 until 1933 as <em>Generalmusikdirektor</em> in Essen, where he earned wide admiration for his orchestral standards and festival programming.</p>
   </>,
   'peter-von-lindpaintner': <>

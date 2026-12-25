@@ -1,3 +1,4 @@
+import {LeipzigConservatoryLink} from './LeipzigConservatoryLink';
 import biographyCatalog from '../data/shareCatalog.json';
 import {useReadingButtonLabel} from '../utils/useReadingButtonLabel';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
@@ -39,6 +40,7 @@ function biographyInline(children:React.ReactNode):React.ReactNode {
  return React.Children.map(children,child=>{
   if(typeof child==='string'||typeof child==='number')return child;
   if(!React.isValidElement<{children?:React.ReactNode;href?:string;target?:string;rel?:string;onClick?:React.MouseEventHandler<HTMLAnchorElement>;'aria-haspopup'?:'dialog'}>(child))return null;
+  if(child.type===LeipzigConservatoryLink)return child;
   const content=biographyInline(child.props.children);
   if(child.type==='a'&&child.props.href&&React.Children.toArray(content).length){
    return <a href={child.props.href} target={child.props.target} rel={child.props.rel} onClick={child.props.onClick} aria-haspopup={child.props['aria-haspopup']} className="text-amber-900 underline">{content}</a>;

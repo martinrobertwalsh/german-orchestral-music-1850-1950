@@ -1,3 +1,4 @@
+import {LeipzigConservatoryLink} from './LeipzigConservatoryLink';
 import {CompactRecordingPage} from './CompactRecordingPage';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
@@ -86,7 +87,7 @@ export const MaxFiedlerPost: React.FC<MaxFiedlerPostProps> = ({
               </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-                August Max Fiedler (1859–1939) was a German conductor, pianist and composer celebrated above all as an authoritative interpreter of Johannes Brahms. Born in Zittau, Saxony, in December 1859, he trained at the Leipzig Conservatory under Carl Reinecke, graduating with high honours in 1882 alongside his lifelong colleague Karl Muck.
+                August Max Fiedler (1859–1939) was a German conductor, pianist and composer celebrated above all as an authoritative interpreter of Johannes Brahms. Born in Zittau, Saxony, in December 1859, he trained at the <LeipzigConservatoryLink/> under Carl Reinecke, graduating with high honours in 1882 alongside his lifelong colleague Karl Muck.
               </p>
             </div>
           </div>
